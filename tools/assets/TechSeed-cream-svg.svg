@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 993.67 187.52">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fffaf3;
+        font-family: EudoxusSans-ExtraBold, 'Eudoxus Sans';
+        font-size: 200px;
+        font-weight: 700;
+      }
+
+      .cls-2 {
+        letter-spacing: -.07em;
+      }
+    </style>
+  </defs>
+  <text class="cls-1" transform="translate(13.59 164.59)"><tspan class="cls-2" x="0" y="0">T</tspan><tspan x="96.4" y="0">echSeed</tspan></text>
+</svg>

@@ -1,0 +1,136 @@
+# work-items.yaml - {{ACRONYM}} Architecture Backlog
+#
+# Initial backlog seeded by bootstrap. Edit to match your program scope.
+# For complete schema documentation, see: work-items.yaml.example
+
+work_items:
+  # ============================================================================
+  # EPIC: Repository Setup (auto-created by bootstrap)
+  # ============================================================================
+  - issue_number: null
+    wbs_id: WS-10001
+    wbs_type: Epic
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Phase 0: Repository & Governance Setup"
+    priority: 🚨 Critical
+    effort_days: 5.0
+    work_stream: "WS0: Foundation"
+    status: In Progress
+    assignees: []
+    start_date: "{{DATE}}"
+    end_date: null
+    allow_yaml_override: false
+    description: |
+      Bootstrap the architecture repository with governance, tooling, and
+      initial program management artifacts.
+
+      **Goal**: A fully operational architecture repo that the team can work in.
+
+      **Success Criteria**:
+      - ✅ Repository structure created (bootstrap complete)
+      - [ ] Governance framework reviewed (principles, workflow, teams)
+      - [ ] Program charter drafted and reviewed
+      - [ ] First architecture artifacts created
+      - [ ] Executive dashboard operational
+
+  # --------------------------------------------------------------------------
+  # Features under Repository Setup
+  # --------------------------------------------------------------------------
+  - issue_number: null
+    wbs_id: WS-10002
+    wbs_type: Feature
+    parent: null  # Set to epic issue_number after GitHub creation
+    milestone: "M0.1: Repository Operational"
+    title: "Bootstrap repository structure"
+    priority: 🚨 Critical
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Done
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Run bootstrap script to create folder structure, governance templates,
+      tooling, and agent configurations.
+
+      **Deliverables**:
+      - Repository folder structure
+      - Governance templates (principles, workflow, teams)
+      - Copilot agent personas and role instructions
+      - Tooling (export scripts, GitHub sync, validation)
+
+  - issue_number: null
+    wbs_id: WS-10003
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Complete program charter"
+    priority: 🔥 High
+    effort_days: 2.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Fill in the program charter template with vision, objectives,
+      phasing strategy, and success criteria.
+
+      **Deliverables**:
+      - PROGRAM-CHARTER.md with all sections completed
+      - Stakeholder review scheduled
+
+      **Input needed**:
+      - Business context and problem statement
+      - Strategic objectives from leadership
+      - Phase boundaries and timeline
+
+  - issue_number: null
+    wbs_id: WS-10004
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Review and adapt governance framework"
+    priority: 🔥 High
+    effort_days: 1.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Review bootstrapped governance templates and adapt to project needs.
+
+      **Deliverables**:
+      - ARCHITECTURE-PRINCIPLES.md reviewed and customized
+      - EA-TEAMS.md populated with actual team structure
+      - ARCHITECTURE-WORKFLOW.md adapted to project cadence
+
+  - issue_number: null
+    wbs_id: WS-10005
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Create initial domain model"
+    priority: 🟡 Medium
+    effort_days: 3.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Identify core domain concepts and create initial information objects
+      and object groups in 2-CONCEPTUAL-ARCHITECTURE/.
+
+      **Deliverables**:
+      - First 3-5 information objects (IO-01 through IO-05)
+      - First 1-2 object groups (OG-01, OG-02)
+      - Context diagrams for key entities
+
+# ============================================================================
+# METADATA
+# ============================================================================
+_metadata:
+  exported_at: null
+  source: "Bootstrap template"
+  org: "your-org"
+  repo: "your-org/{{ACRONYM}}"
+  project: null

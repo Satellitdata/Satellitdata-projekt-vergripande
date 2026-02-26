@@ -1,0 +1,51 @@
+# Architecture Repository .gitignore
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Temporary Files
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+
+# Build Outputs (if any code)
+node_modules/
+dist/
+build/
+out/
+target/
+
+# Generated Documentation (optional - see tooling guide)
+# Uncomment if you want to regenerate diagrams on every commit:
+# diagrams/generated/**/*.svg
+# diagrams/generated/**/*.png
+
+# Personal Notes (not for commit)
+**/PERSONAL-NOTES.md
+**/TODO-PERSONAL.md
+
+# Large Binary Files
+*.pdf
+*.psd
+*.ai
+
+# Keep directory structure
+!.gitkeep
