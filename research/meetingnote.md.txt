@@ -54,6 +54,11 @@ Mål: Skapa en gemensam lägesbild från flera datakällor.
 - Spiraler (4, 6, 7)
 - Standardiserade informationsflöden
 
+> I NATO äger varje nation sina system, men kan tillfälligt koppla ihop dem för en gemensam operation. Det är själva kärnan i Federated Mission Networking (FMN): ett styrt ramverk av människor, processer och teknik för att planera, etablera, använda och avsluta "mission networks".
+>
+> **Civil översättning:**  
+> Kommuner, regioner, statliga myndigheter och privata operatörer behåller sina system – men kan snabbt skapa en tillfällig samverkansmiljö vid händelser (storm, översvämning, stor olycka, cyberincident, samhällsstörning).
+
 ### ADP 17 / ADP 18
 - Drönarsystem
 - Informationsbearbetning
