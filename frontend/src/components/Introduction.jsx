@@ -106,7 +106,7 @@ export default function Introduction() {
                 Behöver man vara expert?
               </h3>
               <p className="text-gray-400 leading-relaxed font-light max-w-3xl">
-                Nej! Medan rå satellitdata kan kräva teknisk kompetens att bearbeta,
+                Nej! Rå satellitdata kräver viss teknisk kompetens att bearbeta, men
                 finns det alltfler <span className="text-white font-medium">färdigbearbetade produkter</span> som
                 kan användas direkt. Molnbaserade plattformar som Google Earth Engine
                 och Copernicus Data Space gör det enklare än någonsin att komma igång.
