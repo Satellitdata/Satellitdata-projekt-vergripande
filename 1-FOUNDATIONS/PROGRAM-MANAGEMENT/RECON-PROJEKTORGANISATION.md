@@ -54,7 +54,7 @@ Styrgruppen har det övergripande mandatet för projektet – strategi, budget, 
 | **Frekvens** | Varannan vecka |
 | **Längd** | 45 minuter |
 | **Format** | Digitalt (Teams/Meet) – fysiskt vid behov |
-| **Dag** | Måndag eftermidag
+| **Dag** | Måndag eftermiddag
 | **Kallelse** | Återkommande i kalendern |
 | **Protokoll** | Endast minsta nödvändig nivå|
 

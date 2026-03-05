@@ -1,4 +1,4 @@
-# SPADE Program Charter
+# RECON Program Charter
 
 **Architecture**: Satellite Planning Area Digger Edition (SPADE)  
 **Status**: Draft  
