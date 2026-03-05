@@ -3,7 +3,21 @@
 **Datum:** 2026-02-24  
 **Typ:** Strategiskt samtal  
 **Tema:** Satellitdata, realtid, NATO-standarder, civil tillämpning
-**Målbild: ** Hur bygger vi en interoperabel ledningsarkitektur där satellitdata är en sensor i ett större ekosystem?
+**Målbild: ** Vi utvecklar en interoperabel ledningsarkitektur där satellitdata är en sensor i ett större ekosystem?
+
+---
+
+## Översättningstabell: NATO → Civil kontext
+
+| NATO-begrepp | Civil motsvarighet |
+|---|---|
+| FMN | Samverkansramverk för kris/drift |
+| Spiral-spec | Samverkansprofiler (versionerade kravpaket) |
+| COP | Gemensam lägesbild i GIS |
+| C2/C4ISR | Civil ledningsförmåga + sensorer + analys |
+| ADatP/APP/MTF | Standardiserade händelse-/åtgärdsmeddelanden |
+| MOSA | Modulär, upphandlingsbar arkitektur (undvik inlåsning) |
+| Joining/Exit | Onboarding/offboarding för organisationer och system |
 
 ---
 
@@ -40,11 +54,15 @@
 Mål: Skapa en gemensam lägesbild från flera datakällor.
 
 ### Digital C2 / C4ISR (civil översättning)
+- Gemensam lägesbild - krisledningskarta (COP)
+- Stabsarbete + prioriteringar + resursledning
+- It kommunikation + sensorer + analys
+
 - GIS som nav
 - Kontrollrum
 - Krisledningsrum
 - Gemensam operativ bild
-
+Väglänk som geografisk nyckel är i praktiken ett civil objekt-ID som gör COP möjlighet påriktigt
 ---
 
 ## 3. Standarder och interoperabilitet
@@ -57,7 +75,22 @@ Mål: Skapa en gemensam lägesbild från flera datakällor.
 > I NATO äger varje nation sina system, men kan tillfälligt koppla ihop dem för en gemensam operation. Det är själva kärnan i Federated Mission Networking (FMN): ett styrt ramverk av människor, processer och teknik för att planera, etablera, använda och avsluta "mission networks".
 >
 > **Civil översättning:**  
-> Kommuner, regioner, statliga myndigheter och privata operatörer behåller sina system – men kan snabbt skapa en tillfällig samverkansmiljö vid händelser (storm, översvämning, stor olycka, cyberincident, samhällsstörning).
+> Kommuner, regioner, statliga myndigheter och privata operatörer behåller sin data och sina system – men kan snabbt skapa en tillfällig samverkansmiljö vid händelser (storm, översvämning, stor olycka, cyberincident, samhällsstörning).
+
+### Spirals = kontrollerad evolution (inte allt på en gång)
+I FMN levereras interoperabilitet i steg ("Spirals") med specifikationer och profiler.
+
+> **Civil översättning:**  
+> Inför "spiraler" i er plattform:
+>
+> - **Spiral 1** (minsta samverkan): gemensam karta + incidentobjekt + grundläggande datadelning
+> - **Spiral 2**: realtidsflöden + rollbaserad åtkomst + spårbarhet
+> - **Spiral 3**: automatiserade arbetsflöden + AI-stöd + edge/satellit som sensor
+> - **Spiral 4**: federerad inlärning + agentiska beslut + multi-domän orchestration
+
+## Referenser
+
+- [NATO Federated Mission Networking (FMN)](https://www.act.nato.int/activities/federated-mission-networking)
 
 ### ADP 17 / ADP 18
 - Drönarsystem
@@ -72,6 +105,18 @@ Mål: Skapa en gemensam lägesbild från flera datakällor.
 - Standardiserade anrop
 - Metadata-struktur
 - Labeling av objekt
+
+### ADatP / APP / MTF → civil "händelse- och meddelandestandard"
+- NATO använder standardiserade meddelandeformat (Message Text Formats) där katalog (APP-11) bygger på teknisk standard (ADatP-3).
+
+> **Civil översättning:**  
+> En motsvarande standard behövs för:
+>
+> - **Händelser** (incident, observation, åtgärd)
+> - **Statusrapporter** (läge, prognos, resurs)
+> - **Objekt** (vägsegment, anläggning, skada, risk)
+>
+> I praktiken: en civil "MTF" som kan serialiseras som JSON (och gärna mappas mot OGC API Features / SensorThings där det passar).
 
 ---
 
