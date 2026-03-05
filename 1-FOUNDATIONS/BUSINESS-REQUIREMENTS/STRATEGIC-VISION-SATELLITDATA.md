@@ -1,15 +1,18 @@
 # Strategisk vision – Satellitdata och civil ledningsarkitektur
 
-**Version:** 0.1 (utkast)  
+**Version:** 0.2  
 **Datum:** 2026-03-05  
 **Status:** Under arbete  
-**Grundat på:** Strategiskt samtal 2026-02-24
+**Grundat på:** Strategiskt samtal 2026-02-24  
+**Projektförankring:** RECON – finansierat av Rymdstyrelsen, Sundsvall och Ånge kommun (2026–2027)
 
 ---
 
 ## Vision
 
 > Vi utvecklar en interoperabel civil ledningsarkitektur där satellitdata är en sensor i ett större ekosystem – och där kommuner, regioner, myndigheter och privata operatörer kan dela lägesbild och samverka vid händelser, utan att ge upp äganderätten till sina egna system och data.
+>
+> Visionen realiseras initialt genom projektet **RECON** (Resilient miljö- och samhällsobservationsnod), där Sundsvall och Ånge kommun bygger och testar en satellitbaserad dataplattform för kommunal drift, miljötillsyn och samhällsutveckling – finansierat av Rymdstyrelsen 2026–2027.
 
 ---
 
@@ -19,7 +22,7 @@
 Etablera en gemensam operativ bild (Common Operating Picture) baserad på öppna standarder och GIS som nav, tillgänglig för alla samverkande aktörer vid kris och störning.
 
 ### Mål 2 – Satellitdata som operativ sensor
-Integrera satellitdata (realtid <3 min, kommersiell och historisk) som en standardiserad datakälla i den civila ledningsarkitekturen – jämställd med andra sensorer (IoT, drönare, fältrapporter).
+Integrera satellitdata (realtid <3 min, kommersiell och historisk) som en standardiserad datakälla i den civila ledningsarkitekturen – jämställd med andra sensorer (IoT, drönare, fältrapporter). I RECON kombineras detta med Lantmäteriets Nationella Geodataplattform (NGP), Diwise IoT och kommunala verksamhetssystem.
 
 ### Mål 3 – Federerad samverkan (FMN-inspirerat)
 Skapa ett samverkansramverk där varje organisation behåller sina system, men snabbt kan ansluta till en tillfällig samverkansmiljö vid behov. Inspirerat av NATO:s Federated Mission Networking (FMN).
@@ -29,7 +32,7 @@ Leverera arkitekturen stegvis i fyra spiraler, där varje spiral ger ett färdig
 
 | Spiral | Fokus | Leveranser |
 |--------|-------|------------|
-| **Spiral 1** | Minsta samverkan | Gemensam karta + incidentobjekt + grundläggande datadelning |
+| **Spiral 1** | Minsta samverkan | Gemensam karta + incidentobjekt + grundläggande datadelning *(RECON: miljötillsyn och proaktiv vägdrift)* |
 | **Spiral 2** | Realtid och styrning | Realtidsflöden + rollbaserad åtkomst + spårbarhet |
 | **Spiral 3** | Automatisering och AI | Automatiserade arbetsflöden + AI-stöd + edge/satellit som sensor |
 | **Spiral 4** | Federerad intelligens | Federerad inlärning + agentiska beslut + multi-domän orchestration |
@@ -87,7 +90,9 @@ Detta säkerställer att organisationen alltid är redo – eftersom plattformen
 - Civil ledningsförmåga: kommuner, regioner, statliga myndigheter, privata operatörer inom samhällsviktig infrastruktur
 - Händelsetyper: naturolyckor (storm, översvämning, brand, ras), infrastrukturstörningar, cyberincidenter, samhällsstörningar
 - **Daglig förvaltning**: teknisk förvaltning, samhällsbyggnad, VA, räddningstjänst, miljö, planering
-- Datakällor: satellitdata (realtid, kommersiell, historisk), IoT-sensorer, drönare, fältrapporter, GIS-skikt
+- **Specifika tillämpningar (RECON)**: miljötillsyn, illegal dumpning, vägslitage, slyhantering, invasiva arter, grönstrukturuppföljning
+- Datakällor: satellitdata (realtid, kommersiell, historisk), IoT-sensorer (Diwise), drönare, fältrapporter, GIS-skikt, NGP (Lantmäteriet)
+- Verktyg och plattformar: Origo Map, QGIS, Eneo AI, Diwise IoT, ärendehanteringssystem
 - Domäner: jordbruk, skogsindustri, infrastruktur, räddningstjänst, krisledning, kommunal planering och förvaltning
 
 ### Avgränsningar
@@ -125,6 +130,9 @@ Detta säkerställer att organisationen alltid är redo – eftersom plattformen
 
 ## Identifierade utmaningar
 
+- Geodata är dyra att underhålla och bygger på manuella inventeringar som uppdateras vart 3–5 år – vilket leder till reaktiv planering och sena upptäckter
+- Massiv sensorutbyggnad är kostsam; satellitdata erbjuder täckning utan infrastrukturbehovet
+- Små kommuner (som Ånge) saknar resurser att självständigt driva digital transformation
 - Små spetsaktörer saknar helhetsperspektiv och riskerar att bygga ö-lösningar
 - Stora aktörer tenderar att skapa inlåsning via proprietära plattformar
 - Offentlig sektor vet inte alltid vad som ska upphandlas – kravbilden är otydlig
@@ -144,11 +152,19 @@ Detta säkerställer att organisationen alltid är redo – eftersom plattformen
 
 ## Nästa steg
 
-- [ ] Definiera minimal civil samverkansprofil (Spiral 1-krav)
+**Pågående (RECON AP1–AP2, jan–jun 2026)**
+- [ ] Etablera styrgrupp och projektorganisation (AP1)
+- [ ] Genomföra behovsanalys och datainventering per förvaltning (AP2)
+- [ ] Definiera och prioritera testcase: miljötillsyn och drift/underhåll (AP2)
+- [ ] Kravspecifikation och kartläggning av datakällor inkl. NGP (AP2)
+
+**Kommande (RECON AP3–AP5, apr 2026–dec 2027)**
 - [ ] Dokumentera informationsmodell: objekt, händelse, åtgärd
-- [ ] Identifiera tekniska POC-möjligheter och testmiljöer
-- [ ] Kartlägga befintliga system hos presumtiva samverkanspartners
-- [ ] Initiera dialog med MSB, Lantmäteriet och kommunala aktörer
-- [ ] Inventera dagliga arbetsflöden per kommunal förvaltning där satellitdata/GIS ger direkt nytta
+- [ ] Definiera minimal civil samverkansprofil (Spiral 1-krav)
+- [ ] Utforma driftsatta SLA:er för datakällor och integrationer
 - [ ] Definiera rollprofiler: informationsägare och teknisk kontakt per förvaltning
-- [ ] Utforma driftsatta SLA:er för datakällor och integrationer (Spiral 1)
+
+**Strategiskt (löpande)**
+- [ ] Förankra RECON-resultaten i eSamverkan Region Västernorrland
+- [ ] Etablera spridningsplan mot SKR:s AI-nätverk och nationella nätverk
+- [ ] Initiera dialog om långsiktig finansiering och förvaltning efter projektslut
