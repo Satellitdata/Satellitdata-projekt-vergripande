@@ -1,48 +1,21 @@
 # work-items.yaml - SPADE Architecture Backlog
 #
-# Initial backlog seeded by bootstrap. Edit to match your program scope.
-# For complete schema documentation, see: work-items.yaml.example
+# Uppdaterad 2026-03-05: Brutna ned till 4-veckors sprintplan (v.10–v.14)
+# Fas 0 avslutas mot M0.1 deadline 2026-03-31
+# För schemadokumentation, se: work-items.yaml.example
 
 work_items:
+
   # ============================================================================
-  # EPIC: Repository Setup (auto-created by bootstrap)
+  # KLAR: Bootstrap (v.9)
   # ============================================================================
-  - issue_number: null
-    wbs_id: WS-10001
-    wbs_type: Epic
-    parent: null
-    milestone: "M0.1: Repository Operational"
-    title: "Phase 0: Repository & Governance Setup"
-    priority: 🚨 Critical
-    effort_days: 5.0
-    work_stream: "WS0: Foundation"
-    status: In Progress
-    assignees: []
-    start_date: "2026-02-26"
-    end_date: null
-    allow_yaml_override: false
-    description: |
-      Bootstrap the architecture repository with governance, tooling, and
-      initial program management artifacts.
 
-      **Goal**: A fully operational architecture repo that the team can work in.
-
-      **Success Criteria**:
-      - ✅ Repository structure created (bootstrap complete)
-      - [ ] Governance framework reviewed (principles, workflow, teams)
-      - [ ] Program charter drafted and reviewed
-      - [ ] First architecture artifacts created
-      - [ ] Executive dashboard operational
-
-  # --------------------------------------------------------------------------
-  # Features under Repository Setup
-  # --------------------------------------------------------------------------
   - issue_number: null
     wbs_id: WS-10002
     wbs_type: Feature
-    parent: null  # Set to epic issue_number after GitHub creation
+    parent: null
     milestone: "M0.1: Repository Operational"
-    title: "Bootstrap repository structure"
+    title: "Bootstrap: Skapa repository-struktur"
     priority: 🚨 Critical
     effort_days: 0.5
     work_stream: "WS0: Foundation"
@@ -50,46 +23,207 @@ work_items:
     assignees: []
     allow_yaml_override: false
     description: |
-      Run bootstrap script to create folder structure, governance templates,
-      tooling, and agent configurations.
+      Bootstrap-skript kördes och skapade mappstruktur, governance-mallar,
+      verktyg och Copilot-agenter.
 
-      **Deliverables**:
-      - Repository folder structure
-      - Governance templates (principles, workflow, teams)
-      - Copilot agent personas and role instructions
-      - Tooling (export scripts, GitHub sync, validation)
+  # ============================================================================
+  # EPIC: Sprint 1 – Program Charter & Baseline (v.10–v.11, 5–15 mar)
+  # ============================================================================
 
   - issue_number: null
-    wbs_id: WS-10003
+    wbs_id: WS-10010
+    wbs_type: Epic
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Sprint 1: Program Charter & Programbaseline (v.10–v.11)"
+    priority: 🚨 Critical
+    effort_days: 4.0
+    work_stream: "WS0: Foundation"
+    status: In Progress
+    assignees: []
+    start_date: "2026-03-05"
+    end_date: "2026-03-15"
+    allow_yaml_override: false
+    description: |
+      Etablera programmets vision, affärsproblem, strategiska mål och
+      intressentbild. PROGRAM-CHARTER.md ska vara ifylld och granskad.
+
+      **Exit-kriterier**:
+      - PROGRAM-CHARTER.md komplett (alla sektioner ifyllda)
+      - Intressentmatris godkänd av styrgrupp
+      - Risklogg med ägare
+
+  - issue_number: null
+    wbs_id: WS-10011
     wbs_type: Feature
     parent: null
     milestone: "M0.1: Repository Operational"
-    title: "Complete program charter"
-    priority: 🔥 High
-    effort_days: 2.0
+    title: "Skriv Vision Statement och affärsproblem i Program Charter"
+    priority: 🚨 Critical
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: In Progress
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Fyll i PROGRAM-CHARTER.md sektionerna Vision Statement och Business Problem
+      baserat på RECON-PROJEKTBESKRIVNING.md och STRATEGIC-VISION-SATELLITDATA.md.
+
+      **Leverabler**:
+      - Vision Statement (2–3 meningar, 2-årshorisont)
+      - Business Problem: 3 konkreta problem (geodata inaktuell, reaktiv drift,
+        datasilos) med påverkan
+      - Scope Boundaries: in-scope Fas 0–1, deferred Spiral 2–4
+
+      **Indata**:
+      - RECON-PROJEKTBESKRIVNING.md (projektets syfte och mål)
+      - STRATEGIC-VISION-SATELLITDATA.md
+
+  - issue_number: null
+    wbs_id: WS-10012
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Definiera Strategiska Mål (SO-1 till SO-3) med mätbara utfall"
+    priority: 🚨 Critical
+    effort_days: 0.5
     work_stream: "WS0: Foundation"
     status: Todo
     assignees: []
     allow_yaml_override: false
     description: |
-      Fill in the program charter template with vision, objectives,
-      phasing strategy, and success criteria.
+      Fyll i tabellen Strategic Objectives i PROGRAM-CHARTER.md med tre mål
+      kopplade till RECON:s effektmål (effektivisering, klimatnytta, spridning).
 
-      **Deliverables**:
-      - PROGRAM-CHARTER.md with all sections completed
-      - Stakeholder review scheduled
-
-      **Input needed**:
-      - Business context and problem statement
-      - Strategic objectives from leadership
-      - Phase boundaries and timeline
+      **Förslag**:
+      - SO-1: Satellitdata integrerad i kommunalt beslutsfattande – Spiral 1 demo godkänd (2026-07-31)
+      - SO-2: Proaktiv drift ersätter reaktiv – mätbar minskning av onödiga transporter (2026-12-31)
+      - SO-3: Replikerbar plattformmodell – minst 2 extrakommuner onboardade (2027-12-31)
 
   - issue_number: null
-    wbs_id: WS-10004
+    wbs_id: WS-10013
     wbs_type: Feature
     parent: null
     milestone: "M0.1: Repository Operational"
-    title: "Review and adapt governance framework"
+    title: "Bekräfta fasindelning och milstolpeplan (Fas 0 → Spiral 4)"
+    priority: 🔥 High
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Komplettera Phasing Strategy i PROGRAM-CHARTER.md med konkreta
+      exit-kriterier och beroenden för varje fas/spiral.
+
+      **Fas att bekräfta**:
+      - Fas 0 exit: M0.1 (2026-03-31) – charter, governance, första IO/OG
+      - Spiral 1 exit: M1 (2026-07-31) – gemensam karta + satellitdata demo
+      - Spiral 2 exit: M2 (2026-12-31) – realtid + RBAC + spårbarhet
+      - Spiral 3/4: M3/M4 (2027) – AI-automation + federerad plattform
+
+  - issue_number: null
+    wbs_id: WS-10014
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Intressentmatris med kommunikationsplan"
+    priority: 🔥 High
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Fyll i Stakeholders-tabellen i PROGRAM-CHARTER.md med faktiska
+      intressenter och kommunikationsfrekvens.
+
+      **Intressenter att mappa**:
+      - Rymdstyrelsen (finansiär – månadsrapport)
+      - Sundsvalls kommun / Markus Matteby (styrgrupp – varannan vecka)
+      - Ånge kommun (testbädd – sprint-demo)
+      - BruhnBruhn Innovation (teknikpartner – veckovis)
+      - Techseed / Malin Lampa (projektledning – dagligen)
+      - Sakarta (plattformpartner – sprint-demo)
+
+  - issue_number: null
+    wbs_id: WS-10015
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Tilldela ägare till risklogg och uppdatera Risks & Mitigations"
+    priority: 🟡 Medium
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Flytta riskloggen från PROGRESS-TRACKER.md till PROGRAM-CHARTER.md och
+      tilldela ägare till alla R-01 till R-06.
+
+      **Åtgärder**:
+      - R-01 (satellitdata åtkomst): Malin Lampa → kontakt med leverantör v.11
+      - R-02 (resursbrist BruhnBruhn): Malin Lampa → resursplan i sprint 2
+      - R-04 (GDPR-avtal): Malin Lampa → jurist kontaktad senast v.12
+
+  # ============================================================================
+  # EPIC: Sprint 2 – Governance Framework (v.11–v.12, 12–22 mar)
+  # ============================================================================
+
+  - issue_number: null
+    wbs_id: WS-10020
+    wbs_type: Epic
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Sprint 2: Governance Framework för RECON (v.11–v.12)"
+    priority: 🔥 High
+    effort_days: 4.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    start_date: "2026-03-12"
+    end_date: "2026-03-22"
+    allow_yaml_override: false
+    description: |
+      Anpassa bootstrappade governance-mallar till RECON:s faktiska teamstruktur,
+      satellitdata/GIS-domän och sprintkadence.
+
+      **Exit-kriterier**:
+      - EA-TEAMS.md: alla 5 aktörer med roller och ansvar
+      - ARCHITECTURE-PRINCIPLES.md: minst 3 RECON-specifika principer tillagda
+      - ARCHITECTURE-WORKFLOW.md: sprint-kadence och ARB-möten definierade
+
+  - issue_number: null
+    wbs_id: WS-10021
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Populera EA-TEAMS.md med RECON:s faktiska teamstruktur"
+    priority: 🔥 High
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Ersätt platshållare i EA-TEAMS.md med faktiska roller och kontakter
+      för RECON-programmet.
+
+      **Team att dokumentera**:
+      - **Techseed** (programledning): Malin Lampa (PL), arkitekter, BA
+      - **BruhnBruhn Innovation** (fjärranalys/space-teknik): roller och kapacitet
+      - **Sundsvalls kommun** (huvudbeställare + plattform): CIO Markus Matteby, driftteam
+      - **Ånge kommun** (testbädd): kontaktperson, teknisk förmåga
+      - **Sakarta** (plattformintegration): roller och gränssnitt
+      - Architecture Review Board (ARB): sammansättning och kvorumregel
+
+  - issue_number: null
+    wbs_id: WS-10022
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Anpassa arkitekturprinciper för satellitdata/GIS-domänen"
     priority: 🔥 High
     effort_days: 1.5
     work_stream: "WS0: Foundation"
@@ -97,40 +231,481 @@ work_items:
     assignees: []
     allow_yaml_override: false
     description: |
-      Review bootstrapped governance templates and adapt to project needs.
+      Granska och komplettera ARCHITECTURE-PRINCIPLES.md med RECON-specifika
+      principer för satellit, geodata och kommunal interoperabilitet.
 
-      **Deliverables**:
-      - ARCHITECTURE-PRINCIPLES.md reviewed and customized
-      - EA-TEAMS.md populated with actual team structure
-      - ARCHITECTURE-WORKFLOW.md adapted to project cadence
+      **Förslag på nya principer**:
+      - P-SAT-01: *Öppna satellitdata först* – Copernicus/ESA-data prioriteras
+        framför kommersiella källor
+      - P-GEO-01: *Geospatial som förstaklassig datatyp* – all data har
+        geografisk kontext
+      - P-INT-01: *API-first integration* – inga point-to-point direktkopplingar
+      - P-GOV-01: *Dataminimering* – GDPR-princip för persondata i miljöärenden
+      - P-RES-01: *Resilient by design* – plattformen fungerar vid partiella fel
 
   - issue_number: null
-    wbs_id: WS-10005
+    wbs_id: WS-10023
     wbs_type: Feature
     parent: null
     milestone: "M0.1: Repository Operational"
-    title: "Create initial domain model"
+    title: "Definiera Architecture Review Board (ARB) kadence och beslutsprocess"
     priority: 🟡 Medium
-    effort_days: 3.0
+    effort_days: 1.0
     work_stream: "WS0: Foundation"
     status: Todo
     assignees: []
     allow_yaml_override: false
     description: |
-      Identify core domain concepts and create initial information objects
-      and object groups in 2-CONCEPTUAL-ARCHITECTURE/.
+      Uppdatera ARCHITECTURE-WORKFLOW.md med RECON-anpassad sprintkadence,
+      ARB-mötesstruktur och beslutspunkter.
 
-      **Deliverables**:
-      - First 3-5 information objects (IO-01 through IO-05)
-      - First 1-2 object groups (OG-01, OG-02)
-      - Context diagrams for key entities
+      **Leverabler**:
+      - Sprint-kadence: 2-veckors sprintar, demo/retro sista fredagen
+      - ARB-möte: varannan vecka (tyck, Malin Lampa + Markus Matteby + teknikled)
+      - Decision log format för arkitekturella val (ADR-format i 9-PATTERNS-AND-DECISIONS/)
+      - Artifact maturity levels: Draft → In Review → Approved → Baseline
+
+  - issue_number: null
+    wbs_id: WS-10024
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Koppla GDPR- och datadelningsavtal till governance-ramverket"
+    priority: 🟡 Medium
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Identifiera och dokumentera juridiska krav som styr informationsarkitektur
+      i RECON (GDPR, PSI-direktivet, kommunallagen).
+
+      **Leverabler**:
+      - Compliance-checklistsa i 7-OPERATIONS-ARCHITECTURE/COMPLIANCE/
+      - GDPR-krav kopplade till IO-objekt (miljöärenden med persondata)
+      - Datadelningsavtal-krav för Sundsvall–Ånge-flöden
+      - Risk R-04 åtgärdsplan: juridisk granskning v.12
+
+  # ============================================================================
+  # EPIC: Sprint 3 – Konceptuell Arkitektur & Domänmodell (v.12–v.13, 19–29 mar)
+  # ============================================================================
+
+  - issue_number: null
+    wbs_id: WS-10030
+    wbs_type: Epic
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Sprint 3: Konceptuell Arkitektur – Informationsobjekt & Domänmodell (v.12–v.13)"
+    priority: 🔥 High
+    effort_days: 6.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    start_date: "2026-03-19"
+    end_date: "2026-03-29"
+    allow_yaml_override: false
+    description: |
+      Skapa första iterationen av RECON:s konceptuella arkitektur:
+      kärndomäner, informationsobjekt och objektgrupper i
+      2-CONCEPTUAL-ARCHITECTURE/.
+
+      **Exit-kriterier**:
+      - 5 kärndomäner identifierade och dokumenterade
+      - IO-01 till IO-05 skapade med IRM-notation
+      - OG-01 och OG-02 skapade med kontextdiagram
+      - Domänmodellen granskad av minst en teknisk expert
+
+  - issue_number: null
+    wbs_id: WS-10031
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Identifiera och dokumentera 5 kärndomäner för RECON"
+    priority: 🔥 High
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Definiera RECON:s informationsdomäner som bas för informationsobjekt
+      och objektgrupper.
+
+      **Förslag på kärndomäner**:
+      1. **Satellitobservation** – rådata, scener, bearbetade produkter (NDVI, SAR)
+      2. **Miljötillsyn** – ärenden, inspektioner, miljöincidenter
+      3. **Väg- och parkdrift** – driftorder, inventering, underhållsbehov
+      4. **Händelse & Larm** – detekterade händelser, notifieringar, åtgärder
+      5. **Identitet & Tillstånd** – aktörer, organisationer, roller, IAM
+
+      **Leverabler**:
+      - Domänbeskrivning per domän (1 sida)
+      - Domängränssnitt: vilka domäner kommunicerar med varandra
+
+  - issue_number: null
+    wbs_id: WS-10032
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Skapa IO-01 till IO-05 (Informationsobjekt) med IRM-notation"
+    priority: 🔥 High
+    effort_days: 2.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Skapa de fem första informationsobjekten i
+      2-CONCEPTUAL-ARCHITECTURE/information-objects/ enligt IRM-metodiken.
+
+      **Informationsobjekt att skapa**:
+      - IO-01: Satellitscen (källa, tidpunkt, täckning, upplösning, processningsnivå)
+      - IO-02: GeoHändelse (koordinat, typ, detektionstidpunkt, konfidensgrad, källa)
+      - IO-03: MiljöÄrende (ärendenr, typ, plats, status, handläggare, tidslinje)
+      - IO-04: Driftorder (ordertyp, objekt, prioritet, status, ansvarig, tidsfönster)
+      - IO-05: Aktör (org-nr, typ [kommun/leverantör/myndighet], roller, kontakt)
+
+      **Format**: Använd IRM-metodiken i 1-FOUNDATIONS/IRM-METHODOLOGY/
+
+  - issue_number: null
+    wbs_id: WS-10033
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Skapa OG-01 (Observation & Detektion) och OG-02 (Kommunal Drift & Tillsyn)"
+    priority: 🔥 High
+    effort_days: 1.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Skapa de två första objektgrupperna i
+      2-CONCEPTUAL-ARCHITECTURE/object-groups/.
+
+      **OG-01: Observation & Detektion**
+      - Ingår: IO-01 (Satellitscen), IO-02 (GeoHändelse)
+      - Syfte: modellera flödet från råsatellit till detekterad händelse
+      - Nyckelrelationer: Satellitscen → [AI-analys] → GeoHändelse
+
+      **OG-02: Kommunal Drift & Tillsyn**
+      - Ingår: IO-02 (GeoHändelse), IO-03 (MiljöÄrende), IO-04 (Driftorder)
+      - Syfte: modellera hur en händelse leder till åtgärd
+      - Nyckelrelationer: GeoHändelse → [trigger] → MiljöÄrende | Driftorder
+
+  - issue_number: null
+    wbs_id: WS-10034
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Skapa kontextdiagram: dataflöde satellit → AI → kommunalt system"
+    priority: 🟡 Medium
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Rita ett övergripande kontextdiagram (Mermaid eller draw.io) som visar
+      RECON-plattformens informationsflöden på konceptuell nivå.
+
+      **Flöden att modellera**:
+      1. Extern datakälla (Copernicus/kommersiell satellit) → RECON-plattform
+      2. RECON-plattform + AI → GeoHändelse
+      3. GeoHändelse → Sundsvalls system (GIS/ärendehantering)
+      4. GeoHändelse → Ånge system (Driftorder)
+      5. Kommunala data (IoT, fält) → RECON-plattform (feedback-loop)
+
+      **Spara i**: diagrams/src/conceptual/recon-context-overview.mmd
+
+  - issue_number: null
+    wbs_id: WS-10035
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "IRM grundrelationsmodell: nyckelrelationer mellan IO-01–IO-05"
+    priority: 🟡 Medium
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Dokumentera de viktigaste semantiska relationerna mellan de fem första
+      informationsobjekten i en IRM-notation.
+
+      **Relationer att dokumentera**:
+      - IO-01 *genererar* IO-02 (Satellitscen genererar GeoHändelse via AI)
+      - IO-02 *triggar* IO-03 (GeoHändelse kan leda till MiljöÄrende)
+      - IO-02 *triggar* IO-04 (GeoHändelse kan leda till Driftorder)
+      - IO-05 *ansvarar för* IO-03 och IO-04 (Aktör hanterar ärenden)
+
+      **Format**: Följ IRM-metodiken (01-entity-identification.md, 02-relationship-modeling.md)
+
+  # ============================================================================
+  # EPIC: Sprint 4 – M0.1 Avslut & Spiral 1 Kickoff-prep (v.13–v.14, 26 mar – 2 apr)
+  # ============================================================================
+
+  - issue_number: null
+    wbs_id: WS-10040
+    wbs_type: Epic
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Sprint 4: M0.1 Milestolpe-avslut & Spiral 1 Kickoff-förberedelse (v.13–v.14)"
+    priority: 🚨 Critical
+    effort_days: 4.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    start_date: "2026-03-26"
+    end_date: "2026-04-02"
+    allow_yaml_override: false
+    description: |
+      Avsluta Fas 0 mot M0.1-kriterier, presentera för styrgrupp,
+      och förbered Spiral 1-kickoff med teamtilldelningar och arkitekturmandat.
+
+      **Exit-kriterier (M0.1)**:
+      - ✅ Program Charter komplett och granskat
+      - ✅ Governance-ramverk anpassat (principles, teams, workflow)
+      - ✅ Konceptuell arkitektur: IO-01–IO-05, OG-01–OG-02
+      - ✅ Backlog synkad till GitHub Projects
+      - ✅ Spiral 1-team tilldelade med tydliga mandat
+
+  - issue_number: null
+    wbs_id: WS-10041
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "M0.1 Review: agenda, leveransgranskning och styrgruppspresentation"
+    priority: 🚨 Critical
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Förbered och genomför M0.1-granskningsmöte med styrgrupp.
+
+      **Leverabler**:
+      - M0.1 Review-agenda (30 min möte: status, demo, godkännande)
+      - Checklista mot M0.1 exit-kriterier
+      - Styrgruppspresentation (5–7 bilder: vision, vad är klart, risker, nästa)
+      - Mötesprotokoll med godkännanden
+
+      **Mötesbokning**: Senast 2026-03-28 med Markus Matteby
+
+  - issue_number: null
+    wbs_id: WS-10042
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Synkronisera work-items.yaml till GitHub Projects"
+    priority: 🔥 High
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Kör GitHub Projects-synk så att alla work items i denna fil
+      skapas som issues i GitHub med rätt etiketter, milstolpar och projekt-kolumner.
+
+      **Steg**:
+      1. Verifiera GITHUB_TOKEN och projektinställningar i .env
+      2. Kör: `./tools/sync-github-project.sh push --dry-run`
+      3. Granska output, rätta eventuella fel
+      4. Kör: `./tools/sync-github-project.sh push --force`
+      5. Dokumentera issue-nummer i denna fil (pull → yaml)
+
+  - issue_number: null
+    wbs_id: WS-10043
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Spiral 1: Tilldela teamansvar för WS-20001 till WS-20006"
+    priority: 🔥 High
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Besluta och dokumentera vem som äger respektive Spiral 1-leverabel
+      innan kickoff.
+
+      **Work streams att tilldela**:
+      - WS-20002 Gemensam karttjänst (Origo/QGIS): Sundsvall GIS-team + BruhnBruhn
+      - WS-20003 Incidentobjektmodell och API: Techseed arkitekt + Sakarta
+      - WS-20004 Satellitdata miljötillsyn (NDVI): BruhnBruhn + Miljötillsyn Sundsvall
+      - WS-20005 Proaktiv vägdrift Ånge: BruhnBruhn + Ånge drift
+      - WS-20006 Grundläggande IAM: Techseed + Sundsvall IT-säkerhet
+
+      **Uppdatera**: PROGRESS-TRACKER.md Spiral 1-tabell med tilldelade ansvariga
+
+  - issue_number: null
+    wbs_id: WS-10044
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Spiral 1 kickoff-agenda och bakgrundspaket"
+    priority: 🔥 High
+    effort_days: 1.0
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Förbered Spiral 1-kickoff (planerat start v.14, veckan 30 mar–5 apr).
+
+      **Kickoff-underlag**:
+      - Kickoff-agenda (halvdag): RECON-mål → Spiral 1-scope → teamindelning
+        → Definition of Done → verktyg och kadence
+      - Teknisk onboarding: repository-genomgång, tooling-demo
+      - Spiral 1 "Working Agreement": hur teamet arbetar, eskalationsväg
+      - Sprint 1 backlog (grovplanering av de 6 features WS-20002–WS-20006)
+
+  - issue_number: null
+    wbs_id: WS-10045
+    wbs_type: Feature
+    parent: null
+    milestone: "M0.1: Repository Operational"
+    title: "Statusrapport till Rymdstyrelsen – Fas 0 avslutad (mars 2026)"
+    priority: 🔥 High
+    effort_days: 0.5
+    work_stream: "WS0: Foundation"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Skriv månatlig statusrapport till Rymdstyrelsen för mars 2026.
+
+      **Innehåll**:
+      - Fas 0 avslutad: vad levererades mot plan
+      - Spiral 1 startad: scope och team
+      - Ekonomi: utfall mot budget (om tillgänglig)
+      - Risker: uppdaterat riskläge (R-01 till R-06)
+      - Nästa period: Spiral 1 milstolpe M1 (2026-07-31)
+
+      **Spara i**: 0-EXECUTIVE-DASHBOARD/STAKEHOLDER-REPORTS/2026-03-rymdstyrelsen.md
+
+  # ============================================================================
+  # SPIRAL 1 BACKOG (Mar–Jul 2026) – Minsta samverkan
+  # (Detaljplaneras vid Spiral 1 kickoff v.14)
+  # ============================================================================
+
+  - issue_number: null
+    wbs_id: WS-20001
+    wbs_type: Epic
+    parent: null
+    milestone: "M1: Spiral 1 Demo (Rymdstyrelsen)"
+    title: "Spiral 1: Gemensam karta + satellitdata + datadelning"
+    priority: 🔥 High
+    effort_days: 40.0
+    work_stream: "WS1: Minsta samverkan"
+    status: Todo
+    assignees: []
+    start_date: "2026-04-06"
+    end_date: "2026-07-31"
+    allow_yaml_override: false
+    description: |
+      Spiral 1 levererar RECON:s minsta livskraftiga system:
+      - Gemensam karttjänst (Sundsvall + Ånge)
+      - Satellitdata för miljötillsyn (NDVI-analys)
+      - Proaktiv vägdrift med IoT + satellit (Ånge)
+      - Grundläggande IAM och datadelning
+
+      **Demo för Rymdstyrelsen**: 2026-07-31
+      **Detaljplaneras vid Spiral 1 kickoff**: v.14 (30 mar – 5 apr)
+
+  - issue_number: null
+    wbs_id: WS-20002
+    wbs_type: Feature
+    parent: null
+    milestone: "M1: Spiral 1 Demo (Rymdstyrelsen)"
+    title: "Gemensam karttjänst (Origo Map/QGIS) för Sundsvall och Ånge"
+    priority: 🔥 High
+    effort_days: 8.0
+    work_stream: "WS1: Minsta samverkan"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Driftsätt en gemensam webbaserad karttjänst som båda kommunerna
+      kan använda för att visualisera satellitdata, ärenden och driftorder.
+
+  - issue_number: null
+    wbs_id: WS-20003
+    wbs_type: Feature
+    parent: null
+    milestone: "M1: Spiral 1 Demo (Rymdstyrelsen)"
+    title: "Incidentobjektmodell och API för händelsedelning"
+    priority: 🔥 High
+    effort_days: 6.0
+    work_stream: "WS1: Minsta samverkan"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Implementera datamodell och REST/GeoJSON API för att dela
+      GeoHändelser (IO-02) mellan kommuner och med plattformen.
+
+  - issue_number: null
+    wbs_id: WS-20004
+    wbs_type: Feature
+    parent: null
+    milestone: "M1: Spiral 1 Demo (Rymdstyrelsen)"
+    title: "Satellitdata för miljötillsyn – NDVI-analys och detektion"
+    priority: 🔥 High
+    effort_days: 10.0
+    work_stream: "WS1: Minsta samverkan"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Automatiserad NDVI-analys av satellitdata för att detektera
+      vegetationsförändringar kopplade till miljöincidenter.
+
+  - issue_number: null
+    wbs_id: WS-20005
+    wbs_type: Feature
+    parent: null
+    milestone: "M1: Spiral 1 Demo (Rymdstyrelsen)"
+    title: "Proaktiv vägdrift Ånge – kombination IoT + satellitdata"
+    priority: 🔥 High
+    effort_days: 8.0
+    work_stream: "WS1: Minsta samverkan"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Pilotlösning i Ånge: kombinera IoT-sensordata med satellitdata
+      för att proaktivt identifiera vägunderhållsbehov.
+
+  - issue_number: null
+    wbs_id: WS-20006
+    wbs_type: Feature
+    parent: null
+    milestone: "M1: Spiral 1 Demo (Rymdstyrelsen)"
+    title: "Grundläggande IAM och governance för datadelning"
+    priority: 🔥 High
+    effort_days: 6.0
+    work_stream: "WS1: Minsta samverkan"
+    status: Todo
+    assignees: []
+    allow_yaml_override: false
+    description: |
+      Implementera grundläggande identitets- och åtkomsthantering (IAM)
+      för att möjliggöra säker datadelning mellan Sundsvall, Ånge och RECON-plattformen.
+
+      Inkluderar: roller, behörigheter, inloggning och grundläggande revisionsspårning.
 
 # ============================================================================
 # METADATA
 # ============================================================================
 _metadata:
   exported_at: null
-  source: "Bootstrap template"
-  org: "your-org"
-  repo: "your-org/SPADE"
+  source: "Manuell uppdatering 2026-03-05"
+  org: "techseed-cloud"
+  repo: "techseed-cloud/sdl-spade"
   project: null

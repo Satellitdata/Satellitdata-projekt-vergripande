@@ -1,10 +1,12 @@
-# RECON Program Charter
+# SPADE Program Charter
 
-**Architecture**: Satellite Planning Area Digger Edition (SPADE)  
-**Status**: Draft  
-**Version**: 0.1.0  
-**Date**: 2026-02-26  
-**Authors**: [Head of Architecture]
+**Projekt:** RECON – Resilient miljö- och samhällsobservationsnod  
+**Finansiär:** Rymdstyrelsen  
+**Status:** Under arbete  
+**Version:** 0.2  
+**Datum:** 2026-03-05  
+**Projektledare:** Malin Lampa (Techseed)  
+**Styrgruppordförande:** Markus Matteby (Sundsvalls kommun CIO)
 
 ---
 

@@ -35,15 +35,50 @@
 
 ---
 
-## Fas 0 – Foundation (Feb–Mar 2026)
+## Fas 0 – Foundation (Feb–Apr 2026) · 4-veckors sprintplan
+
+### Sprint 1 – Program Charter & Baseline (v.10–v.11, 5–15 mar)
 
 | WBS-ID | Uppgift | Ansvarig | Status | Förfaller |
 |--------|---------|----------|--------|-----------|
-| WS-10001 | Fas 0: Repository & Governance Setup | Malin Lampa | 🟡 In Progress | 2026-03-31 |
-| WS-10002 | Bootstrap repository-struktur | — | ✅ Done | — |
-| WS-10003 | Komplettera program charter | — | 🟡 In Progress | 2026-03-15 |
-| WS-10004 | Granska governance-ramverk | — | ⚪ Todo | 2026-03-20 |
-| WS-10005 | Skapa initial domänmodell (IO/OG) | — | ⚪ Todo | 2026-03-31 |
+| WS-10010 | **EPIC:** Sprint 1 – Program Charter & Baseline | Malin Lampa | 🟡 Pågår | 2026-03-15 |
+| WS-10011 | Vision Statement och affärsproblem i Charter | Malin Lampa | 🟡 Pågår | 2026-03-10 |
+| WS-10012 | Strategiska mål (SO-1 till SO-3) med mätbara utfall | Malin Lampa | ⚪ Todo | 2026-03-12 |
+| WS-10013 | Bekräfta fasindelning och milstolpeplan | Malin Lampa | ⚪ Todo | 2026-03-13 |
+| WS-10014 | Intressentmatris med kommunikationsplan | Malin Lampa | ⚪ Todo | 2026-03-14 |
+| WS-10015 | Tilldela ägare till risklogg (R-01–R-06) | Malin Lampa | ⚪ Todo | 2026-03-15 |
+
+### Sprint 2 – Governance Framework (v.11–v.12, 12–22 mar)
+
+| WBS-ID | Uppgift | Ansvarig | Status | Förfaller |
+|--------|---------|----------|--------|-----------|
+| WS-10020 | **EPIC:** Sprint 2 – Governance Framework | Malin Lampa | ⚪ Todo | 2026-03-22 |
+| WS-10021 | EA-TEAMS.md – faktisk teamstruktur för RECON | Malin Lampa | ⚪ Todo | 2026-03-16 |
+| WS-10022 | Arkitekturprinciper anpassade för satellit/GIS | Arkitekt | ⚪ Todo | 2026-03-19 |
+| WS-10023 | ARB-kadence och arkitekturworkflow definierad | Malin Lampa | ⚪ Todo | 2026-03-21 |
+| WS-10024 | GDPR/datadelningskrav kopplade till governance | Malin Lampa | ⚪ Todo | 2026-03-22 |
+
+### Sprint 3 – Konceptuell Arkitektur (v.12–v.13, 19–29 mar)
+
+| WBS-ID | Uppgift | Ansvarig | Status | Förfaller |
+|--------|---------|----------|--------|-----------|
+| WS-10030 | **EPIC:** Sprint 3 – Informationsobjekt & Domänmodell | Arkitekt | ⚪ Todo | 2026-03-29 |
+| WS-10031 | Identifiera 5 kärndomäner (Satellit, Miljö, Drift, Händelse, IAM) | Arkitekt | ⚪ Todo | 2026-03-21 |
+| WS-10032 | Skapa IO-01 till IO-05 med IRM-notation | Arkitekt | ⚪ Todo | 2026-03-25 |
+| WS-10033 | Skapa OG-01 (Observation) och OG-02 (Kommunal drift) | Arkitekt | ⚪ Todo | 2026-03-27 |
+| WS-10034 | Kontextdiagram: satellit → AI → kommunalt system | Arkitekt | ⚪ Todo | 2026-03-28 |
+| WS-10035 | IRM grundrelationsmodell (IO-01–IO-05) | Arkitekt | ⚪ Todo | 2026-03-29 |
+
+### Sprint 4 – M0.1 Avslut & Spiral 1 Kickoff-prep (v.13–v.14, 26 mar – 2 apr)
+
+| WBS-ID | Uppgift | Ansvarig | Status | Förfaller |
+|--------|---------|----------|--------|-----------|
+| WS-10040 | **EPIC:** Sprint 4 – M0.1 Avslut & Spiral 1 Kickoff | Malin Lampa | ⚪ Todo | 2026-04-02 |
+| WS-10041 | M0.1 Review – agenda och styrgruppspresentation | Malin Lampa | ⚪ Todo | 2026-03-28 |
+| WS-10042 | Synkronisera work-items.yaml till GitHub Projects | Malin Lampa | ⚪ Todo | 2026-03-31 |
+| WS-10043 | Spiral 1 teamtilldelningar (WS-20002–WS-20006) | Malin Lampa | ⚪ Todo | 2026-03-31 |
+| WS-10044 | Spiral 1 kickoff-agenda och bakgrundspaket | Malin Lampa | ⚪ Todo | 2026-04-01 |
+| WS-10045 | Statusrapport till Rymdstyrelsen (mars 2026) | Malin Lampa | ⚪ Todo | 2026-04-02 |
 
 ---
 
@@ -107,13 +142,15 @@
 
 ---
 
-## Nästa steg (Fas 0)
+## Nästa steg – Sprint 1 (v.10, denna vecka)
 
-1. ~~GitHub Projects setup~~ → Kör `tools/github-sync/create-project.py`
-2. ~~Synka backlog~~ → Kör `tools/github-sync/push-to-github.py`
-3. Boka kickoff Spiral 1 med tekniskt team (BruhnBruhn Innovation)
-4. Fördela features WS-20002–WS-20006 till teammedlemmar
-5. Nästa styrgruppsmöte: bekräfta milstolpe M0.1
+1. **WS-10011** – Skriv Vision Statement + affärsproblem i PROGRAM-CHARTER.md
+2. **WS-10012** – Definiera SO-1 till SO-3 (strategiska mål med datum)
+3. **WS-10013** – Bekräfta fasindelning och milstolpeplan med styrgrupp
+4. **WS-10014** – Populera intressentmatrisen (Rymdstyrelsen, kommuner, partners)
+5. **WS-10015** – Tilldela riskägare till R-01–R-06 i Charter
+
+> Sprint 2 startar v.11 (12 mar): EA-TEAMS.md + arkitekturprinciper + ARB-setup
 
 ---
 
