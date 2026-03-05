@@ -39,13 +39,12 @@ Styrgruppen har det övergripande mandatet för projektet – strategi, budget, 
 
 | Roll | Person | Organisation |
 |---|---|---|
-| **Ordförande** | Markus Matteby | Sundsvalls kommun (CIO) |
+| **Ordförande** | Markus Matteby | Sundsvalls kommun och Ånge kommun (CIO) |
 | Projektansvarig / Innovationsledare | Malin Lampa | Techseed |
 | AI-strateg / Produktägare AI | Jari Koponen | Sundsvalls kommun |
 | GIS-strateg / Produktägare GIS | Petronella Enström | Sundsvalls kommun |
 | IT-arkitekt / Produktägare IoT | Jena Albonius | Sakarta AB |
 | Finansiärskontakt (Rymdstyrelsen) | Ernesto Gutiérrez · Iris Lee Thompson | Rymdstyrelsen |
-| Representant Ånge kommun | TBD | Ånge kommun |
 
 ### Styrgruppsmöten
 
