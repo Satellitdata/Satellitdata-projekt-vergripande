@@ -15,8 +15,8 @@ export default function App() {
         <Hero />
         <Introduction />
         <Ecosystem />
-        <DatasetCatalog />
         <UseCases />
+        <DatasetCatalog />
       </main>
       <Footer />
       <ScrollToTop />
