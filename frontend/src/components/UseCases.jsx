@@ -8,12 +8,9 @@ import {
   Landmark,
   Layers,
   X,
-  ExternalLink,
-  Scan,
-  Clock,
-  Scale,
 } from 'lucide-react'
 import Reveal from './Reveal'
+import DatasetDetail from './DatasetDetail'
 import datasetsData from '../data/datasets.json'
 
 // Maps source chip labels → dataset id
@@ -94,37 +91,8 @@ function SourceModal({ dataset, onClose }) {
           </button>
         </div>
         {/* Body */}
-        <div className="p-6 space-y-5">
-          <p className="text-sm text-gray-400 leading-relaxed font-light">{dataset.description}</p>
-          <dl className="grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <dt className="text-gray-600 flex items-center gap-1.5 text-xs mb-0.5">
-                <Scan className="w-3.5 h-3.5" /> Spatial upplösning
-              </dt>
-              <dd className="text-white font-medium">{dataset.spatialResolution}</dd>
-            </div>
-            <div>
-              <dt className="text-gray-600 flex items-center gap-1.5 text-xs mb-0.5">
-                <Clock className="w-3.5 h-3.5" /> Temporal upplösning
-              </dt>
-              <dd className="text-white font-medium">{dataset.temporalResolution}</dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="text-gray-600 flex items-center gap-1.5 text-xs mb-0.5">
-                <Scale className="w-3.5 h-3.5" /> Licens
-              </dt>
-              <dd className="text-white font-medium">{dataset.license}</dd>
-            </div>
-          </dl>
-          <a
-            href={dataset.accessUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent/80 transition-colors"
-          >
-            Åtkomst / ladda ner
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+        <div className="p-6">
+          <DatasetDetail dataset={dataset} showDescription={true} />
         </div>
       </div>
     </div>

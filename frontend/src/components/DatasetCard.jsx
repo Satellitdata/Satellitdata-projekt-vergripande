@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ChevronDown, ExternalLink, Scan, Clock, Tag, Scale, Lightbulb } from 'lucide-react'
+import { ChevronDown, Tag, Scan, Clock } from 'lucide-react'
+import DatasetDetail from './DatasetDetail'
 
 export default function DatasetCard({ dataset }) {
   const [expanded, setExpanded] = useState(false)
@@ -77,42 +78,13 @@ export default function DatasetCard({ dataset }) {
                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Detaljer
                 </h4>
-                <dl className="space-y-4 text-sm">
-                  <div>
-                    <dt className="text-gray-500 flex items-center gap-1.5 text-xs">
-                      <Scan className="w-3.5 h-3.5" /> Spatial upplösning
-                    </dt>
-                    <dd className="text-white font-medium mt-0.5">{dataset.spatialResolution}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-gray-500 flex items-center gap-1.5 text-xs">
-                      <Clock className="w-3.5 h-3.5" /> Temporal upplösning
-                    </dt>
-                    <dd className="text-white font-medium mt-0.5">{dataset.temporalResolution}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-gray-500 flex items-center gap-1.5 text-xs">
-                      <Scale className="w-3.5 h-3.5" /> Licens
-                    </dt>
-                    <dd className="text-white font-medium mt-0.5">{dataset.license}</dd>
-                  </div>
-                </dl>
-                <a
-                  href={dataset.accessUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent/80 transition-colors"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  Åtkomst / ladda ner
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <DatasetDetail dataset={dataset} showDescription={false} />
               </div>
 
               {/* Use cases */}
               <div>
                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-                  <Lightbulb className="w-3.5 h-3.5" /> Kommunala användningsexempel
+                  <span>Kommunala användningsexempel</span>
                 </h4>
                 <div className="space-y-3">
                   {dataset.useCases.map((uc, idx) => (
