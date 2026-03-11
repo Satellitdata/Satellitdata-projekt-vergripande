@@ -145,7 +145,7 @@ Detta säkerställer att organisationen alltid är redo – eftersom plattformen
 
 - Ska civila system formellt följa NATO-standarder (FMN-kompatibilitet) eller en nationell civil profil?
 - Hur hanteras juridik och GDPR vid realtidsdatadelning mellan myndigheter och privata aktörer?
-- Hur finansieras plattformen – samfinansiering, MSB-uppdrag, EU-medel?
+- Hur finansieras skalning – samfinansiering, MSB-uppdrag, EU-medel?
 - Vem är ägare av den gemensamma lägesbilden?
 
 ---
