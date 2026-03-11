@@ -12,7 +12,7 @@
 
 > Vi utvecklar en interoperabel civil ledningsarkitektur där satellitdata är en sensor i ett större ekosystem – och där kommuner, regioner, myndigheter och privata operatörer kan dela lägesbild och samverka vid händelser, utan att ge upp äganderätten till sina egna system och data.
 >
-> Visionen realiseras initialt genom projektet **RECON** (Resilient miljö- och samhällsobservationsnod), där Sundsvall och Ånge kommun bygger och testar en satellitbaserad dataplattform för kommunal drift, miljötillsyn och samhällsutveckling – finansierat av Rymdstyrelsen 2026–2027.
+> Visionen realiseras initialt genom projektet **RECON** (Resilient miljö- och samhällsobservationsnod), där Sundsvall och Ånge kommun bygger och testar en satellitbaserad dataarkitektur för kommunal drift, miljötillsyn och samhällsutveckling – finansierat av Rymdstyrelsen 2026–2027.
 
 ---
 
