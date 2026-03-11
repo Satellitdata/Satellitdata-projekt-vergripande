@@ -19,23 +19,23 @@
 ## Strategiska mål
 
 ### Mål 1 – Gemensam lägesbild (COP)
-Etablera en gemensam operativ bild (Common Operating Picture) baserad på öppna standarder och GIS som nav, tillgänglig för alla samverkande aktörer vid kris och störning.
+Etablera en gemensam operativ bild (Common Operating Picture) baserad på öppna standarder och GIS som nav, tillgänglig för alla samverkande aktörer vid daglig förvaltning, kris och störning.
 
 ### Mål 2 – Satellitdata som operativ sensor
-Integrera satellitdata (realtid <3 min, kommersiell och historisk) som en standardiserad datakälla i den civila ledningsarkitekturen – jämställd med andra sensorer (IoT, drönare, fältrapporter). I RECON kombineras detta med Lantmäteriets Nationella Geodataplattform (NGP), Diwise IoT och kommunala verksamhetssystem.
+Integrera satellitdata (realtid <3 min, kommersiell och historisk) som en standardiserad datakälla i den civila ledningsarkitekturen – jämställd med andra sensorer (IoT, drönare, kamera, fältrapporter). I RECON kombineras detta med Lantmäteriets Nationella Geodataplattform (NGP), Diwise IoT och kommunala verksamhetssystem.
 
 ### Mål 3 – Federerad samverkan (FMN-inspirerat)
 Skapa ett samverkansramverk där varje organisation behåller sina system, men snabbt kan ansluta till en tillfällig samverkansmiljö vid behov. Inspirerat av NATO:s Federated Mission Networking (FMN).
 
-### Mål 4 – Kontrollerad evolution via spiraler
-Leverera arkitekturen stegvis i fyra spiraler, där varje spiral ger ett färdigt och användbart resultat:
+### Mål 4 – Kontrollerad evolution via iterationer
+Leverera arkitekturen stegvis i fyra iterationer, där varje iteration ger ett färdigt och användbart resultat:
 
-| Spiral | Fokus | Leveranser |
+| Iteration | Fokus | Leveranser |
 |--------|-------|------------|
-| **Spiral 1** | Minsta samverkan | Gemensam karta + incidentobjekt + grundläggande datadelning *(RECON: miljötillsyn och proaktiv vägdrift)* |
-| **Spiral 2** | Realtid och styrning | Realtidsflöden + rollbaserad åtkomst + spårbarhet |
-| **Spiral 3** | Automatisering och AI | Automatiserade arbetsflöden + AI-stöd + edge/satellit som sensor |
-| **Spiral 4** | Federerad intelligens | Federerad inlärning + agentiska beslut + multi-domän orchestration |
+| **1** | Minsta samverkan | Gemensam karta + incidentobjekt + grundläggande datadelning *(RECON: miljötillsyn och proaktiv vägdrift)* |
+| **2** | Realtid och styrning | Realtidsflöden + rollbaserad åtkomst + spårbarhet |
+| **3** | Automatisering och AI | Automatiserade arbetsflöden + AI-stöd + edge/satellit som sensor |
+| **4** | Federerad intelligens | Federerad inlärning + agentiska beslut + multi-domän orchestration |
 
 ### Mål 5 – Standardiserade informationsformat
 Definiera en civil motsvarighet till NATO:s Message Text Formats (MTF/ADatP-3) – ett gemensamt meddelandeformat för händelser, statusrapporter och objekt, serialiserat som JSON och kompatibelt med OGC API Features / SensorThings.
@@ -154,13 +154,13 @@ Detta säkerställer att organisationen alltid är redo – eftersom plattformen
 
 **Pågående (RECON AP1–AP2, jan–jun 2026)**
 - [ ] Etablera styrgrupp och projektorganisation (AP1)
-- [ ] Genomföra behovsanalys och datainventering per förvaltning (AP2)
+- [ ] Genomföra behovsanalys och datainventering  (AP2)
 - [ ] Definiera och prioritera testcase: miljötillsyn och drift/underhåll (AP2)
 - [ ] Kravspecifikation och kartläggning av datakällor inkl. NGP (AP2)
 
 **Kommande (RECON AP3–AP5, apr 2026–dec 2027)**
 - [ ] Dokumentera informationsmodell: objekt, händelse, åtgärd
-- [ ] Definiera minimal civil samverkansprofil (Spiral 1-krav)
+- [ ] Definiera minimal civil samverkansprofil
 - [ ] Utforma driftsatta SLA:er för datakällor och integrationer
 - [ ] Definiera rollprofiler: informationsägare och teknisk kontakt per förvaltning
 
