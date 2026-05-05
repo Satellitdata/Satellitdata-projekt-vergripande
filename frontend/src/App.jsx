@@ -1,6 +1,8 @@
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Agenda from './components/Agenda'
 import Introduction from './components/Introduction'
+import ScopeVisualization from './components/ScopeVisualization'
 import Ecosystem from './components/Ecosystem'
 import DatasetCatalog from './components/DatasetCatalog'
 import UseCases from './components/UseCases'
@@ -13,7 +15,9 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Agenda />
         <Introduction />
+        <ScopeVisualization />
         <Ecosystem />
         <UseCases />
         <DatasetCatalog />
