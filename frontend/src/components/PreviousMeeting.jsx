@@ -2,29 +2,35 @@ import { FileText, Users, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide
 import Reveal from './Reveal'
 
 const PARTICIPANTS = [
-  { name: 'Markus Matteby', role: 'Styrgruppordförande', org: 'Sundsvalls kommun' },
+  { name: 'Marcus Matteby', role: 'Styrgruppordförande', org: 'Sundsvalls kommun' },
   { name: 'Malin Lampa', role: 'Projektledare', org: 'Techseed' },
+  { name: 'Lena', role: 'Deltagare', org: 'Partner' },
+  { name: 'Andreasz', role: 'Deltagare', org: 'Partner' },
+  { name: 'Jens', role: 'Deltagare', org: 'Partner' },
 ]
 
 const COMPLETED = [
-  'Föregående protokoll godkändes',
-  'Sprintplan för Fas 0 fastställd – 4 sprint-epics (WS-100xx)',
-  'Governance-ramverk initierat: EA-TEAMS, arkitekturprinciper, ARB-kadence',
-  'Projektbeskrivning och strategisk riktning godkänd',
-  'Projektorganisation och intressentmatris presenterad',
+  'Spiral 1 kickoff genomförd – Sprint 1 påbörjad',
+  'Hårdgjordyta/dagvatten: Lena påbörjat kartläggning av use case',
+  'Partikelmätning identifierat – satellitdata kompletterar markbaserade sensorer',
+  'Styrgruppen begärde "fail case"-avsnitt: vad kan vi INTE göra idag?',
+  'Grönytadigitalisering lyft som strategisk möjlighet (drönare → Sentinel-2 NDVI)',
+  'Skogssammansättning (lövskog/barrskog) identifierat som lovande use case',
+  'Kombinerad dataplattform (luft + grönyta + hårdyta + skog) = målbild Spiral 2–3',
 ]
 
 const ACTIONS = [
-  { text: 'Komplettera Program Charter – Vision Statement och SO-1..SO-3', owner: 'Malin Lampa', due: '2026-04-25', done: false },
-  { text: 'Tilldela ägare till risklogg R-01..R-06', owner: 'Malin Lampa', due: '2026-04-15', done: false },
-  { text: 'Starta Sprint 3 – konceptuell arkitektur (IO-01..IO-05)', owner: 'Arkitekt', due: '2026-03-29', done: false },
-  { text: 'Bekräfta Spiral 1 teamtillsättning', owner: 'Styrgruppen', due: 'Idag', done: false },
-  { text: 'Synkronisera backlog till GitHub Projects', owner: 'Malin Lampa', due: '2026-03-31', done: true },
+  { text: 'Use case-specifikation hårdgjordyta/dagvatten – presenteras idag', owner: 'Lena', due: '2026-05-18', done: false },
+  { text: 'Behovsformulering partikelmätning + lämpliga datakällor', owner: 'TBD', due: '2026-05-18', done: false },
+  { text: '"Fail case"-avsnitt till statusrapport (latens, upplösning, täckning)', owner: 'Malin Lampa', due: '2026-05-18', done: false },
+  { text: 'Grönytainventering – utreda inkludering i WS-20004-scope', owner: 'Malin Lampa', due: '2026-05-18', done: false },
+  { text: 'Behovsverifiering skogssammansättning (Sentinel-2 tidsserie)', owner: 'TBD', due: '2026-05-18', done: false },
 ]
 
 const RISKS_NOTED = [
-  { id: 'R-01', text: 'Spiral 1-team ej tillsatt i tid', level: 'hog' },
-  { id: 'R-02', text: 'Program Charter ej komplett → rapport till Rymdstyrelsen dröjer', level: 'medel' },
+  { id: 'R-03', text: 'Copernicus-latens räcker ej för operativt värde (NDVI)', level: 'lag' },
+  { id: 'R-04', text: 'Inlåsning i proprietära gränssnitt vid upphandling', level: 'hog' },
+  { id: 'R-05', text: 'Presentationskomplexitet – teknik vs. politisk/strategisk nivå', level: 'medel' },
 ]
 
 const LEVEL_STYLE = {
@@ -44,7 +50,7 @@ export default function PreviousMeeting() {
               <FileText size={16} className="text-white/40" />
             </div>
             <div>
-              <p className="text-white/90 font-medium text-sm">Föregående protokoll – 23 mars 2026</p>
+              <p className="text-white/90 font-medium text-sm">Föregående protokoll – 4 maj 2026</p>
               <p className="text-white/40 text-xs">Styrgruppsmöte RECON/SPADE · Sammanfattning</p>
             </div>
           </div>
@@ -71,7 +77,7 @@ export default function PreviousMeeting() {
                     </div>
                   </div>
                 ))}
-                <p className="text-white/30 text-[10px] pt-1 border-t border-edge">+ ytterligare deltagare från Ånge, BruhnBruhn, Sakarta</p>
+                <p className="text-white/30 text-[10px] pt-1 border-t border-edge">+ Petronella, Jari och ytterligare deltagare</p>
               </div>
             </div>
           </Reveal>

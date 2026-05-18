@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Satellite } from 'lucide-react'
+import { Menu, X, Satellite, BookOpen } from 'lucide-react'
 
 const navItems = [
   { label: 'Introduktion', href: '#introduktion' },
@@ -8,7 +8,7 @@ const navItems = [
   { label: 'Användning', href: '#anvandning' },
 ]
 
-export default function Header() {
+export default function Header({ currentPage, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -28,18 +28,18 @@ export default function Header() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between h-16">
-          <a
-            href="#"
+          <button
+            onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 group"
           >
             <Satellite className="w-5 h-5 text-accent transition-transform duration-300 group-hover:rotate-12" />
             <span className="font-display text-lg text-white tracking-wide font-semibold">
               Satellitdata
             </span>
-          </a>
+          </button>
 
           <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
+            {currentPage === 'home' && navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -48,6 +48,19 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            <button
+              onClick={() => onNavigate(currentPage === 'home' ? 'info' : 'home')}
+              className={`
+                flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200
+                ${currentPage === 'info'
+                  ? 'text-accent bg-accent/10 border border-accent/30'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
+                }
+              `}
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              {currentPage === 'info' ? '← Hem' : 'Projektinformation'}
+            </button>
           </nav>
 
           <button
@@ -63,7 +76,7 @@ export default function Header() {
       {mobileOpen && (
         <nav className="md:hidden glass border-t border-edge">
           <div className="px-5 py-4 space-y-1">
-            {navItems.map((item) => (
+            {currentPage === 'home' && navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -73,6 +86,13 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            <button
+              onClick={() => { onNavigate(currentPage === 'home' ? 'info' : 'home'); setMobileOpen(false) }}
+              className="flex items-center gap-1.5 w-full py-2.5 px-3 text-sm font-medium text-accent hover:bg-white/5 rounded-lg transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              {currentPage === 'info' ? '← Hem' : 'Projektinformation'}
+            </button>
           </div>
         </nav>
       )}
