@@ -1,6 +1,6 @@
-# SPADE Program Management
+# RECON Program Management
 
-**Architecture**: Satellite Planning Area Digger Edition (SPADE)  
+**Architecture**: Satellite Planning Area Digger Edition (RECON)  
 **Status**: 🟡 Draft  
 **Last Updated**: 2026-02-26
 

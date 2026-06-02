@@ -177,16 +177,13 @@ export default function UseCases() {
         <Reveal>
           <div className="max-w-3xl mx-auto text-center mb-16">
             <p className="text-warning/70 text-xs tracking-[0.25em] uppercase mb-4 font-medium">
-              Konkret nytta
+              Omvärldsspaning · möjliga användningsområden
             </p>
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-6 font-bold">
               Kommunala användningsområden
             </h2>
             <p className="text-lg text-gray-400 leading-relaxed font-light">
-              Satellitdata kan ge kommuner konkret nytta inom en rad
-              verksamhetsområden. Här samlar vi exempel sorterade efter kategori
-              – inklusive <span className="text-violet font-medium">sammansatta analyser</span> där
-              korsreferering av flera datakällor skapar insikter som ingen enskild källa kan ge.
+              Detta är en <span className="text-white/80 font-medium">omvärldsspaning</span> – exempel på vad satellitdata kan ge kommuner, baserat på internationell forskning och projekt i andra kommuner. <span className="text-white/70">Sundsvall har inte genomfört dessa</span>; de utgör en bruttolista över möjliga tillämpningar som inspiration för RECON-portföljen, inklusive <span className="text-violet font-medium">sammansatta analyser</span> där korsreferering av flera datakällor skapar insikter som ingen enskild källa kan ge.
             </p>
           </div>
         </Reveal>

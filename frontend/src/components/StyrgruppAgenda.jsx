@@ -3,13 +3,13 @@ import Reveal from './Reveal'
 
 const AGENDA = [
   { n: 1, title: 'Mötets öppnande', sub: 'Genomgång av agenda', type: 'info', min: 5 },
-  { n: 2, title: 'Föregående protokoll', sub: '2026-05-04', type: 'beslut', min: 5 },
-  { n: 3, title: 'Lägesuppdatering – Spiral 1', sub: 'Leveranser, pågående arbete', type: 'info', min: 15 },
-  { n: 4, title: 'Uppföljning åtgärdspunkter', sub: 'Från möte 2026-05-04', type: 'beslut', min: 10 },
-  { n: 5, title: 'Use case-status', sub: 'Hårdgjordyta · Grönytor · Skogssammansättning', type: 'diskussion', min: 10 },
-  { n: 6, title: 'Risker och beroenden', sub: 'R-03 · R-04 · R-05', type: 'info', min: 5 },
-  { n: 7, title: 'Beslutspunkter', sub: 'DB-1', type: 'beslut', min: 5 },
-  { n: 8, title: 'Nästa period & nästa möte', sub: 'Prioriteringar juni 2026', type: 'info', min: 5 },
+  { n: 2, title: 'Föregående protokoll', sub: '2026-05-18', type: 'beslut', min: 5 },
+  { n: 3, title: 'Lägesuppdatering – Spiral 1', sub: 'Leveranser: presentation och beslut i direktionen · behovsworkshop 29 maj', type: 'info', min: 15 },
+  { n: 4, title: 'Uppföljning åtgärdspunkter', sub: 'Från möte 2026-05-18 (beslutspunkt 3 & 4 – förankring)', type: 'beslut', min: 10 },
+  { n: 5, title: 'Use case-status & portföljjustering', sub: 'Hårdgjorda ytor · Grönytor · Skog · nya behov från workshop 29 maj', type: 'diskussion', min: 15 },
+  { n: 6, title: 'Risker och beroenden', sub: 'Bemanning · Datalatens · Inlåsning i proprietära gränssnitt', type: 'info', min: 5 },
+  { n: 7, title: 'Förslag till beslut', sub: 'Justering av use case-portfölj efter behovsworkshop', type: 'beslut', min: 5 },
+  { n: 8, title: 'Nästa period & nästa möte', sub: 'Prioriteringar juni–juli 2026', type: 'info', min: 5 },
 ]
 
 const TYPE_META = {
@@ -25,11 +25,11 @@ const COLOR_CLASSES = {
 }
 
 const RAG = [
-  { label: 'Tidplan',   status: 'gul',  comment: 'Spiral 1 pågår' },
+  { label: 'Tidplan',   status: 'gron', comment: 'Spiral 1 pågår enligt plan' },
   { label: 'Budget',    status: 'gron', comment: 'Inom ram' },
-  { label: 'Scope',     status: 'gron', comment: 'Oförändrat' },
-  { label: 'Kvalitet',  status: 'gron', comment: 'Behovsanalys pågår' },
-  { label: 'Bemanning', status: 'gul',  comment: 'Spiral 1-roller delvis tillsatta' },
+  { label: 'Scope',     status: 'gul',  comment: 'Utökning utreds efter behovsworkshop' },
+  { label: 'Kvalitet',  status: 'gul',  comment: 'Behovsbild behöver fördjupas ytterligare' },
+  { label: 'Bemanning', status: 'gul',  comment: 'Roller delvis tillsatta – behöver verifieras utifrån use cases · utvecklingsteam ska tillsättas' },
 ]
 
 const RAG_COLORS = {
@@ -39,20 +39,20 @@ const RAG_COLORS = {
 }
 
 const PREV_NOTES = [
-  { text: 'Hårdgjordyta & dagvatten – Lena påbörjat specifikation, presenteras vid nästa möte' },
-  { text: 'Grönytor – beslut om att inkludera grönytainventering i WS-20004 (2-stegsansats: drönare + Sentinel-2 NDVI)' },
-  { text: 'Skogssammansättning – behovsverifiering pågår; historisk backtracking möjlig via Sentinel-2 fr.o.m. 2015' },
-  { text: 'Partikelmätning – identifierat som potentiellt use case; behovsformulering och datakällor kartläggs' },
-  { text: 'Fail case – projektledaren sammanställer begränsningsdokument (latens, upplösning, täckning)' },
+  { text: 'Beslutspunkt 1 – godkände satellitdata-initiativet i nuvarande status (statusbedömning 18 maj)' },
+  { text: 'Beslutspunkt 2 – grönytainventering läggs in som tillägg i pågående upphandling (drönare/flyg för grundinventering + satellit för löpande förändringsdetektion över tid)' },
+  { text: 'Beslutspunkt 3 & 4 – utökar styrgruppens uppdrag till digital transformation av samhällsbyggnadssystemet' },
+  { text: 'Hårdgjorda ytor/dagvatten + Grönytor prioriteras i behovsanalys under Spiral 1; skog skjuts till hösten (verksamheten bunden av stormskador & nedfallande träd), partiklar hålls aktiva' },
+  { text: 'Åtgärd: Marcus & Andreaz förankrar utökat uppdrag med direktionen senast 2026-05-28' },
 ]
 
 const DECISIONS = [
-  { id: 'DB-1', title: 'Godkänn use case-scope grönytor', sub: 'Inkludera grönytainventering i WS-20004', rec: 'Godkänn' },
+  { id: 'Förslag', title: 'Justering av use case-portfölj efter behovsworkshop 29 maj', sub: 'Vattenkluster (2.2 + 2.6 + 2.3/2.7) prioriteras; 2.8 solkarta & 2.17 buller utgår; 2.15 markfukt & 2.16 dricksvatten lyfts in', rec: 'Diskuteras' },
 ]
 
 const SPIRALS = [
   { n: 0, label: 'Foundation', period: 'Feb–Apr 2026', pct: 100, color: 'success' },
-  { n: 1, label: 'Min. samverkan', period: 'Apr–Jul 2026', pct: 40, color: 'success', current: true },
+  { n: 1, label: 'Min. samverkan', period: 'Apr–Jul 2026', pct: 55, color: 'success', current: true },
   { n: 2, label: 'Realtid & styrning', period: 'Aug–Dec 2026', pct: 0, color: 'violet', next: true },
   { n: 3, label: 'AI & automation', period: 'Jan–Jun 2027', pct: 0, color: 'warning' },
   { n: 4, label: 'Federerad intelligens', period: 'Jul–Dec 2027', pct: 0, color: 'rose' },
@@ -77,13 +77,13 @@ export default function StyrgruppAgenda() {
         <Reveal>
           <div className="mb-4">
             <p className="text-accent/80 text-xs tracking-[0.25em] uppercase font-body mb-3">
-              Styrgrupp · 18 maj 2026
+              Styrgrupp · 1 juni 2026
             </p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
               Agenda & Lägesuppdatering
             </h2>
             <p className="text-white/50 text-sm max-w-xl">
-              RECON – Resilient miljö- och samhällsobservationsnod · Projectledare: Malin Lampa · Ordförande: Markus Matteby
+              RECON – Resilient miljö- och samhällsobservationsnod · Projektledare: Malin Lampa · Ordförande: Markus Matteby
             </p>
           </div>
         </Reveal>
@@ -144,6 +144,60 @@ export default function StyrgruppAgenda() {
           </div>
         </Reveal>
 
+        {/* Spiral 1 – innehåll */}
+        <Reveal delay={0.12}>
+          <div className="mt-4 rounded-2xl border border-success/30 bg-success/5 p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <span className="text-success text-xs font-bold tracking-widest uppercase">Spiral 1 · Omvärldsanalys & behovsbeskrivningar</span>
+              <span className="text-[10px] bg-success/20 text-success px-1.5 py-0.5 rounded-full border border-success/30">Aktiv · apr–jul 2026</span>
+            </div>
+            <p className="text-white/65 text-sm leading-relaxed mb-5 max-w-3xl">
+              Spiral 1 levererar inga skarpa tjänster. Den bygger det
+              <span className="text-white/85"> kunskaps- och beslutsunderlag</span> som krävs
+              för att rätt use cases ska gå vidare till realisering i Spiral 2 – en omvärldsanalys
+              kring satellitdata och kommunal nytta, parad med dokumenterade behov från
+              verksamheten.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
+                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Omvärldsanalys</p>
+                <p className="text-white/80 text-xs leading-snug">
+                  Vad gör andra kommuner, regioner och myndigheter med satellitdata?
+                  Kartläggning av datakällor, leverantörer, metoder och pågående initiativ
+                  (nationellt + EU).
+                </p>
+              </div>
+              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
+                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Behovsbeskrivningar</p>
+                <p className="text-white/80 text-xs leading-snug">
+                  Dokumenterade behov från verksamheten – två workshops (20 & 29 maj) +
+                  fördjupningar med MSVA, miljö, plan och drift. Use cases beskrivs i samma mall.
+                </p>
+              </div>
+              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
+                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Samverkan</p>
+                <p className="text-white/80 text-xs leading-snug">
+                  Sundsvall + Ånge · MSVA (Timrå dagvattentaxa) · Movium/SLU ·
+                  Sakarta · Techseed · BruhnBruhn · Rymdstyrelsen.
+                </p>
+              </div>
+              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
+                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Leveranser</p>
+                <p className="text-white/80 text-xs leading-snug">
+                  Omvärldsrapport · prioriterad use case-portfölj ·
+                  behovs- och datakartor · rekommendation till Spiral 2 ·
+                  förankring i direktionen.
+                </p>
+              </div>
+            </div>
+            <p className="text-white/45 text-[11px] italic mt-4">
+              Avgränsning: ingen skarp tjänsteleverans i Spiral 1. Skog skjuts till hösten
+              (verksamheten bunden av stormskador). 2.8 solkarta och 2.17 buller utgår.
+              Taxe-modellen drivs vidare av MSVA i Timrå.
+            </p>
+          </div>
+        </Reveal>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
 
           {/* LEFT – Agenda */}
@@ -195,7 +249,7 @@ export default function StyrgruppAgenda() {
             {/* Previous meeting notes */}
             <Reveal delay={0.08}>
               <div className="rounded-2xl border border-edge bg-surface/40 p-5">
-                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Föregående protokoll · 4 maj</h3>
+                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Föregående protokoll · 18 maj</h3>
                 <ul className="space-y-2.5">
                   {PREV_NOTES.map((note, i) => (
                     <li key={i} className="flex items-start gap-2">
@@ -266,18 +320,18 @@ export default function StyrgruppAgenda() {
             {/* Decisions */}
             <Reveal delay={0.2}>
               <div className="rounded-2xl border border-edge bg-surface/40 p-5">
-                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Beslutspunkter</h3>
+                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Förslag till beslut</h3>
                 <div className="space-y-3">
                   {DECISIONS.map((d) => (
-                    <div key={d.id} className="flex items-start gap-3 p-3 rounded-xl border border-success/20 bg-success/5">
-                      <CheckCircle2 size={14} className="text-success shrink-0 mt-0.5" />
+                    <div key={d.id} className="flex items-start gap-3 p-3 rounded-xl border border-accent/20 bg-accent/5">
+                      <Vote size={14} className="text-accent shrink-0 mt-0.5" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-success text-xs font-bold">{d.id}</span>
+                          <span className="text-accent text-xs font-bold">{d.id}</span>
                           <span className="text-white/80 text-xs font-medium">{d.title}</span>
                         </div>
                         <p className="text-white/40 text-xs mt-0.5">{d.sub}</p>
-                        <p className="text-success/70 text-[10px] mt-1">Rek: {d.rec}</p>
+                        <p className="text-accent/70 text-[10px] mt-1">Status: {d.rec}</p>
                       </div>
                     </div>
                   ))}

@@ -1,4 +1,4 @@
-# Mötesprotokoll – Styrgruppsmöte RECON/SPADE
+# Mötesprotokoll – Styrgruppsmöte RECON
 
 **Datum:** 2026-03-23  
 **Typ:** Styrgruppsmöte  

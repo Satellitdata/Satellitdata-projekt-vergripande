@@ -1,4 +1,4 @@
-# SPADE Program Charter
+# RECON Program Charter
 
 **Projekt:** RECON – Resilient miljö- och samhällsobservationsnod  
 **Finansiär:** Rymdstyrelsen  

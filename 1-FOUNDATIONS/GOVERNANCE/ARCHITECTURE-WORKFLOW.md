@@ -9,7 +9,7 @@
 
 ## Overview
 
-This document defines the **master workflow** for developing architecture artifacts in SPADE. It shows how work flows through EA disciplines, what artifacts are created at each stage, and what gates must be passed before progressing.
+This document defines the **master workflow** for developing architecture artifacts in RECON. It shows how work flows through EA disciplines, what artifacts are created at each stage, and what gates must be passed before progressing.
 
 **Key Principle**: Architecture development is **iterative and collaborative** - stages may overlap, and feedback loops are expected.
 
@@ -92,7 +92,7 @@ This workflow document is part of a **4-cornerstone architecture governance fram
 
 **1.4 Semantic Integration Design**
 
-- Document IFC → RealEstateCore → SPADE IO transformation rules
+- Document IFC → RealEstateCore → RECON IO transformation rules
 - Define semantic mappings for cross-standard interoperability
 - Coordinate with Solution Architects on integration implications
 

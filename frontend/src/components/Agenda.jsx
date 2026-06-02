@@ -3,13 +3,13 @@ import Reveal from './Reveal'
 
 const ITEMS = [
   { n: 1, type: 'info',       title: 'Mötets öppnande',                          sub: 'Genomgång av agenda',                                          min: 5  },
-  { n: 2, type: 'beslut',     title: 'Föregående protokoll',                    sub: '4 maj 2026',                                                  min: 5  },
-  { n: 3, type: 'info',       title: 'Lägesuppdatering – Spiral 1 Sprint 1',  sub: 'RAG-status, leveranser, pågående arbete',                       min: 15 },
-  { n: 4, type: 'beslut',     title: 'Uppföljning åtgärdspunkter',            sub: 'Från möte 2026-05-04',                                          min: 10 },
-  { n: 5, type: 'diskussion', title: 'Use case-status',                        sub: 'Hårdgjordyta · Grönytor · Skogssammansättning',                 min: 10 },
-  { n: 6, type: 'info',       title: 'Risker och beroenden',                  sub: 'R-03 · R-04 · R-05',                                            min: 5  },
-  { n: 7, type: 'beslut',     title: 'Beslut',                                sub: 'Grönytainventering i WS-20004',                                min: 5  },
-  { n: 8, type: 'info',       title: 'Nästa period & nästa möte',             sub: 'Prioriteringar juni 2026',                                    min: 5  },
+  { n: 2, type: 'beslut',     title: 'Föregående protokoll',                    sub: '18 maj 2026',                                                 min: 5  },
+  { n: 3, type: 'info',       title: 'Lägesuppdatering – Spiral 1',  sub: 'Leveranser: presentation och beslut i direktionen · behovsworkshop 29 maj',  min: 15 },
+  { n: 4, type: 'beslut',     title: 'Uppföljning åtgärdspunkter',            sub: 'Från möte 2026-05-18 (beslutspunkt 3 & 4 – förankring)',         min: 10 },
+  { n: 5, type: 'diskussion', title: 'Use case-status',                        sub: 'Hårdgjorda ytor · Grönytor · Skog · nya behov från workshop',          min: 15 },
+  { n: 6, type: 'info',       title: 'Risker och beroenden',                  sub: 'Bemanning · Datalatens · Inlåsning i proprietära gränssnitt',     min: 5  },
+  { n: 7, type: 'beslut',     title: 'Beslutspunkter',                        sub: 'Use case-portfölj efter behovsworkshop',                       min: 5  },
+  { n: 8, type: 'info',       title: 'Nästa period & nästa möte',             sub: 'Prioriteringar juni–juli 2026',                                min: 5  },
 ]
 
 const TYPE = {
@@ -30,7 +30,7 @@ export default function Agenda() {
         <Reveal>
           <div className="text-center mb-12">
             <p className="text-accent/70 text-xs tracking-[0.25em] uppercase mb-4 font-medium">
-              Styrgrupp · 18 maj 2026
+              Styrgrupp · 1 juni 2026
             </p>
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-4 font-bold">
               Agenda

@@ -1,4 +1,4 @@
-# Mötesnotering – Styrgruppsmöte RECON/SPADE
+# Mötesnotering – Styrgruppsmöte RECON
 
 **Datum:** 2026-05-04
 **Typ:** Styrgruppsmöte

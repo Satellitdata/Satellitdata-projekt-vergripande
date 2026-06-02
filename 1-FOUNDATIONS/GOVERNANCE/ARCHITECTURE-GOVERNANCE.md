@@ -3,13 +3,13 @@
 **Version**: 1.0.0  
 **Date**: 2026-02-26  
 **Status**: 🟢 Active  
-**Purpose**: Define governance structures, decision processes, and ADR framework for SPADE architecture
+**Purpose**: Define governance structures, decision processes, and ADR framework for RECON architecture
 
 ---
 
 ## Overview
 
-Architecture Governance defines **who decides what** and **how decisions are made** in SPADE. This document establishes:
+Architecture Governance defines **who decides what** and **how decisions are made** in RECON. This document establishes:
 
 1. **Governance Bodies**: Councils/boards aligned to architecture layers
 2. **Decision Authority**: Which bodies approve which decisions
@@ -497,7 +497,7 @@ Need to select database technology for storing tenant data (IO-01-Tenant) includ
 
 **Why is this decision significant?**
 
-Database choice affects performance, GDPR compliance, operational complexity, and vendor lock-in risk. This is the first major data store decision for SPADE.
+Database choice affects performance, GDPR compliance, operational complexity, and vendor lock-in risk. This is the first major data store decision for RECON.
 
 ---
 

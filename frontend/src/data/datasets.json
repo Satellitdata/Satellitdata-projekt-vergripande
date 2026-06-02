@@ -404,13 +404,13 @@
       "availability": "free",
       "license": "Fri och öppen (kombinerade källor)",
       "accessUrl": "https://dataspace.copernicus.eu/",
-      "description": "Sammansatta analyser korsrefererar flera satellitdatakällor med kommunala register och nationella databaser för att skapa insikter som ingen enskild datakälla kan ge. Dessa representerar den högsta innovationspotentialen – och identifierades i Sundsvallsprojektets behovsanalys (februari 2026) som de mest värdeskapande tillämpningarna.",
+      "description": "Sammansatta analyser korsrefererar flera satellitdatakällor med kommunala register och nationella databaser för att skapa insikter som ingen enskild datakälla kan ge. Omvärldsspaning visar att dessa typer av flerlagersanalyser representerar den högsta innovationspotentialen – inspiration för vilka tillämpningar som skulle kunna utvecklas i RECON.",
       "tags": ["sammansatt", "flerlagersanalys", "fri", "copernicus"],
       "useCases": [
         {
           "title": "Dynamisk rasriskbedömning",
           "category": "Sammansatta analyser",
-          "description": "Omvandlar statiska riskkartor till ett dynamiskt riskindex som eskalerar när flera faktorer sammanfaller – t.ex. accelererande markrörelse i lermarker under kraftigt regn efter nylig skogsröjning. Högst poäng i Sundsvallsprojektets prioriteringsmatris (23/25).",
+          "description": "Omvandlar statiska riskkartor till ett dynamiskt riskindex som eskalerar när flera faktorer sammanfaller – t.ex. accelererande markrörelse i lermarker under kraftigt regn efter nylig skogsröjning. Exempel på tillämpning som andra aktörer (forskning, internationella kommuner) lyft fram som högvärdig flerlagersanalys.",
           "sources": ["InSAR Sweden (EGMS)", "SMHI nederbördsdata", "Sentinel-2", "SGI/SGU geologiska kartor"]
         },
         {

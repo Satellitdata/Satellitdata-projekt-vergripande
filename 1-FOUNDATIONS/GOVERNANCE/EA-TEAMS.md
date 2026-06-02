@@ -9,7 +9,7 @@
 
 ## Overview
 
-The SPADE Enterprise Architecture program operates with **specialized disciplines** aligned to Zachman Framework layers and architecture domains. Each discipline has distinct responsibilities, artifacts, and governance rules to ensure quality and consistency.
+The RECON Enterprise Architecture program operates with **specialized disciplines** aligned to Zachman Framework layers and architecture domains. Each discipline has distinct responsibilities, artifacts, and governance rules to ensure quality and consistency.
 
 This document defines:
 
@@ -33,7 +33,7 @@ This document defines:
 
 **Key Responsibilities**:
 
-- Define SPADE vision {{DOMAIN_CONTEXT}}
+- Define RECON vision {{DOMAIN_CONTEXT}}
 - Establish architecture principles {{PRINCIPLE_EXAMPLES}}
 - Track program progress and communicate to stakeholders
 - Ensure alignment with {{STANDARDS_BODIES}}
@@ -69,7 +69,7 @@ This document defines:
 
 - Design conceptual information models (OG-XX Object Groups, IO-XX Information Objects) {{DOMAIN_ENTITIES}}
 - Apply IRM methodology and Zachman framework to information classification
-- Map SPADE concepts to standards {{STANDARDS_MAPPING}}
+- Map RECON concepts to standards {{STANDARDS_MAPPING}}
 - Maintain semantic integrity across {{DOMAIN_AREAS}}
 - Document information relationships and constraints {{DOMAIN_CONSTRAINTS}}
 

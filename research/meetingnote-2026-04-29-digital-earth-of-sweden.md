@@ -45,7 +45,7 @@
 - Digital Earth of Sweden erbjuder/exponerar openEO-endpoint för åtkomst till sitt datalager.
 - Användaren kan skicka processgraf (workflow) via API och få tillbaka resultat – t.ex. NDVI, kompositer, tidsserier.
 - **Repository / kodåtkomst:** [länk eller referens till repo/dokumentation]
-- Relevanst för SPADE: möjliggör skalbar bearbetning av EO-data utan att bygga egen infrastruktur.
+- Relevanst för RECON: möjliggör skalbar bearbetning av EO-data utan att bygga egen infrastruktur.
 
 **Kodexempel – anslutning och ladda datacube:**
 

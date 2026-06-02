@@ -14,7 +14,7 @@ const COMPLETED = [
   'Hårdgjordyta/dagvatten: Lena påbörjat kartläggning av use case',
   'Partikelmätning identifierat – satellitdata kompletterar markbaserade sensorer',
   'Styrgruppen begärde "fail case"-avsnitt: vad kan vi INTE göra idag?',
-  'Grönytadigitalisering lyft som strategisk möjlighet (drönare → Sentinel-2 NDVI)',
+  'Grönytadigitalisering lyft som strategisk möjlighet (drönare → satellit-vegetationsindex)',
   'Skogssammansättning (lövskog/barrskog) identifierat som lovande use case',
   'Kombinerad dataplattform (luft + grönyta + hårdyta + skog) = målbild Spiral 2–3',
 ]
@@ -23,14 +23,14 @@ const ACTIONS = [
   { text: 'Use case-specifikation hårdgjordyta/dagvatten – presenteras idag', owner: 'Lena', due: '2026-05-18', done: false },
   { text: 'Behovsformulering partikelmätning + lämpliga datakällor', owner: 'TBD', due: '2026-05-18', done: false },
   { text: '"Fail case"-avsnitt till statusrapport (latens, upplösning, täckning)', owner: 'Malin Lampa', due: '2026-05-18', done: false },
-  { text: 'Grönytainventering – utreda inkludering i WS-20004-scope', owner: 'Malin Lampa', due: '2026-05-18', done: false },
-  { text: 'Behovsverifiering skogssammansättning (Sentinel-2 tidsserie)', owner: 'TBD', due: '2026-05-18', done: false },
+  { text: 'Grönytainventering – utreda inkludering i kommande upphandling', owner: 'Malin Lampa', due: '2026-05-18', done: false },
+  { text: 'Behovsverifiering skogssammansättning (satellit-tidsserie)', owner: 'TBD', due: '2026-05-18', done: false },
 ]
 
 const RISKS_NOTED = [
-  { id: 'R-03', text: 'Copernicus-latens räcker ej för operativt värde (NDVI)', level: 'lag' },
-  { id: 'R-04', text: 'Inlåsning i proprietära gränssnitt vid upphandling', level: 'hog' },
-  { id: 'R-05', text: 'Presentationskomplexitet – teknik vs. politisk/strategisk nivå', level: 'medel' },
+  { id: 'Datalatens', text: 'Copernicus-latens räcker ej för operativt värde (vegetationsindex)', level: 'lag' },
+  { id: 'Inlåsning', text: 'Inlåsning i proprietära gränssnitt vid upphandling', level: 'hog' },
+  { id: 'Presentation', text: 'Presentationskomplexitet – teknik vs. politisk/strategisk nivå', level: 'medel' },
 ]
 
 const LEVEL_STYLE = {
@@ -51,7 +51,7 @@ export default function PreviousMeeting() {
             </div>
             <div>
               <p className="text-white/90 font-medium text-sm">Föregående protokoll – 4 maj 2026</p>
-              <p className="text-white/40 text-xs">Styrgruppsmöte RECON/SPADE · Sammanfattning</p>
+              <p className="text-white/40 text-xs">Styrgruppsmöte RECON · Sammanfattning</p>
             </div>
           </div>
         </Reveal>

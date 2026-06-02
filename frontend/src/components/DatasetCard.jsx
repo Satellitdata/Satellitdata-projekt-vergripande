@@ -84,7 +84,7 @@ export default function DatasetCard({ dataset }) {
               {/* Use cases */}
               <div>
                 <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-                  <span>Kommunala användningsexempel</span>
+                  <span>Omvärldsspaning · möjliga användningsområden</span>
                 </h4>
                 <div className="space-y-3">
                   {dataset.useCases.map((uc, idx) => (

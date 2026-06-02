@@ -3,13 +3,13 @@
 **Version**: 1.0.0  
 **Date**: 2026-02-26  
 **Status**: 🟢 Active  
-**Purpose**: Define architectural principles that guide all design and decision-making in SPADE
+**Purpose**: Define architectural principles that guide all design and decision-making in RECON
 
 ---
 
 ## Overview
 
-Architecture Principles are **foundational rules** that guide all architectural decisions in SPADE. Principles are **hierarchical** - overarching enterprise principles cascade to layer-specific principles, creating a coherent decision framework from strategy to operations.
+Architecture Principles are **foundational rules** that guide all architectural decisions in RECON. Principles are **hierarchical** - overarching enterprise principles cascade to layer-specific principles, creating a coherent decision framework from strategy to operations.
 
 **Key Concept**: Every Architecture Decision Record (ADR) must reference at least one principle. If no principle exists to govern a decision, this indicates a **principle gap** requiring principle creation first.
 
@@ -17,7 +17,7 @@ Architecture Principles are **foundational rules** that guide all architectural 
 
 ## Principle Hierarchy Structure
 
-Principles are organized in **5 layers** aligned with the Zachman Framework adaptation used in SPADE:
+Principles are organized in **5 layers** aligned with the Zachman Framework adaptation used in RECON:
 
 ```
 Enterprise Principles (AP-01 to AP-10)
@@ -71,7 +71,7 @@ Enterprise Principles (AP-01 to AP-10)
 #### AP-02: BIM-to-Operations Flow
 
 **Statement**: Unbroken information lifecycle from design to operations  
-**Rationale**: BIM data from architects becomes useless PDFs in property operations. SPADE solves the ConTech/PropTech gap.  
+**Rationale**: BIM data from architects becomes useless PDFs in property operations. RECON solves the ConTech/PropTech gap.  
 **Implications**:
 
 - IFC import capability is mandatory

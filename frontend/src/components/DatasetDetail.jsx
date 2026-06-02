@@ -60,7 +60,7 @@ export default function DatasetDetail({
       {showUseCases && dataset.useCases?.length > 0 && (
         <div>
           <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-            <Lightbulb className="w-3.5 h-3.5" /> Kommunala användningsexempel
+            <Lightbulb className="w-3.5 h-3.5" /> Omvärldsspaning · möjliga användningsområden
           </h4>
           <div className="space-y-3">
             {dataset.useCases.map((uc, idx) => (

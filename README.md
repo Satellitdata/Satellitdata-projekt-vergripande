@@ -1,4 +1,4 @@
-# Satellite Planning Area Digger Edition (SPADE)
+# Satellite Planning Area Digger Edition (RECON)
 
 **Version**: 0.1.0 (Bootstrap)  
 **Status**: Foundation Phase  
@@ -8,7 +8,7 @@
 
 ## Overview
 
-Satellite Planning Area Digger Edition (SPADE) is an architecture initiative to [**DESCRIBE YOUR VISION HERE**].
+Satellite Planning Area Digger Edition (RECON) is an architecture initiative to [**DESCRIBE YOUR VISION HERE**].
 
 **Problem Statement**: [**DESCRIBE THE PROBLEM YOU'RE SOLVING**]
 
@@ -28,7 +28,7 @@ Satellite Planning Area Digger Edition (SPADE) is an architecture initiative to 
 ## Repository Structure
 
 ```
-SPADE/
+RECON/
 ├── 0-EXECUTIVE-DASHBOARD/         Executive visibility and tracking
 ├── 1-FOUNDATIONS/                 Core principles and governance
 ├── 2-CONCEPTUAL-ARCHITECTURE/     Domain models and patterns (logical)

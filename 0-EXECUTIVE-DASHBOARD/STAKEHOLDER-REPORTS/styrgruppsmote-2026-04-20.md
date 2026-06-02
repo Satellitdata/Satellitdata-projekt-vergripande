@@ -1,4 +1,4 @@
-# Styrgruppsmöte RECON/SPADE
+# Styrgruppsmöte RECON
 ## Agenda & Lägesuppdatering
 
 **Datum:** 20 april 2026  

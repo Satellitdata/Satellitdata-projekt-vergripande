@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import Agenda from './components/Agenda'
 import Introduction from './components/Introduction'
 import ScopeVisualization from './components/ScopeVisualization'
 import Ecosystem from './components/Ecosystem'
@@ -26,7 +25,6 @@ export default function App() {
         {page === 'home' ? (
           <>
             <Hero />
-            <Agenda />
             <Introduction />
             <ScopeVisualization />
             <Ecosystem />
