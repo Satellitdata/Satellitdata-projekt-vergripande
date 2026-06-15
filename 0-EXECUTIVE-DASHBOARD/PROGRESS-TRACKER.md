@@ -3,7 +3,8 @@
 **Projekt:** RECON – Resilient miljö- och samhällsobservationsnod  
 **Finansiär:** Rymdstyrelsen  
 **Projektperiod:** 2026-01-01 – 2027-12-31  
-**Senast uppdaterad:** 2026-03-05  
+**Senast uppdaterad:** 2026-06-15  
+**Ansvarig utvecklare (Spiral 1):** Björn Laurell (Techseed, via Techseeds avtal) – startdatum 2026-06-15  
 **Projektledare:** Malin Lampa (Techseed)  
 **Styrgruppordförande:** Markus Matteby (Sundsvalls kommun)
 
@@ -13,9 +14,10 @@
 
 | Spiral | Period | Status | Framsteg |
 |--------|--------|--------|----------|
-| **Fas 0** – Foundation & Governance | Feb–Mar 2026 | 🟡 Pågår | 40% |
-| **Spiral 1** – Minsta samverkan | Mar–Jul 2026 | ⚪ Ej startad | 0% |
-| **Spiral 2** – Realtid och styrning | Aug–Dec 2026 | ⚪ Ej startad | 0% |
+| **Fas 0** – Foundation & Governance | Feb–Mar 2026 | ✅ Klar | 100% |
+| **Pre-Spiral 1** – Behovsfördjupning & Teknisk utredning | Apr–Jun 2026 | 🟡 Pågår | 70% |
+| **Spiral 1** – Minsta samverkan | Jul–Sep 2026 | ⚪ Ej startad | 0% |
+| **Spiral 2** – Realtid och styrning | Okt–Dec 2026 | ⚪ Ej startad | 0% |
 | **Spiral 3** – Automatisering och AI | Jan–Jun 2027 | ⚪ Ej startad | 0% |
 | **Spiral 4** – Federerad intelligens | Jul–Dec 2027 | ⚪ Ej startad | 0% |
 
@@ -27,7 +29,12 @@
 
 | Arbetsström | Ansvarig | Status | Kommentar |
 |-------------|----------|--------|-----------|
-| WS0: Foundation & Governance | Malin Lampa | 🟡 Gul | Charter och backlog under arbete |
+| WS0: Foundation & Governance | Malin Lampa | 🟢 Grön | Charter och backlog klar. Fas 0 avslutad. |
+| WS-PRE: Behovsfördjupning UC-2.15 Träd | Malin Lampa / SLU | � Grön | ✅ Beslutad av styrgruppen 2026-06-15. Primärt use case för Spiral 1. |
+| WS-PRE: Behovsfördjupning UC-2.5 UHI | Malin Lampa / SLU | 🟡 Gul | Tre dimensioner definierade. Baslinjekrav klar. |
+| WS-PRE: Context broker-utredning | Björn Laurell | 🟢 Grön | Björn Laurell startad 2026-06-15 (via Techseeds avtal). Sprint 1: kartlägg begränsningar i nuvarande 2 broker-lösningar. |
+| WS-PRE: Förslag broker-förmåga & datakontrakt | Björn Laurell | 🟡 Gul | Sprint 1: utred hur första lilla datakontraktet bör utvecklas givet broker-arkitekturen. |
+| WS-PRE: Kontextdriven frontend | Malin Lampa | 🟢 Grön | Klickbara use case-kort med rik modal klar. Driftsätts i demo-miljö. |
 | WS1: Gemensam karta (Spiral 1) | TBD | ⚪ Ej startad | Väntar på Spiral 1-kickoff |
 | WS2: Realtid och styrning (Spiral 2) | TBD | ⚪ Ej startad | — |
 | WS3: Automatisering och AI (Spiral 3) | TBD | ⚪ Ej startad | — |
@@ -82,7 +89,52 @@
 
 ---
 
-## Spiral 1 – Minsta samverkan (Mar–Jul 2026)
+## Pre-Spiral 1 – Behovsfördjupning & Teknisk utredning (Apr–Jun 2026)
+
+> **Syfte:** Bygga den kunskapsbas och tekniska förutsättning som krävs för att kunna genomföra Spiral 1 med rätt scope och rätt arkitektur. Pre-sprintarbete körs på två parallella spår: verksamähetsbehovsfördjupning och teknisk infrastrukturutredning.
+
+### Spår A – Behovsworkshops: Urbana miljöer & Träd (UC-2.15 + UC-2.5)
+
+| ID | Aktivitet | Deltagare | Status | Datum |
+|----|-----------|-----------|--------|-------|
+| PRE-A1 | Behovsmöte – identifiera 14 kandidat-use cases (2.1–2.14) | Sundsvalls kommun, Malin Lampa | ✅ Klar | 2026-05-20 |
+| PRE-A2 | Behovsworkshop – fördjupning vattenkluster + UC-2.5 UHI | Sundsvalls kommun, Malin Lampa | ✅ Klar | 2026-05-29 |
+| PRE-A3 | Behovsworkshop – naturrestaureringsförordningen, Movium/SLU-samverkan | Sundsvalls kommun, Malin Lampa | ✅ Klar | 2026-06-04 |
+| PRE-A4 | Behovsmöte SLU med arborister – UC-2.15 Träd & UC-2.5 UHI fördjupning | Harald Klein (SLU), Hanna Fors (SLU), Cecilia (Sundsvall), Malin Lampa | ✅ Klar | 2026-06-11 |
+| PRE-A5 | Use case-spec UC-2.15 Urban träd & grönyta – datamognadsgap, nivåbaserad inventering, fjärranalys vs fält | Malin Lampa | ✅ Klar | 2026-06-12 |
+| PRE-A6 | Use case-spec UC-2.5 Urbana värmeöar – 3 dimensioner, ECOSTRESS, 10-årsscenario | Malin Lampa | ✅ Klar | 2026-06-12 |
+| PRE-A7 | Kontextdriven frontend-modal – träd- och UHI-informationsmodell, klickbara use case-kort | Malin Lampa | ✅ Klar | 2026-06-12 |
+
+**Nyckelinsikter från spår A:**
+- Städerna har nästan noll datamognad för urbana träd jämfört med skogsindustrins 100+ år av systematik.
+- Samma ytklassificering besvarar parallellt: dagvattentaxa, naturrestaureringsförordningen, krontäckning och i-Tree-beräkningar.
+- EU:s naturrestaureringsförordning kräver löpande krontäckningsmätning med 2024 som baslinje och mål från 2030.
+- UHI-baslinje måste etableras nu (2026) för att kunna mäta effekten av planerade grönskaåtgärder om 5 år.
+
+---
+
+### Spår B – Teknisk infrastruktur: Context broker-utredning & första datakontrakt
+
+> **Björn Laurell** startad 2026-06-15 som första utvecklare (via Techseeds avtal). Ansvarig för broker-utredning och första datakontrakt fr.o.m. Sprint 1.
+
+| ID | Aktivitet | Ansvarig | Status | Datum |
+|----|-----------|----------|--------|-------|
+| PRE-B1 | Kartläggning av diwise-arkitekturen (iot-agent, iot-core, context-broker, integration-cip-sdl) | Björn Laurell | ✅ Klar | 2026-06 |
+| PRE-B2 | **Utredning – två parallella Orion-LD context brokers** – Broker A (primär produktion + stor regelmotor) och Broker B (sekundär, oklart ägarskap, manuell synk) identifierade | Björn Laurell | 🟡 Pågår | 2026-06-30 |
+| PRE-B3 | **Förslag broker-förmåga – lösningsriktning** – Platta NGSI-LD-entiteter, OGC STAC, isolerat diwise IoT-lager. Regelmotor-beroenden utreds och dokumenteras. | Björn Laurell | 🟡 Pågår | 2026-06-30 |
+| PRE-B4 | **Första datakontrakt – Träd-entity** – NGSI-LD-entity `urn:ngsi-ld:Tree:sundsvall-*` utformat med OAuth2 client_credentials-flöde | Teknisk PL | ✅ Klar | 2026-06-12 |
+| PRE-B5 | Token exchange 2-partslösning – Sundsvall ↔ Orion-LD med JWT Bearer-autentisering, 4-stegslöde dokumenterat | Teknisk PL | ✅ Klar | 2026-06-12 |
+| PRE-B6 | Token exchange 3-partslösning – Sundsvall + Boverket ↔ Orion-LD-federation, broker bär multipla tokens, 5-stegsflöde dokumenterat | Teknisk PL | ✅ Klar | 2026-06-12 |
+| PRE-B7 | Governance-roadmap publicerad i frontend (GovernanceRoadmap-komponent) | Malin Lampa | ✅ Klar | 2026-06-12 |
+
+**Nyckelinsikter från spår B:**
+- Två parallella Orion-LD brokers med stor regelmotor är ett arkitekturproblem som måste adresseras före Spiral 1-lansering.
+- Broker är den enda parten som bär multipla tokens i 3-partsflödet – nästan en principiell insikt för federationsarkitekturen.
+- Träd-entity som första datakontrakt är ett konkret bevis på att mönstret fungerar – kan replikeras för dagvatten, UHI, parkeringsdata.
+
+---
+
+
 
 | WBS-ID | Uppgift | Ansvarig | Status | Förfaller |
 |--------|---------|----------|--------|-----------|
@@ -95,7 +147,7 @@
 
 ---
 
-## Spiral 2 – Realtid och styrning (Aug–Dec 2026)
+## Spiral 2 – Realtid och styrning (Okt–Dec 2026)
 
 | WBS-ID | Uppgift | Ansvarig | Status | Förfaller |
 |--------|---------|----------|--------|-----------|
@@ -111,8 +163,9 @@
 
 | Milstolpe | Datum | Status | Kriterier |
 |-----------|-------|--------|-----------|
-| **M0.1** Repository Operational | 2026-03-31 | 🟡 | Charter klar, backlog i GitHub, governance granskat |
-| **M1** Spiral 1 Demo (Rymdstyrelsen) | 2026-07-31 | ⚪ | Gemensam karta + satellitdata demonstrerat |
+| **M0.1** Repository Operational | 2026-03-31 | ✅ Klar | Charter klar, backlog i GitHub, governance granskat |
+| **M0.2** Behovsfördjupning & Teknisk utredning klar | 2026-06-30 | 🟡 Pågår | 4 workshops klara, UC-spec klara, broker-utredning pågår |
+| **M1** Spiral 1 Demo (Rymdstyrelsen) | 2026-09-30 | ⚪ | Gemensam karta + satellitdata demonstrerat |
 | **M1.5** Halvtidsrapport Rymdstyrelsen | 2026-09-01 | ⚪ | Halvtidsredovisning inlämnad |
 | **M2** Spiral 2 Klar | 2026-12-31 | ⚪ | Realtid + RBAC + spårbarhet driftsatt |
 | **M3** Spiral 3 Klar | 2027-06-30 | ⚪ | AI-detektion + automatiska ärenden |
@@ -130,6 +183,10 @@
 | R-04 | GDPR/datadelningsavtal försenar Spiral 1 | Medel | Medel | Juristgranskning tidigt, mallbilaga förberedd | Malin Lampa |
 | R-05 | Kompetensglapp – federerad inlärning (Spiral 4) | Hög | Medel | Akademisk partner, kompetenshöjning Spiral 2–3 | TBD |
 | R-06 | Ånge kommuns tekniska kapacitet otillräcklig | Låg | Medel | Stödinsats från Sundsvall, förenklat API för Ånge | Teknisk PL |
+| R-07 | **GIS-karta (behörighet/inloggning) skjuten ~3 år** – blockerar skalning till fler kommuner | Hög | Hög | Eskalerat i styrgruppen 2026-06-15; utred alternativt spår | Marcus Matteby |
+| R-08 | **Diwise-förvaltning i vakuum** – kritiska datapunkter kan sluta fungera innan förvaltningsgrupp på plats (Q4 2026) | Hög | Hög | Utreda alternativ förvaltning övergångsperiod; rekrytering PO pågår (Jari); beslutsunderlag till Mikael (Jens) | Marcus Matteby |
+| R-09 | **Intern process för tung administrativt** – utvecklingstakt otillräcklig i kvartalscykel | Hög | Hög | Agil planering frikopplad från kvartalscykel; Jari + Jens sätter upp egna testmiljöer (beslut 2026-06-15) | Malin Lampa |
+| R-10 | **Förvaltningsmodell saknas** – externt förvaltande kräver finansieringsmodell som ej är utredd | Medel | Hög | Utreda extern förvaltning + finansieringsmodell | Marcus Matteby |
 
 ---
 
@@ -139,18 +196,27 @@
 |---|-------|--------|----------------|------------|
 | B-01 | 2026-03-05 | GitHub Projects som primärt projektledningsverktyg | Malin Lampa | work-items.yaml → GitHub synk |
 | B-02 | 2026-03-05 | Spiralbaserad leveransstrategi (4 spiraler) | Styrgrupp | Se STRATEGIC-VISION-SATELLITDATA.md |
+| B-03 | 2026-06-15 | Björn Laurell startar som första utvecklare via Techseeds avtal | Malin Lampa | Sprint 1: broker-utredning + datakontrakt-förslag |
 
 ---
 
-## Nästa steg – Sprint 1 (v.10, denna vecka)
+## Nästa steg – Pre-Spiral 1 avslut (v.25–26, jun 2026)
 
-1. **WS-10011** – Skriv Vision Statement + affärsproblem i PROGRAM-CHARTER.md
-2. **WS-10012** – Definiera SO-1 till SO-3 (strategiska mål med datum)
-3. **WS-10013** – Bekräfta fasindelning och milstolpeplan med styrgrupp
-4. **WS-10014** – Populera intressentmatrisen (Rymdstyrelsen, kommuner, partners)
-5. **WS-10015** – Tilldela riskägare till R-01–R-06 i Charter
+**Spår A – Behovsfördjupning:**
+1. **PRE-A8** – Sammanställ UC-2.15 och UC-2.5 till Spiral 1-backlogg-items i work-items.yaml
+2. **PRE-A9** – Bekräfta Movium-synk: nästa utlysning (höst 2026) – kan RECON ansöka?
+3. **PRE-A10** – Identifiera vilka övriga 15 use cases som får rik modal-information (utanför träd/UHI)
 
-> Sprint 2 startar v.11 (12 mar): EA-TEAMS.md + arkitekturprinciper + ARB-setup
+**Spår B – Teknisk infrastruktur (Björn Laurell, Sprint 1):**
+4. **PRE-B8** – Kartlägg och dokumentera begränsningarna i de **två befintliga broker-lösningarna**: Broker A (primär + regelmotor) och Broker B (sekundär, manuell synk) – vad fungerar inte, vad låser in oss?
+5. **PRE-B9** – Ge ett konkret förslag på hur **första lilla datakontraktet** (Träd-entity) bör utvecklas givet broker-arkitekturen – format, autentisering, ägarskap
+6. **PRE-B10** – Teknisk spärr: verifiera att Orion-LD federation fungerar med 2-partslösningen i testmiljö
+
+**Övrigt:**
+7. **Styrgrupp** – Presentera Pre-Spiral 1-resultat och bekräfta Spiral 1-scope (nästa möte)
+8. **Rymdstyrelsen** – Uppdatering med Pre-Spiral 1-framsteg inför halvtidsrapport M1.5
+
+> Spiral 1 planeras starta juli 2026 – förutsätter att broker-utredningen (PRE-B8) och scope-bekräftelsen (punkt 7) är klara.
 
 ---
 

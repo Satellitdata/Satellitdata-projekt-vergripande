@@ -6,6 +6,7 @@ import GovernanceRoadmap from './GovernanceRoadmap'
 import TechnicalArchitecture from './TechnicalArchitecture'
 import InformationModel from './InformationModel'
 import PreSprintBoard from './PreSprintBoard'
+import Team from './Team'
 
 const TABS = [
   { id: 'agenda',        label: 'Styrgruppsmöte' },
@@ -15,6 +16,7 @@ const TABS = [
   { id: 'capabilities',  label: 'Tekniska förmågor' },
   { id: 'governance',    label: 'Governance-färdplan' },
   { id: 'sprint',        label: 'Pre-sprint board' },
+  { id: 'team',          label: 'Team' },
 ]
 
 export default function ProjectInfoPage() {
@@ -56,6 +58,7 @@ export default function ProjectInfoPage() {
       {activeTab === 'architecture'  && <TechnicalArchitecture />}
       {activeTab === 'capabilities'  && <TechnicalCapabilities />}
       {activeTab === 'governance'    && <GovernanceRoadmap />}
+      {activeTab === 'team'          && <Team />}
     </div>
   )
 }

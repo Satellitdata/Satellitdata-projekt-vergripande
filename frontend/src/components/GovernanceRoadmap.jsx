@@ -1,4 +1,4 @@
-import { ShieldCheck, FileText, Network, Users, Database, BookOpen, AlertTriangle, Scale } from 'lucide-react'
+import { ShieldCheck, FileText, Network, Users, Database, BookOpen, AlertTriangle, Scale, ExternalLink, GitBranch, Layers, Zap, Key, ArrowRight, ArrowRightLeft, TreePine } from 'lucide-react'
 import Reveal from './Reveal'
 
 /**
@@ -10,148 +10,127 @@ import Reveal from './Reveal'
  */
 
 const GOVERNANCE_AREAS = [
-  // ── Informationsägarskap ─────────────────────────────────────────────────
+  // ── Aktivitet 3: Broker-konsolidering ───────────────────────────────────
   {
-    id: 'agarskap',
-    label: 'Informationsägarskap',
-    Icon: BookOpen,
+    id: 'broker-konsolidering',
+    label: 'Aktivitet 3 · Beslut om broker-konsolidering',
+    Icon: GitBranch,
     color: 'accent',
-    summary: 'Varje datamängd och lager måste ha en namngiven ägare med mandat att besluta om åtkomst, uppdateringscykel och radering.',
+    summary: 'Utredningen av de två Orion-LD-instanserna (Aktivitet 1) ska mynna ut i ett konkret arkitekturbeslut: avveckla, slå ihop eller rollseparera. Beslutet är blockerat om det inte fattas före Spiral 1-start.',
     spiral: 'S1',
-    spiralNote: 'Beslutas och registreras i Spiral 1 – förutsättning för allt annat.',
-    enables: ['2.9 Integrerad lägesbild', '2.11 Datakännedom & metadata', 'Observation & insamling', 'Lägesbild & visualisering'],
+    spiralNote: 'Måste beslutas innan fler entitetstyper läggs till – annars ökar komplexiteten okontrollerat.',
+    enables: ['UC-2.15 Trädinventering', 'UC-2.5 Urbana värmeöar', 'UC-2.2 Dagvattentaxa', 'Alla framtida datakontrakt'],
     tasks: [
-      'Utse informationsägare per datalager (kommunal organisation)',
-      'Upprätta ett tillgångsregister med ägarskap, uppdateringscykel och sekretessnivå',
-      'Fastslå vem som har mandat att dela data utanför kommunen',
+      'Presentera utredningsresultat för teknisk styrgrupp – rekommendation med konsekvensanalys',
+      'Besluta: sammanfoga till en broker med tydliga namespaces ELLER rollseparera (IoT-broker vs. analytisk broker)',
+      'Fastslå migreringsplan för befintliga regler i Broker B – vem äger, vad avvecklas, vad bevaras',
+      'Definiera acceptanskriterier: vad krävs för att en ny entitetstyp godkänns i produktion',
     ],
   },
-  // ── Dataavtalsramverk ────────────────────────────────────────────────────
+  // ── Aktivitet 4: Krontäckningsbaslinje ─────────────────────────────────
   {
-    id: 'dataavtal',
-    label: 'Dataavtalsramverk',
+    id: 'krontackning-baslinje',
+    label: 'Aktivitet 4 · Krontäckningsbaslinje 2026',
+    Icon: TreePine,
+    color: 'success',
+    summary: 'EU:s naturrestaureringsförordning fastslår 2024 som referensår och kräver att krontäckningsgraden ökar till tillfredsställande nivåer från 2030. Baslinjen måste etableras nu – utan den finns inget att mäta mot.',
+    spiral: 'S1',
+    spiralNote: 'Tidskritiskt: ju längre baslinjemätningen skjuts upp, desto svagare är jämförelseunderlaget.',
+    enables: ['Naturrestaureringsförordningen 2030', 'UC-2.15 Trädinventering', 'UC-2.2 Dagvattentaxa (grönyta)', 'i-Tree-beräkningar'],
+    tasks: [
+      'Beställ Boverkets krontäckningsdata (1.1 m GeoTIFF) via FTP – granska användningsvillkor',
+      'Registrera Sundsvalls krontäckningsgrad per stadsdelsnivå med 2024/2026 som basår',
+      'Koppla baslinjen till trädinventeringens positioner – validera mot befintliga drönarmätningar',
+      'Definiera uppdateringscykel: hur ofta ska krontäckning mätas om? (förslag: årligen via Sentinel-2)',
+      'Synka format med det nationella krontäckningssystem Boverket driver mot – undvik parallella system',
+    ],
+  },
+  // ── Aktivitet 5: UHI-temperaturbaslinje ─────────────────────────────────
+  {
+    id: 'uhi-baslinje',
+    label: 'Aktivitet 5 · UHI-temperaturbaslinje 2026',
+    Icon: Zap,
+    color: 'warning',
+    summary: 'Om kommunen ska kunna mäta effekten av grönska-åtgärder om 5 år måste en temperaturbaslinje etableras nu. Utan den är det omöjligt att bevisa att plantering av träd faktiskt sänkte temperaturen.',
+    spiral: 'S1',
+    spiralNote: 'Varje vecka utan baslinje minskar jämförbarheten – sommarens mätningar är strategiskt viktiga.',
+    enables: ['UC-2.5 Urbana värmeöar', 'Movium-samverkan SLU', 'Klimatanpassningsplan', '5-årseffektmätning'],
+    tasks: [
+      'Aktivera MSB:s nationella värmekartering (30 m-raster) som referenslager – dokumentera datum och version',
+      'Komplettera med ECOSTRESS-data för sommarsäsongen 2026 – hög temporal upplösning under värmeböljar',
+      'Identifiera 5–10 prioriterade mätpunkter (centrala torget + 4–6 jämförelseplatser med varierande grönska)',
+      'Koppla temperaturpunkterna till planerade träd-/grönska-åtgärder – datum och plats dokumenteras',
+      'Definiera protokoll för nästa jämförbara värmeböljetillfälle: samma sensor, samma position, samma normering',
+    ],
+  },
+  // ── Aktivitet 6: Fler datakontrakt ──────────────────────────────────────
+  {
+    id: 'fler-kontrakt',
+    label: 'Aktivitet 6 · Utöka datakontrakt: dagvatten + UHI',
     Icon: FileText,
     color: 'violet',
-    summary: 'Standardiserade avtalsmallar som reglerar ändamålsbegränsning, lagringstid, vidarebefordran och exiträtt vid datadelning med externa aktörer.',
+    summary: 'Träd-entiteten (Aktivitet 2) etablerar mönstret. Nästa steg är att replikera det för dagvatten och UHI-temperatur – tre parallella kontrakt som var och en testas mot 2-partsflödet innan federation läggs till.',
     spiral: 'S1',
-    spiralNote: 'Mallar tas fram i Spiral 1; tecknas när S2-delning startar.',
-    enables: ['2.13 Vattenuttag & nivåer', '2.16 Dricksvatten', 'Federerad samverkan', 'Interoperabilitet & öppenhet'],
+    spiralNote: 'Börja med dagvatten (koppling till UC-2.2 och taxa-användaren) som andra kontrakt – starkast verksamhetsbehov.',
+    enables: ['UC-2.2 Dagvattentaxa', 'UC-2.5 Urbana värmeöar', 'UC-2.6 Bäckar & diken', 'Federerad 3-partsmodell'],
     tasks: [
-      'Ta fram en standardavtalsmall för datadelning (bilateral och multilateral)',
-      'Inkludera klausuler för ändamålsbegränsning, retentionstid och incidentnotifiering',
-      'Besluta vem som är avtalspart på kommunsidan (juridisk enhet)',
+      'Definiera Dagvatten-entity: urn:ngsi-ld:DrainageArea – hårdgjord yta %, grönyta %, fastighetsbeteckning',
+      'Definiera TemperatureObservation-entity: urn:ngsi-ld:TemperatureObservation – position, värde, tidsstämpel, sensor',
+      'Implementera och testa 2-partsflöde för respektive entitet (Keycloak → Orion-LD)',
+      'Dokumentera scheman i ett enkelt kontraktregister (version, ägare, godkännanddatum)',
+      'Fastslå process: ingen ny entitetstyp i produktion utan godkänt schema – vem beslutar?',
     ],
   },
-  // ── Källgodkännande & insamlingsavtal ────────────────────────────────────
+  // ── Aktivitet 7: OGC STAC-index ─────────────────────────────────────────
   {
-    id: 'kallgodkannande',
-    label: 'Källgodkännande & insamlingsavtal',
+    id: 'ogc-stac',
+    label: 'Aktivitet 7 · OGC STAC-index för geospatial data',
     Icon: Database,
     color: 'accent',
-    summary: 'Varje datakälla – Sentinel/Copernicus, Lantmäteriet, SGU, kommersiella leverantörer – kräver ett godkännandeflöde och ett registrerat avtal innan data matas in.',
+    summary: 'Satellitdata, rasterdata och tidserier är inte NGSI-LD-entiteter – de är geospatiala datamängder som behöver ett eget katalogformat. OGC STAC separerar observation-indexet från IoT-kontexten och gör data sökbar utan att belasta brokern.',
     spiral: 'S1–S2',
-    spiralNote: 'Processen designas i S1; avtal tecknas löpande från S2.',
-    enables: ['2.6 Bäckar & diken', '2.3+2.7 Höjddata', '2.15 Markfuktighet', 'Observation & insamling'],
+    spiralNote: 'Designas i S1 parallellt med brokerutredningen; driftsätts i S2 när första satellitanalyser levereras.',
+    enables: ['Satellitdata Sentinel-2/Landsat', 'Krontäckningsdata Boverket', 'ECOSTRESS UHI', 'Copernicus-produkter'],
     tasks: [
-      'Identifiera och registrera alla datakällor med ägarskap och licenstyp',
-      'Upprätta ett godkännandeflöde (vem signerar för respektive källa)',
-      'Säkerställ att Copernicus/ESA-villkor täcker kommunal vidaredistribution',
+      'Utvärdera open source STAC-servrar (t.ex. stac-server, pgstac) – krav: lätt att driftsätta i Sundsvalls infra',
+      'Definiera STAC Collection per datakälla: krontäckning, UHI-temperatur, NDVI-tidsserier',
+      'Koppla STAC-items till NGSI-LD-entiteter via stabila identifierare (Tree-ID → STAC asset-länk)',
+      'Verifiera att Copernicus- och Boverket-licensvillkor tillåter intern indexering och caching',
     ],
   },
-  // ── Modellregister & versionshantering ──────────────────────────────────
+  // ── Aktivitet 8: Movium-samverkan ────────────────────────────────────────
   {
-    id: 'modellregister',
-    label: 'Modellregister & versionshantering',
-    Icon: Database,
-    color: 'success',
-    summary: 'Alla analysmodeller (NDVI-index, klassificeringsmodeller, SAR-algoritmer) versionshanteras och godkänns av utsedd modellägarfunktion innan de används för beslutsunderlag.',
-    spiral: 'S2',
-    spiralNote: 'Behövs när första skarpa analyser levereras i S2.',
-    enables: ['2.5 Urbana värmeöar', '2.4 Restaurering', '2.14 Sidsjön', '2.1 Bygglov', 'Analys & förändringsdetektion'],
-    tasks: [
-      'Sätt upp ett enkelt modellregister (version, ägare, godkännanddatum, dataset-referens)',
-      'Definiera minimikrav på konfidensvärden för delat beslutsunderlag',
-      'Fastslå krav på reproducerbarhet – vilka artefakter måste sparas',
-    ],
-  },
-  // ── Åtkomst- & sekretessmodell ───────────────────────────────────────────
-  {
-    id: 'atkomst',
-    label: 'Åtkomst- & sekretessmodell',
-    Icon: ShieldCheck,
-    color: 'success',
-    summary: 'Rollbaserade vyer och åtkomstnivåer definieras gemensamt – vilken aktör ser vilket lager, och vem beslutar om höjd behörighet. Klassificering sker per lager, inte per system.',
-    spiral: 'S2',
-    spiralNote: 'Måste finnas innan integrerad lägesbild delas över förvaltningsgränser.',
-    enables: ['2.9 Integrerad lägesbild', '2.16 Dricksvatten', 'Lägesbild & visualisering', 'Plattform, säkerhet & drift'],
-    tasks: [
-      'Definiera klassificeringsnivåer (öppen / intern / begränsad) per datalager',
-      'Kartlägg roller och behörighetsbehov för varje förvaltning som ska dela data',
-      'Upprätta process för att bevilja och återkalla höjd behörighet',
-    ],
-  },
-  // ── Schemastyrning (API-råd) ─────────────────────────────────────────────
-  {
-    id: 'schemastyrning',
-    label: 'Schemastyrning · API-råd',
-    Icon: Network,
-    color: 'violet',
-    summary: 'Gemensamma datakontrakt och API-scheman godkänns av ett API-råd och versionsmarkeras. Ingen part ändrar ett delat schema ensidigt utan förändringsprocess.',
-    spiral: 'S2',
-    spiralNote: 'Krävs när data börjar delas mellan förvaltningar och externa aktörer.',
-    enables: ['2.9 Integrerad lägesbild', '2.11 Datakännedom & metadata', 'Interoperabilitet & öppenhet', 'Federerad samverkan'],
-    tasks: [
-      'Inrätta ett API-råd (eller utse en befintlig grupp) med mandat att godkänna scheman',
-      'Välj en versionshanteringsstrategi för datakontrakt (semantic versioning)',
-      'Dokumentera beroendeanalysprocess vid ny integration – exitstrategi obligatorisk vid proprietär koppling',
-    ],
-  },
-  // ── Tillitsmodell & federationsråd ──────────────────────────────────────
-  {
-    id: 'tillitsmodell',
-    label: 'Tillitsmodell & federationsråd',
+    id: 'movium',
+    label: 'Aktivitet 8 · Movium/SLU-samverkan – höstansökan 2026',
     Icon: Users,
-    color: 'accent',
-    summary: 'Deltagande organisationer godkänns och klassificeras av ett federationsråd. Rådet har mandat att häva åtkomst och hanterar tvärsektoriella frågor kring datadelning.',
-    spiral: 'S2–S3',
-    spiralNote: 'Grundnivå etableras i S2 (kommunnivå); utvidgas i S3 när region/myndighet ansluter.',
-    enables: ['2.13 Vattenuttag & nivåer', '2.16 Dricksvatten', 'Federerad samverkan', 'Plattform, säkerhet & drift'],
-    tasks: [
-      'Definiera federationsrådets sammansättning, mandat och mötescykel',
-      'Fastslå tillitsklasser och de krav som gäller per klass',
-      'Upprätta en lista över vilka organisationer som är aktuella parter i S2',
-    ],
-  },
-  // ── Incidenthantering & återkallelse ────────────────────────────────────
-  {
-    id: 'incident',
-    label: 'Incidenthantering & återkallelse',
-    Icon: AlertTriangle,
-    color: 'warning',
-    summary: 'En gemensam eskaleringsväg för dataintrång, felaktig delning eller missbruk – med tydliga återkallelserutiner per aktör och krav på notifieringstid.',
-    spiral: 'S2',
-    spiralNote: 'Måste finnas på plats när data börjar delas externt.',
-    enables: ['Federerad samverkan', 'Plattform, säkerhet & drift'],
-    tasks: [
-      'Definiera incidentklasser och notifieringskrav (GDPR kräver 72h)',
-      'Upprätta återkallelseprocedur per aktör och datalager',
-      'Testa och öva eskaleringsvägen innan första skarpa datadelning',
-    ],
-  },
-  // ── Livscykel- & retentionspolicy ────────────────────────────────────────
-  {
-    id: 'livscykel',
-    label: 'Livscykel- & retentionspolicy',
-    Icon: Scale,
     color: 'success',
-    summary: 'Varje aktör deklarerar livslängden på sina bidrag. Inaktuell data tas bort eller arkiveras enligt gemensamt beslutad policy. Analysresultat sparas tillräckligt länge för efterhandsrevision.',
-    spiral: 'S2–S3',
-    spiralNote: 'Grundpolicy i S2; fullständig implementation i S3.',
-    enables: ['2.4 Restaurering', '2.14 Sidsjön', 'Analys & förändringsdetektion', 'Plattform, säkerhet & drift'],
+    summary: 'Kommunen är redan partner till Movium (SLU:s tankesmedja för hållbar stadsutveckling). Nästa utlysning är höst 2026. RECON-metodik för krontäckning och UHI är ett starkt case – men ansökan måste formuleras som generaliserbar metod, inte lokalt sundsvallsprojekt.',
+    spiral: 'S1–S2',
+    spiralNote: 'Movium-utlysning höst 2026 – ansökan behöver förberedas parallellt med Spiral 1.',
+    enables: ['UC-2.15 Trädinventering', 'UC-2.5 Urbana värmeöar', 'Nationell spridning av metodik', 'SLU-expertis arborister'],
     tasks: [
-      'Fastslå retentionstider per dataklass (observationsdata, analysresultat, loggar)',
-      'Definiera arkiveringsprocedur och vem som äger arkivet',
-      'Koppla retentionskrav till GDPR-klassificering för eventuella personuppgifter',
+      'Formulera RECON-metodiken som generaliserbar: "metod som fungerar i Skellefteå lika väl som Sundsvall"',
+      'Identifiera vilken del av RECON som passar Moviums urvalskriterium – förslag: krontäckningsmätning + UHI',
+      'Kontakta Harald Klein och Hanna Fors (SLU) – bekräfta intresse för gemensam ansökan',
+      'Synka med Malin Lampa om tidsplan för ansökningsunderlag (höst 2026)',
+    ],
+  },
+  // ── Aktivitet 9: Åtkomst & schemastyrning ───────────────────────────────
+  {
+    id: 'atkomst-schema',
+    label: 'Aktivitet 9 · Åtkomst, rollmodell & API-råd',
+    Icon: ShieldCheck,
+    color: 'violet',
+    summary: 'När fler entitetstyper och fler aktörer ansluter behövs en rollmodell som bestämmer vem som ser vad, och ett lättviktigt API-råd som godkänner schemaändringar utan att bli en flaskhals.',
+    spiral: 'S2',
+    spiralNote: 'Etableras i S2 – måste finnas innan data delas utanför kommunen (Boverket, SLU, MSB).',
+    enables: ['3-partsflöde federation', 'Integrerad lägesbild', 'Federerad samverkan', 'Revision & spårbarhet'],
+    tasks: [
+      'Definiera klassificeringsnivåer per entitetstyp: öppen (krontäckning) / intern (dagvattentaxa) / begränsad',
+      'Kartlägg OAuth2-scope per entitetstyp: ngsi-ld:read:Tree, ngsi-ld:write:DrainageArea, etc.',
+      'Inrätta API-råd (2–3 personer): mandat att godkänna nya scheman och entitetstyper',
+      'Välj versionshanteringsstrategi för datakontrakt (semantic versioning: schema/v1, schema/v2)',
+      'Dokumentera återkallelseprocedur: vad händer om Boverket upphör att leverera krontäckningsdata?',
     ],
   },
 ]
@@ -181,9 +160,9 @@ const bySpiral = SPIRAL_ORDER.reduce((acc, s) => {
 }, [])
 
 const SPIRAL_LABELS = {
-  'S1':    'Spiral 1 · apr–jul 2026 · Definiera & besluta',
+  'S1':    'Spiral 1 · jul–sep 2026 · Definiera & besluta',
   'S1–S2': 'Spiral 1–2 · process i S1, tecknas i S2',
-  'S2':    'Spiral 2 · aug–dec 2026 · Implementera grundnivå',
+  'S2':    'Spiral 2 · okt–dec 2026 · Implementera grundnivå',
   'S2–S3': 'Spiral 2–3 · grund i S2, mognar i S3',
   'S3+':   'Spiral 3+ · jan 2027+ · Fullt mogen',
 }
@@ -209,6 +188,306 @@ export default function GovernanceRoadmap() {
               inom ramen för en federerad informationsarkitektur.
               Organiserat efter när varje struktur senast måste finnas på plats.
             </p>
+          </div>
+        </Reveal>
+
+        {/* Nuläge – tekniskt utgångsläge */}
+        <Reveal delay={0.06}>
+          <div className="mt-8 rounded-2xl border border-warning/20 bg-warning/5 p-6 space-y-5">
+            <div>
+              <p className="text-warning/70 text-xs tracking-[0.2em] uppercase font-semibold mb-2">Nuläge · tekniskt utgångsläge</p>
+              <h3 className="text-white font-display text-lg font-semibold mb-3">Sundsvalls digitala infrastruktur – diwise &amp; NGSI-LD</h3>
+              <p className="text-white/65 text-sm leading-relaxed mb-3">
+                Sundsvall har via projektet <span className="text-white font-medium">Utveckling Sundsvall</span> byggt upp en av Sveriges mer avancerade kommunala digitala infrastrukturer.
+                Kärnan är den öppna IoT-plattformen <span className="text-white font-medium">diwise</span> – ett open source-projekt som omvandlar sensorsignaler (MQTT, LoRaWAN) till 
+                strukturerad kontextdata via standarden <span className="text-white font-medium">NGSI-LD</span> och en FIWARE-kompatibel context broker (<span className="text-white font-medium">Orion-LD</span>).
+              </p>
+              <p className="text-white/65 text-sm leading-relaxed">
+                Det är en stark grund – men modellen har en strukturell utmaning när den skalas upp med komplexa datamängder som satellitdata.
+              </p>
+            </div>
+
+            {/* Problemet med hierarkisk FIWARE-kontextstruktur */}
+            <div className="rounded-xl border border-rose/20 bg-rose/5 p-4">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-4 h-4 text-rose mt-0.5 shrink-0" />
+                <div>
+                  <p className="text-rose/80 text-xs uppercase tracking-wider font-semibold mb-2">Identifierat strukturellt problem</p>
+                  <p className="text-white/70 text-sm leading-relaxed mb-2">
+                    Sundsvall kör idag <span className="text-white font-medium">två parallella Orion-LD context brokers</span> – båda med var sin regelmotor som 
+                    vuxit organiskt och blivit svåröverskådliga. FIWARE-modellen tenderar att växa in i en <span className="text-white font-medium">hierarkisk kontextstruktur</span> – t.ex. 
+                    när väderdata länkas nästlat via <code className="text-warning/80 text-xs bg-warning/10 px-1 rounded">@context</code>-kedjor 
+                    och relationer byggs som djupa träd snarare än flata grafer. Varje anrop drar med sig en lång harang av 
+                    onödig information uppåt i hierarkin.
+                  </p>
+                  <p className="text-white/70 text-sm leading-relaxed mb-3">
+                    Konsekvensen: systemet blir <span className="text-white font-medium">omöjligt att skala</span> – varje ny datakälla (satellitlager, rasterdata, 
+                    tidsserier) ökar komplexiteten exponentiellt snarare än linjärt. FIWARE-modellen i sin nuvarande form 
+                    passar väl för IoT-sensorer med enkla entiteter, men <span className="text-white font-medium">är inte designad för kontextdriven geospatial analys</span> med 
+                    dynamiska relationer och multidimensionella tidserier.
+                  </p>
+
+                  {/* De två brookers */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+                    {[
+                      { label: 'Broker A', note: 'Primär produktionsbroker. Stor regelmotor med ackumulerade regler. Risk för sidoeffekter vid ny entitetstyp. Svår att testa isolerat.', status: 'Aktiv · behöver utredas' },
+                      { label: 'Broker B', note: 'Sekundär broker, delvis parallell logik. Oklart ägarskap på reglerna. Synkronisering mot broker A är manuell och felprone.', status: 'Aktiv · behöver utredas' },
+                    ].map((b) => (
+                      <div key={b.label} className="rounded-lg border border-rose/15 bg-black/20 p-3">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-white text-xs font-semibold">{b.label}</span>
+                          <span className="text-[10px] text-rose/70 border border-rose/20 rounded px-1.5 py-0.5">{b.status}</span>
+                        </div>
+                        <p className="text-white/55 text-[11px] leading-snug">{b.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Aktivitet 1 – utred brokers */}
+            <div className="rounded-xl border border-accent/25 bg-accent/5 p-4">
+              <div className="flex items-start gap-3">
+                <Zap className="w-4 h-4 text-accent mt-0.5 shrink-0" />
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2 flex-wrap">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-accent/15 text-accent border-accent/30">Aktivitet 1 · S1</span>
+                    <p className="text-accent/80 text-xs uppercase tracking-wider font-semibold">Utred nuvarande context brokers</p>
+                  </div>
+                  <p className="text-white/70 text-sm leading-relaxed mb-3">
+                    Kartlägg för- och nackdelar med de två befintliga Orion-LD-instanserna. Analysera regelmotorernas 
+                    komplexitet, ägarskap och kopplingar. Ta fram ett konkret förslag på hur en renare, 
+                    kontextdriven arkitektur kan se ut – antingen genom refaktorering av befintliga brokers 
+                    eller nyutveckling.
+                  </p>
+                  <ul className="space-y-1.5 mb-3">
+                    {[
+                      'Inventera alla aktiva regler i båda brokers – ägare, syfte, beroenden',
+                      'Identifiera överlapp och konflikter mellan broker A och broker B',
+                      'Kartlägg vilka entitetstyper och relationer som skapar djupa hierarkier',
+                      'Bedöm om brokers kan sammanfogas, separeras rollmässigt eller ersättas',
+                      'Ta fram arkitekturförslag: renare kontextmodell utan nästlade @context-kedjor',
+                      'Rekommendera om diwise IoT-lager ska isoleras från analytisk contextmodell',
+                    ].map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-white/65 leading-snug">
+                        <span className="text-accent mt-0.5 shrink-0">→</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="https://catalog.redhat.com/en/software/containers/fiware/orion-ld/61e68c9a4ec9945c187876f2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-all"
+                  >
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    Red Hat – FIWARE Orion-LD container
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Lösningsriktning */}
+            <div className="rounded-xl border border-success/20 bg-success/5 p-4">
+              <div className="flex items-start gap-3">
+                <GitBranch className="w-4 h-4 text-success mt-0.5 shrink-0" />
+                <div>
+                  <p className="text-success/80 text-xs uppercase tracking-wider font-semibold mb-2">Riktning framåt – renare, kontextdriven modell</p>
+                  <p className="text-white/70 text-sm leading-relaxed mb-3">
+                    RECON behöver en <span className="text-white font-medium">renare och mer kontextdriven informationsmodell</span> – där varje informationsobjekt 
+                    (träd, yta, temperaturpunkt) bär sin kontext direkt utan att kräva nästlade uppslag i hierarkiska scheman. 
+                    Det innebär att separera <span className="text-white font-medium">observation</span> (vad mättes), <span className="text-white font-medium">kontext</span> (var, när, av vem) 
+                    och <span className="text-white font-medium">tillämpning</span> (vad det används till) – tre lager som hanteras oberoende men länkas via stabila identifierare.
+                  </p>
+                  <ul className="space-y-1.5">
+                    {[
+                      'Flata NGSI-LD-entiteter med direkta relationer – inga nästlade @context-kedjor',
+                      'OGC STAC som primärt index för geospatial data – separerat från IoT-entiteterna',
+                      'Informationsobjekt med eget ID och livscykel – inte beroende av parent-entiteter',
+                      'diwise behålls för IoT-insamling men isoleras från analytisk kontextmodell',
+                    ].map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-xs text-white/65 leading-snug">
+                        <span className="text-success mt-0.5 shrink-0">→</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Första datakontrakt: träd-use case ──────────────────── */}
+            <div className="rounded-xl border border-violet/20 bg-violet/5 p-5 space-y-5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-violet/15 text-violet border-violet/30">Aktivitet 2 · S1</span>
+                <div className="flex items-center gap-2">
+                  <TreePine className="w-4 h-4 text-violet" />
+                  <p className="text-violet/80 text-xs uppercase tracking-wider font-semibold">Det första datakontraktet – trädobjektet</p>
+                </div>
+              </div>
+              <p className="text-white/70 text-sm leading-relaxed">
+                Det minsta möjliga datakontraktet är ett <span className="text-white font-medium">enskilt NGSI-LD-trädobjekt</span> med position, art och krondiameter – 
+                skickat från kommunens trädinventering till Orion-LD. Det är enkelt nog att implementera på en dag, 
+                men innehåller alla tekniska lager som sedan skalas: autentisering, token exchange, schema och livscykel.
+              </p>
+
+              {/* Entitet */}
+              <div>
+                <p className="text-white/35 text-[10px] uppercase tracking-wider mb-2">Entitetsstruktur – NGSI-LD</p>
+                <pre className="text-[11px] text-success/80 bg-black/40 border border-white/8 rounded-lg p-4 overflow-x-auto leading-relaxed">{`{
+  "id": "urn:ngsi-ld:Tree:sundsvall-12345",
+  "type": "Tree",
+  "location": {
+    "type": "GeoProperty",
+    "value": { "type": "Point", "coordinates": [17.307, 62.390] }
+  },
+  "species": {
+    "type": "Property",
+    "value": "Tilia cordata"
+  },
+  "crownDiameter": {
+    "type": "Property",
+    "value": 6.2,
+    "unitCode": "MTR",
+    "observedAt": "2026-06-11T10:00:00Z"
+  },
+  "health": {
+    "type": "Property",
+    "value": "good",
+    "dataSource": "field-inspection"
+  },
+  "@context": "https://recon.sundsvall.se/ngsi-ld/context/tree/v1"
+}`}</pre>
+              </div>
+
+              {/* 2-partsflöde */}
+              <div>
+                <p className="text-white/35 text-[10px] uppercase tracking-wider mb-3">Steg 1 · 2-partsflöde – Sundsvall ↔ Orion-LD</p>
+                <div className="flex items-stretch gap-2 flex-wrap">
+                  {/* Part A */}
+                  <div className="flex-1 min-w-[140px] rounded-lg border border-accent/20 bg-accent/5 p-3">
+                    <p className="text-accent text-[10px] font-bold uppercase tracking-wider mb-1">Part A</p>
+                    <p className="text-white text-xs font-semibold mb-1">Sundsvalls kommun</p>
+                    <p className="text-white/50 text-[11px]">Trädinventeringssystem (GIS/QGIS export)</p>
+                  </div>
+                  {/* Token exchange */}
+                  <div className="flex flex-col items-center justify-center gap-1 px-1">
+                    <div className="flex items-center gap-1">
+                      <Key className="w-3 h-3 text-warning" />
+                      <ArrowRight className="w-3 h-3 text-gray-600" />
+                    </div>
+                    <p className="text-[10px] text-warning/70 text-center leading-tight max-w-[72px]">OAuth2<br/>client_credentials</p>
+                    <div className="flex items-center gap-1">
+                      <ArrowRight className="w-3 h-3 text-gray-600 rotate-180" />
+                      <Key className="w-3 h-3 text-success" />
+                    </div>
+                    <p className="text-[10px] text-success/70 text-center leading-tight max-w-[72px]">JWT Bearer<br/>token</p>
+                  </div>
+                  {/* Part B */}
+                  <div className="flex-1 min-w-[140px] rounded-lg border border-violet/20 bg-violet/5 p-3">
+                    <p className="text-violet text-[10px] font-bold uppercase tracking-wider mb-1">Part B</p>
+                    <p className="text-white text-xs font-semibold mb-1">Orion-LD (RECON)</p>
+                    <p className="text-white/50 text-[11px]">Context broker · tar emot och lagrar entiteten</p>
+                  </div>
+                </div>
+                {/* Flow steps */}
+                <ol className="mt-3 space-y-1.5">
+                  {[
+                    'Kommunen anropar Keycloak med client_id + client_secret → får JWT-token (Bearer)',
+                    'Kommunen POST:ar trädobjektet till Orion-LD: POST /ngsi-ld/v1/entities med Authorization: Bearer <token>',
+                    'Orion-LD validerar token, kontrollerar scope (ngsi-ld:write:Tree), lagrar entiteten',
+                    'Kommunen kan sedan PATCH:a krondiameter när ny mätning görs – samma token, ny observedAt',
+                  ].map((step, i) => (
+                    <li key={i} className="flex items-start gap-2 text-[11px] text-white/60 leading-snug">
+                      <span className="text-violet/60 font-mono shrink-0 mt-0.5">{i + 1}.</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* 3-partsflöde */}
+              <div className="pt-4 border-t border-white/8">
+                <p className="text-white/35 text-[10px] uppercase tracking-wider mb-3">Steg 2 · 3-partsflöde – Sundsvall + Boverket ↔ Orion-LD (federation)</p>
+                <div className="flex items-stretch gap-2 flex-wrap">
+                  {/* Part A */}
+                  <div className="flex-1 min-w-[110px] rounded-lg border border-accent/20 bg-accent/5 p-3">
+                    <p className="text-accent text-[10px] font-bold uppercase tracking-wider mb-1">Part A</p>
+                    <p className="text-white text-xs font-semibold mb-1">Sundsvall</p>
+                    <p className="text-white/50 text-[11px]">Trädinventering med art, position, hälsa</p>
+                  </div>
+                  <div className="flex flex-col items-center justify-center px-0.5">
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-gray-600" />
+                  </div>
+                  {/* Part B – broker */}
+                  <div className="flex-1 min-w-[110px] rounded-lg border border-violet/25 bg-violet/8 p-3">
+                    <p className="text-violet text-[10px] font-bold uppercase tracking-wider mb-1">Broker</p>
+                    <p className="text-white text-xs font-semibold mb-1">Orion-LD (RECON)</p>
+                    <p className="text-white/50 text-[11px]">Federation: berikar Tree-entitet med krontäckning från Boverket</p>
+                  </div>
+                  <div className="flex flex-col items-center justify-center px-0.5">
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-gray-600" />
+                  </div>
+                  {/* Part C */}
+                  <div className="flex-1 min-w-[110px] rounded-lg border border-success/20 bg-success/5 p-3">
+                    <p className="text-success text-[10px] font-bold uppercase tracking-wider mb-1">Part C</p>
+                    <p className="text-white text-xs font-semibold mb-1">Boverket</p>
+                    <p className="text-white/50 text-[11px]">Krontäckningsdata 1.1 m GeoTIFF via API</p>
+                  </div>
+                </div>
+                <ol className="mt-3 space-y-1.5">
+                  {[
+                    'Orion-LD tar emot Tree-entitet från Sundsvall (steg 1 ovan) och indexerar positionen',
+                    'Broker anropar Boverkets API med eget service-token → hämtar krontäckningsvärde för träkets koordinat',
+                    'Broker berikar Tree-entiteten med nytt attribut: canopyCover { value: 0.78, dataSource: "boverket-tradtackning-2024" }',
+                    'Konsumenter (t.ex. RECON-analysmodul) anropar broker med GET /ngsi-ld/v1/entities/urn:ngsi-ld:Tree:sundsvall-12345 och får det berikade objektet i ett svar – ingen nästling, inga separata anrop',
+                    'Token exchange: varje part (Sundsvall, Boverket, broker) har egna credentials – broker gör token exchange internt, konsumenten ser aldrig Boverkets credentials',
+                  ].map((step, i) => (
+                    <li key={i} className="flex items-start gap-2 text-[11px] text-white/60 leading-snug">
+                      <span className="text-success/60 font-mono shrink-0 mt-0.5">{i + 1}.</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-4 p-3 rounded-lg bg-white/3 border border-white/8">
+                  <p className="text-white/40 text-[10px] uppercase tracking-wider mb-1">Nyckelinsikt</p>
+                  <p className="text-white/65 text-xs leading-relaxed">
+                    I 3-partsmodellen är <span className="text-white font-medium">broker den enda parten som bär flera tokens</span>. 
+                    Sundsvall vet inte om Boverkets API, Boverket vet inte om Sundsvalls inventering – 
+                    kontraktet definierar vad broker får hämta, kombinera och exponera. 
+                    Det är detta som gör modellen skalbar: lägg till en fjärde part (MSB värmekartering) utan att 
+                    ändra hur Sundsvall eller Boverket pratar med systemet.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Länksektion */}
+            <div>
+              <p className="text-white/30 text-[10px] uppercase tracking-wider mb-2">Relevanta tekniska referenser</p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: 'utveckling.sundsvall.se', url: 'https://utveckling.sundsvall.se/digital-infrastruktur/' },
+                  { label: 'diwise – öppen IoT-plattform', url: 'https://diwise.github.io/' },
+                  { label: 'github.com/diwise', url: 'https://github.com/diwise' },
+                  { label: 'FIWARE Orion-LD (context broker)', url: 'https://github.com/fiware/context.orion-ld' },
+                  { label: 'NGSI-LD standard', url: 'https://ngsi-ld.org/' },
+                ].map((ref) => (
+                  <a
+                    key={ref.url}
+                    href={ref.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/25 transition-all"
+                  >
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    {ref.label}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </Reveal>
 

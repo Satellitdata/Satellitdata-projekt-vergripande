@@ -8,9 +8,11 @@ import {
   Landmark,
   Layers,
   X,
+  ChevronRight,
 } from 'lucide-react'
 import Reveal from './Reveal'
 import DatasetDetail from './DatasetDetail'
+import UseCaseDetailModal from './UseCaseDetailModal'
 import datasetsData from '../data/datasets.json'
 
 // Maps source chip labels → dataset id
@@ -103,6 +105,7 @@ const categoryMeta = {
   'Stadsplanering & samhällsbyggnad': { icon: Building2, accent: 'accent' },
   'Miljö & klimat': { icon: Wind, accent: 'success' },
   'Skog & jordbruk': { icon: TreePine, accent: 'success' },
+  'Urbana miljöer': { icon: TreePine, accent: 'success' },
   'Vattenresurser': { icon: Droplets, accent: 'accent' },
   'Krisberedskap': { icon: ShieldAlert, accent: 'rose' },
   'Infrastruktur': { icon: Landmark, accent: 'warning' },
@@ -158,6 +161,7 @@ export default function UseCases() {
   const categories = Object.keys(byCategory)
   const [activeCategory, setActiveCategory] = useState(categories[0])
   const [modalDataset, setModalDataset] = useState(null)
+  const [detailUseCase, setDetailUseCase] = useState(null)
 
   function openSource(src) {
     const id = sourceToDatasetId[src]
@@ -217,18 +221,24 @@ export default function UseCases() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {activeUseCases.map((uc, idx) => (
               <Reveal key={idx} delay={0.06 * idx}>
-                <div className={`h-full p-6 rounded-2xl bg-surface border ${c.cardBorder} ${c.cardHover} transition-colors duration-300`}>
+                <div
+                  className={`h-full flex flex-col p-6 rounded-2xl bg-surface border ${c.cardBorder} ${c.cardHover} transition-colors duration-300 cursor-pointer group`}
+                  onClick={() => setDetailUseCase(uc)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setDetailUseCase(uc)}
+                  aria-label={`Öppna ${uc.title}`}
+                >
                   <h3 className="text-white font-semibold text-base mb-3 leading-snug">{uc.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed font-light mb-4">{uc.description}</p>
-                  <div>
-                    <p className="text-xs text-gray-600 uppercase tracking-widest mb-2 font-medium">Datakällor</p>
-                    <div className="flex flex-wrap gap-1.5">
+                  <p className="text-sm text-gray-400 leading-relaxed font-light mb-4 flex-1 line-clamp-3">{uc.description}</p>
+                  <div className="mt-auto">
+                    <div className="flex flex-wrap gap-1.5 mb-4">
                       {(uc.sources || [uc.datasetName]).map((src, si) => {
                         const hasDataset = !!(sourceToDatasetId[src] && datasetsById[sourceToDatasetId[src]])
                         return hasDataset ? (
                           <button
                             key={si}
-                            onClick={() => openSource(src)}
+                            onClick={(e) => { e.stopPropagation(); openSource(src) }}
                             className={`text-xs px-2 py-0.5 rounded-md ${c.iconBg} ${c.iconText} font-medium cursor-pointer hover:brightness-125 transition-all underline-offset-2 hover:underline`}
                           >
                             {src}
@@ -240,6 +250,10 @@ export default function UseCases() {
                         )
                       })}
                     </div>
+                    <div className={`flex items-center gap-1 text-xs font-medium ${c.iconText} opacity-70 group-hover:opacity-100 transition-opacity`}>
+                      <span>Läs mer</span>
+                      <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -250,6 +264,15 @@ export default function UseCases() {
 
       {modalDataset && (
         <SourceModal dataset={modalDataset} onClose={() => setModalDataset(null)} />
+      )}
+
+      {detailUseCase && (
+        <UseCaseDetailModal
+          useCase={detailUseCase}
+          category={activeCategory}
+          accentColor={activeMeta.accent}
+          onClose={() => setDetailUseCase(null)}
+        />
       )}
     </section>
   )

@@ -39,7 +39,7 @@ const LAYERS = [
       { name: 'Lantmäteriet NGP', note: 'Höjddata, fastighetsgränser, vägkartor · öppen data' },
       { name: 'SGU brunnsregister', note: 'Grundvattendata · enskilda brunnar · REST API' },
       { name: 'Kommersiella satelliter', note: 'Hög upplösning (<1 m) · bygglovstillsyn · licensierade' },
-      { name: 'Diwise IoT', note: 'Öppen IoT-tjänst · sensorer, flöden, realtidsmätningar · används i Sundsvall och 20+ kommuner' },
+      { name: 'Diwise IoT', note: 'Öppen IoT-plattform · iot-agent, iot-core, iot-device-mgmt · MQTT/LoRaWAN-insamling → NGSI-LD-transformation via iot-transform-fiware → CIPEn context broker' },
       { name: 'SMHI öppna data', note: 'Nederbörds- och hydrologiska prognoser · REST API · komplement till satellitobservationer' },
     ],
     standards: ['OGC STAC', 'OGC WCS', 'COG (Cloud Optimized GeoTIFF)', 'INSPIRE-kompatibel metadata', 'FIWARE NGSI-LD (IoT)'],
@@ -119,7 +119,7 @@ const LAYERS = [
     sublabel: 'Kartor, rapporter, lägesbilder',
     Icon: Monitor,
     color: 'success',
-    description: 'Samma underlag presenteras på olika nivåer: teknisk detaljvy för drift, aggregerad vy för ledning. Inget eget kartverktyg – integreras i det som kommunen redan använder.',
+    description: 'GIS-kartor och dashboards ses primärt som visualiseringslager – de renderar satellitanalysens resultat, äger inte data. Underlag serveras via OGC API till de verktyg kommunen redan använder: Origo Map, QGIS och ärendesystem. Samma analys kan presenteras på olika nivåer utan att kopieras eller låsas in i ett specifikt kartverktyg.',
     components: [
       { name: 'Origo Map', note: 'Kommunens öppna karttjänst (öppen källkod) – lager serveras via OGC API · används i 22+ kommuner' },
       { name: 'Eneo AI', note: 'Kommunal AI-tjänst (öppen källkod) · analys, beslutsstöd och visualisering · nominerad till AI-pris 2025 · 20+ kommuner' },
@@ -317,6 +317,84 @@ const SPIRAL_ARCH = [
       'Civil ledningsarkitektur: RECON som sensor i ett större samverkansekosystem',
       'Fullt MOSA-kompatibel: alla komponenter upphandlingsbara separat',
       'Federerad modellkörning – aktörer kör egna modeller mot gemensam data',
+    ],
+  },
+]
+
+// ── CIPEn – City Information Platform ───────────────────────────────────────
+// CIPEn bygger på FIWARE Orion-LD (NGSI-LD context broker, github.com/FIWARE/context.Orion-LD).
+// Diwise IoT är stödjande bas: iot-agent → iot-core → iot-transform-fiware → CIPEn.
+// Domänerna definieras av FIWARE Smart Data Models + Diwise cip-functions.
+
+const CIPEN_CAPABILITIES = [
+  {
+    id: 'context-mgmt',
+    label: 'Kontexthantering (NGSI-LD)',
+    note: 'Orion-LD implementerar ETSI NGSI-LD API – standardiserad hantering av entiteter, attribut och relationer med JSON-LD semantik. Entiteter skapas, uppdateras och mergeas via REST.',
+  },
+  {
+    id: 'subscriptions',
+    label: 'Prenumerationer & notifieringar',
+    note: 'Aktörer prenumererar på förändringar i kontextdata. Vid uppdatering triggas webhooks till ärendesystem, driftsystem eller RECON-analyslagret.',
+  },
+  {
+    id: 'temporal',
+    label: 'Temporala frågor',
+    note: 'Historik för varje entitet lagras och kan frågas per tidsintervall – grunden för trendanalys och förändringsdetektion mot IoT-mätpunkter.',
+  },
+  {
+    id: 'federation',
+    label: 'Federerade kontextkällor',
+    note: 'CIPEn kan federera mot flera context brokers (Diwise egen broker + Orion-LD). Varje aktör äger sin kontextdata – ingen central kopia.',
+  },
+  {
+    id: 'linked-data',
+    label: 'Länkad data & semantik',
+    note: 'JSON-LD @context gör att entiteter länkas till väldefinierade ontologier (Smart Data Models, RealEstateCore, INSPIRE). Möjliggör maskintolkbar tvärsektoriell lägesbild.',
+  },
+]
+
+const CIPEN_DOMAINS = [
+  {
+    domain: 'Miljö',
+    color: 'success',
+    models: [
+      { name: 'AirQualityObserved', note: 'Luftkvalitetsmätningar – NOx, PM2.5, CO₂ etc. per plats och tidpunkt' },
+      { name: 'IndoorEnvironmentObserved', note: 'Inomhusklimat – temperatur, fukt, CO₂ – stöder energioptimering i fastigheter' },
+      { name: 'WeatherObserved', note: 'Vädermätningar – temperatur, nederbörd, vindhastighet – komplement till SMHI' },
+    ],
+  },
+  {
+    domain: 'Vatten',
+    color: 'accent',
+    models: [
+      { name: 'WaterQualityObserved', note: 'Vattenkvalitet i sjöar, bäckar och VA-nät – pH, turbiditet, flöde' },
+      { name: 'WaterConsumptionObserved', note: 'Smart vattenmätning – förbrukningsdata per fastighet, läckageindikation' },
+    ],
+  },
+  {
+    domain: 'Stadsservice (VA & avfall)',
+    color: 'violet',
+    models: [
+      { name: 'WasteContainer', note: 'Avfallsbehållare – fyllnadsgrad, tömningshistorik, position (cip-functions)' },
+      { name: 'Sewer', note: 'Ledningsnät – status och larm per sektion (cip-functions)' },
+      { name: 'SewagePumpingStation', note: 'Pumpstationer – driftstatus, larmnivåer, körtider (cip-functions)' },
+      { name: 'CombinedSewageOverflow', note: 'Bräddning av kombinerade ledningar – händelselogg och volym (cip-functions)' },
+    ],
+  },
+  {
+    domain: 'Grönyta & parker',
+    color: 'success',
+    models: [
+      { name: 'GreenspaceRecord', note: 'Grönyteobservationer per polygon – fukt, NDVI-jämförelse, skötselstatus' },
+    ],
+  },
+  {
+    domain: 'Enheter & infrastruktur',
+    color: 'accent',
+    models: [
+      { name: 'Device', note: 'FIWARE Smart Data Model för IoT-enheter – typ, läge, senast aktiv, ägare' },
+      { name: 'Lifebuoy', note: 'Livbojestatus – anpassad Smart Data Model för Sundsvall (custom cip-functions)' },
     ],
   },
 ]
@@ -526,9 +604,15 @@ export default function TechnicalArchitecture() {
             <p className="text-white/35 text-[10px] uppercase tracking-wider mb-1">
               Sundsvalls befintliga GIS-lager · satellitpotential per use case
             </p>
-            <p className="text-white/30 text-[11px] mb-5">
+            <p className="text-white/30 text-[11px] mb-3">
               Baserat på behovsworkshops maj 2026. Satellit är aldrig en isolerad källa – värdet skapas när satellitanalys kopplas mot kommunens egna lager.
             </p>
+            <div className="mb-5 rounded-xl border border-accent/20 bg-accent/5 px-4 py-3">
+              <p className="text-accent/80 text-[11px] font-semibold uppercase tracking-wider mb-1">Arkitekturinriktning: GIS-kartor som visualiseringslager</p>
+              <p className="text-white/55 text-[11px] leading-relaxed">
+                Vi ser GIS-kartor (Origo Map, QGIS m.fl.) primärt som <span className="text-white/80">visualiseringslager</span>, inte som datakällor eller kopior av data. Satellitanalysen producerar resultat som serveras via öppna OGC-gränssnitt – karttjänsterna renderar dessa lager utan att äga dem. Det innebär att samma underlag kan visas i flera verktyg parallellt, att data förblir hos den aktör som äger den, och att ett byte av kartverktyg inte påverkar analys- eller lagringslagret.
+              </p>
+            </div>
 
             {/* Legend */}
             <div className="flex flex-wrap gap-3 mb-5">
@@ -571,6 +655,87 @@ export default function TechnicalArchitecture() {
           </div>
         </Reveal>
 
+        {/* CIPEn – City Information Platform */}
+        <Reveal delay={0.28}>
+          <div className="mt-10">
+            <p className="text-white/35 text-[10px] uppercase tracking-wider mb-1">
+              CIPEn · City Information Platform
+            </p>
+            <p className="text-white/30 text-[11px] mb-4">
+              CIPEn är ett NGSI-LD-kontextlager baserat på{' '}
+              <span className="text-white/50 font-medium">FIWARE Orion-LD</span>{' '}
+              (github.com/FIWARE/context.Orion-LD). Diwise IoT är stödjande bas –
+              sensormätningar flödar via iot-agent → iot-core → iot-transform-fiware och
+              skrivs som FIWARE Smart Data Models till CIPEns context broker. RECON
+              konsumerar sedan kontextdata via NGSI-LD API för att berika satellitanalys
+              med realtidsobservationer.
+            </p>
+
+            {/* Diwise → CIPEn flöde */}
+            <div className="mb-6 rounded-xl border border-violet/25 bg-violet/5 px-4 py-3">
+              <p className="text-violet/70 text-[10px] uppercase tracking-wider font-semibold mb-2">Diwise IoT som stödjande bas – dataflöde till CIPEn</p>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                {[
+                  { label: 'iot-agent', note: 'MQTT/LoRaWAN/CoAP-insamling, sensoravkodning' },
+                  { label: 'iot-core', note: 'Berikning med positionsdata och metadata' },
+                  { label: 'iot-device-mgmt', note: 'Enhetsregister, konfiguration, larm' },
+                  { label: 'iot-transform-fiware', note: 'Transformation till FIWARE Smart Data Models' },
+                  { label: 'CIPEn / Orion-LD', note: 'NGSI-LD context broker – entiteter, prenumerationer, temporala frågor', highlight: true },
+                ].map((step, i, arr) => (
+                  <span key={step.label} className="flex items-center gap-1.5">
+                    <span
+                      title={step.note}
+                      className={`px-2 py-0.5 rounded border text-[10px] font-medium cursor-default ${
+                        step.highlight
+                          ? 'border-violet/50 bg-violet/15 text-violet'
+                          : 'border-edge bg-white/[0.04] text-white/55'
+                      }`}
+                    >
+                      {step.label}
+                    </span>
+                    {i < arr.length - 1 && <span className="text-white/20">→</span>}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Grundförmågor */}
+            <p className="text-white/30 text-[10px] uppercase tracking-wider mb-3">Grundförmågor (Orion-LD)</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+              {CIPEN_CAPABILITIES.map((cap) => (
+                <Reveal key={cap.id} delay={0.30}>
+                  <div className="rounded-xl border border-violet/25 bg-violet/5 p-3.5">
+                    <p className="text-violet/90 text-[12px] font-semibold mb-1">{cap.label}</p>
+                    <p className="text-white/45 text-[11px] leading-snug">{cap.note}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+
+            {/* Domäner */}
+            <p className="text-white/30 text-[10px] uppercase tracking-wider mb-3">Smart Data Model-domäner i CIPEn</p>
+            <div className="space-y-3">
+              {CIPEN_DOMAINS.map((d, di) => {
+                const c = COLOR[d.color]
+                return (
+                  <Reveal key={d.domain} delay={0.32 + di * 0.03}>
+                    <div className={`rounded-xl border ${c.ring} ${c.bg} p-4`}>
+                      <p className={`text-[11px] font-semibold uppercase tracking-wider mb-2 ${c.text}`}>{d.domain}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {d.models.map((m) => (
+                          <div key={m.name} className="rounded-lg border border-edge bg-surface/50 p-2.5">
+                            <p className="text-white/80 text-[11px] font-medium font-mono">{m.name}</p>
+                            <p className="text-white/40 text-[10px] leading-snug mt-0.5">{m.note}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </Reveal>
+                )
+              })}
+            </div>
+          </div>
+        </Reveal>
 
       </div>
     </section>

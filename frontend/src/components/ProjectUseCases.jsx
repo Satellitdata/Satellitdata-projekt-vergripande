@@ -13,8 +13,29 @@ import {
   PauseCircle,
   ArrowUpCircle,
   CircleDot,
+  ChevronRight,
 } from 'lucide-react'
 import Reveal from './Reveal'
+import UseCaseDetailModal from './UseCaseDetailModal'
+
+// Mappa cluster → kategori för hero-bilder och accentfärger i modalen
+const CLUSTER_TO_CATEGORY = {
+  'Vatten':       'Vattenresurser',
+  'Stadsbyggnad': 'Stadsplanering & samhällsbyggnad',
+  'Natur':        'Urbana miljöer',
+  'Klimat':       'Miljö & klimat',
+  'Skog':         'Urbana miljöer',
+  'Tvärgående':   'Sammansatta analyser',
+}
+
+const STATUS_TO_ACCENT = {
+  prioriterad:   'success',
+  ny:            'accent',
+  aktiv:         'accent',
+  forutsattning: 'violet',
+  paus:          'warning',
+  utgar:         'rose',
+}
 
 // Use cases identifierade i våra egna behovsworkshops 2026-05-20 och 2026-05-29
 const USE_CASES = [
@@ -61,6 +82,19 @@ const USE_CASES = [
     needs: 'Hög upplösning (kommersiell eller försvarssatellit) för att se enskilda förändringar; Sentinel-2 räcker för indikation.',
     priority: 'Behålls aktiv – efterfrågas av bygglovstillsynen efter regelförändringen. Tekniskt mogen men dyr i hög upplösning, vi börjar med indikation.',
     icon: Building2,
+  },
+
+  // --- Urban trädinventering (ny, identifierad 2026-06-04, fördjupad 2026-06-11 SLU) ---
+  {
+    id: 'UC-2.15-TRÄD',
+    title: 'Urban träd- och grönyteinventering',
+    summary: 'Hålla trädinventeringen aktuell med satellitdata och algoritmer – göra den statiska inventeringen till ett levande planeringsverktyg för marksektorn, planerare och arborister.',
+    cluster: 'Natur',
+    status: 'prioriterad',
+    needs: 'SkySat 0.5 m (krondiameter) + Sentinel-2 NDVI/fenologi (vitalitet/stress) + Lantmäteriets LiDAR (höjd, kronvolym) + Boverket krontäckning 1.1 m. Hybrid-modell: satellit triggar fältbesök.',
+    notes: 'Befintlig trädinventering, primärkartan och marktäckningsdata är separata – datafragmentering är det strukturella hindret. SLU-samverkan aktiv (Harald Klein, Hanna Fors). Kopplar till Naturrestaureringsförordningens krav (baslinje 2024).',
+    priority: 'Prioriterad use case (identifierad 2026-06-04, fördjupad med SLU 2026-06-11). Primärt fokus för use case-utveckling inom urbana miljöer. Satellit fungerar som screeningverktyg på bestånds-/områdesnivå och triggar fältbesök. Fältinventering förblir nödvändig för artbestämning och strukturell hälsa på individnivå.',
+    icon: TreePine,
   },
 
   // --- Värmeöar ---
@@ -240,6 +274,7 @@ const FILTERS = [
 
 export default function ProjectUseCases() {
   const [filter, setFilter] = useState('all')
+  const [detailUC, setDetailUC] = useState(null)
 
   const STATUS_ORDER = ['prioriterad', 'paus', 'ny', 'aktiv', 'forutsattning', 'utgar']
   const sortedCases = [...USE_CASES].sort(
@@ -346,7 +381,14 @@ export default function ProjectUseCases() {
             const StatusIcon = meta.Icon
             return (
               <Reveal key={uc.id} delay={0.04 + i * 0.03}>
-                <div className={`h-full rounded-2xl border ${c.border} ${c.bg} p-5 flex flex-col gap-3`}>
+                <div
+                  className={`h-full rounded-2xl border ${c.border} ${c.bg} p-5 flex flex-col gap-3 cursor-pointer hover:brightness-110 transition-all duration-200 group`}
+                  onClick={() => setDetailUC(uc)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === 'Enter' && setDetailUC(uc)}
+                  aria-label={`Öppna ${uc.title}`}
+                >
                   {/* Top row */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2 min-w-0">
@@ -386,10 +428,16 @@ export default function ProjectUseCases() {
 
                   {/* Notes */}
                   {uc.notes && (
-                    <div className="pt-2 mt-auto border-t border-white/5">
+                    <div className="pt-2 border-t border-white/5">
                       <p className="text-white/40 text-[11px] italic leading-relaxed">{uc.notes}</p>
                     </div>
                   )}
+
+                  {/* Läs mer nudge */}
+                  <div className={`mt-auto pt-3 flex items-center gap-1 text-xs font-medium ${c.icon} opacity-60 group-hover:opacity-100 transition-opacity`}>
+                    <span>Fördjupning</span>
+                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
                 </div>
               </Reveal>
             )
@@ -397,6 +445,16 @@ export default function ProjectUseCases() {
         </div>
 
       </div>
+
+      {detailUC && (
+        <UseCaseDetailModal
+          useCase={{ title: detailUC.title, description: detailUC.summary, sources: [] }}
+          category={CLUSTER_TO_CATEGORY[detailUC.cluster] || 'Sammansatta analyser'}
+          accentColor={STATUS_TO_ACCENT[detailUC.status] || 'accent'}
+          onClose={() => setDetailUC(null)}
+          projectUC={detailUC}
+        />
+      )}
     </section>
   )
 }

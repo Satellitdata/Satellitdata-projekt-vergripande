@@ -15,11 +15,14 @@ export function useInView(options = {}) {
           observer.unobserve(el)
         }
       },
-      { threshold: 0.15, ...options }
+      { threshold: 0, ...options }
     )
 
+    // Fallback: force visible after 1s in case IntersectionObserver doesn't fire
+    const fallback = setTimeout(() => setInView(true), 1000)
+
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => { observer.disconnect(); clearTimeout(fallback) }
   }, [])
 
   return [ref, inView]
