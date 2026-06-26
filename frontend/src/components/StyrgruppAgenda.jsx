@@ -3,13 +3,14 @@ import Reveal from './Reveal'
 
 const AGENDA = [
   { n: 1, title: 'Mötets öppnande', sub: 'Genomgång av agenda', type: 'info', min: 5 },
-  { n: 2, title: 'Föregående protokoll', sub: '2026-05-18', type: 'beslut', min: 5 },
-  { n: 3, title: 'Lägesuppdatering – Spiral 1', sub: 'Leveranser: presentation och beslut i direktionen · behovsworkshop 29 maj', type: 'info', min: 15 },
-  { n: 4, title: 'Uppföljning åtgärdspunkter', sub: 'Från möte 2026-05-18 (beslutspunkt 3 & 4 – förankring)', type: 'beslut', min: 10 },
-  { n: 5, title: 'Use case-status & portföljjustering', sub: 'Hårdgjorda ytor · Grönytor · Skog · nya behov från workshop 29 maj', type: 'diskussion', min: 15 },
-  { n: 6, title: 'Risker och beroenden', sub: 'Bemanning · Datalatens · Inlåsning i proprietära gränssnitt', type: 'info', min: 5 },
-  { n: 7, title: 'Förslag till beslut', sub: 'Justering av use case-portfölj efter behovsworkshop', type: 'beslut', min: 5 },
-  { n: 8, title: 'Nästa period & nästa möte', sub: 'Prioriteringar juni–juli 2026', type: 'info', min: 5 },
+  { n: 2, title: 'Föregående protokoll', sub: '2026-06-15', type: 'beslut', min: 5 },
+  { n: 3, title: 'Lägesuppdatering – Pre-Spiral 1 slutrapport', sub: 'Status per 28 juni · leveranser och utfall', type: 'info', min: 10 },
+  { n: 4, title: 'Utvecklingsteam – formering och bemanning', sub: 'Björn Laurell · Jari · Jens · roller och mandat inför Sprint 1', type: 'beslut', min: 20 },
+  { n: 5, title: 'Context broker-utredning – resultat och rekommendation', sub: 'Underlag från utvecklingsmöte 26 juni · Orion-LD vs Diwise', type: 'diskussion', min: 15 },
+  { n: 6, title: 'Spiral 1-kickoff – förutsättningar och tidplan', sub: 'Sprint 1: context broker-implementation och datakontrakt v0.1', type: 'beslut', min: 10 },
+  { n: 7, title: 'Risker och beroenden', sub: 'Uppföljning R-01 · Diwise-förvaltning · GIS-karta · förvaltningsmodell', type: 'info', min: 5 },
+  { n: 8, title: 'Förslag till beslut', sub: 'Team · Sprint 1-start · context broker-val · Spiral 1-kickoff', type: 'beslut', min: 5 },
+  { n: 9, title: 'Nästa period & nästa möte', sub: 'Prioriteringar juli–aug 2026', type: 'info', min: 5 },
 ]
 
 const TYPE_META = {
@@ -25,11 +26,11 @@ const COLOR_CLASSES = {
 }
 
 const RAG = [
-  { label: 'Tidplan',   status: 'gron', comment: 'Spiral 1 pågår enligt plan' },
+  { label: 'Tidplan',   status: 'gron', comment: 'Pre-Spiral 1 avslutas; Spiral 1-kickoff planeras till juli' },
   { label: 'Budget',    status: 'gron', comment: 'Inom ram' },
-  { label: 'Scope',     status: 'gul',  comment: 'Utökning utreds efter behovsworkshop' },
-  { label: 'Kvalitet',  status: 'gul',  comment: 'Behovsbild behöver fördjupas ytterligare' },
-  { label: 'Bemanning', status: 'gul',  comment: 'Roller delvis tillsatta – behöver verifieras utifrån use cases · utvecklingsteam ska tillsättas' },
+  { label: 'Scope',     status: 'gron', comment: 'UC-2.15 och UC-2.5 klara; context broker-val föreligger' },
+  { label: 'Kvalitet',  status: 'gul',  comment: 'Context broker-utredning klar; datakontrakt under utformning' },
+  { label: 'Bemanning', status: 'gul',  comment: 'Björn Laurell aktiv sedan 15 juni; Spiral 1-team fastslås idag' },
 ]
 
 const RAG_COLORS = {
@@ -39,23 +40,26 @@ const RAG_COLORS = {
 }
 
 const PREV_NOTES = [
-  { text: 'Beslutspunkt 1 – godkände satellitdata-initiativet i nuvarande status (statusbedömning 18 maj)' },
-  { text: 'Beslutspunkt 2 – grönytainventering läggs in som tillägg i pågående upphandling (drönare/flyg för grundinventering + satellit för löpande förändringsdetektion över tid)' },
-  { text: 'Beslutspunkt 3 & 4 – utökar styrgruppens uppdrag till digital transformation av samhällsbyggnadssystemet' },
-  { text: 'Hårdgjorda ytor/dagvatten + Grönytor prioriteras i behovsanalys under Spiral 1; skog skjuts till hösten (verksamheten bunden av stormskador & nedfallande träd), partiklar hålls aktiva' },
-  { text: 'Åtgärd: Marcus & Andreaz förankrar utökat uppdrag med direktionen senast 2026-05-28' },
+  { text: 'DB-1 – UC-2.15 Urbana träd/krontäckning och UC-2.5 Urbana värmeöar godkända som primära use cases för Spiral 1' },
+  { text: 'DB-2 – Uppdrag att utreda formell samverkan Movium/SLU och initiering av kunskapsgrupp för satellitdata' },
+  { text: 'DB-4 – Agil utvecklingsstrategi frikopplad från kvartalscykel godkänd; Jari + Jens sätter upp testmiljöer' },
+  { text: 'DB-5 – Utredning av alternativ Diwise-förvaltning under övergångsperiod godkänd; PO-rekrytering pågår (Jari)' },
+  { text: 'Björn Laurell startade som första utvecklare 2026-06-15; Sprint 1 påbörjad – utreda befintliga context broker-lösningar' },
 ]
 
 const DECISIONS = [
-  { id: 'Förslag', title: 'Justering av use case-portfölj efter behovsworkshop 29 maj', sub: 'Vattenkluster (2.2 + 2.6 + 2.3/2.7) prioriteras; 2.8 solkarta & 2.17 buller utgår; 2.15 markfukt & 2.16 dricksvatten lyfts in', rec: 'Diskuteras' },
+  { id: 'DB-1', title: 'Godkänn Spiral 1-teamet', sub: 'Björn Laurell (tech lead) · Jari + Jens (kommunal IT) · Malin Lampa (PL) – formell teamformering inför Sprint 1', rec: 'Beslut' },
+  { id: 'DB-2', title: 'Bekräfta Sprint 1-start', sub: 'Context broker-implementation och datakontrakt v0.1 som primär leverans; kickoff vecka 27–28 juni/juli', rec: 'Beslut' },
+  { id: 'DB-3', title: 'Godkänn context broker-rekommendation', sub: 'Björn Laurells utredning (26 juni) som grund för Sprint 1-implementation', rec: 'Beslut' },
+  { id: 'DB-4', title: 'Spiral 1-kickoff', sub: 'Formellt beslut om att Spiral 1 (Minimal samverkan) påbörjas med kickoff juli 2026', rec: 'Beslut' },
 ]
 
 const SPIRALS = [
-  { n: 0, label: 'Foundation', period: 'Feb–Apr 2026', pct: 100, color: 'success' },
-  { n: 1, label: 'Min. samverkan', period: 'Apr–Jul 2026', pct: 55, color: 'success', current: true },
-  { n: 2, label: 'Realtid & styrning', period: 'Aug–Dec 2026', pct: 0, color: 'violet', next: true },
-  { n: 3, label: 'AI & automation', period: 'Jan–Jun 2027', pct: 0, color: 'warning' },
-  { n: 4, label: 'Federerad intelligens', period: 'Jul–Dec 2027', pct: 0, color: 'rose' },
+  { n: 0, tag: 'Fas 0', label: 'Foundation', period: 'Feb–Apr 2026', pct: 100, color: 'success' },
+  { n: 0, tag: 'Pre-S1', label: 'Behovsfördjupning', period: 'Apr–Jun 2026', pct: 90, color: 'success', finishing: true },
+  { n: 1, tag: 'S1', label: 'Min. samverkan', period: 'Jul–Sep 2026', pct: 0, color: 'accent', next: true },
+  { n: 2, tag: 'S2', label: 'Realtid & styrning', period: 'Okt–Dec 2026', pct: 0, color: 'violet' },
+  { n: 3, tag: 'S3', label: 'AI & automation', period: 'Jan–Jun 2027', pct: 0, color: 'warning' },
 ]
 
 const SPIRAL_COLORS = {
@@ -77,7 +81,7 @@ export default function StyrgruppAgenda() {
         <Reveal>
           <div className="mb-4">
             <p className="text-accent/80 text-xs tracking-[0.25em] uppercase font-body mb-3">
-              Styrgrupp · 1 juni 2026
+              Styrgrupp · 28 juni 2026
             </p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
               Agenda & Lägesuppdatering
@@ -115,19 +119,24 @@ export default function StyrgruppAgenda() {
                 const sc = SPIRAL_COLORS[s.color]
                 return (
                   <div
-                    key={s.n}
+                    key={s.tag ?? s.n}
                     className={`rounded-xl border p-3 ${
-                      s.current
+                      s.finishing
+                        ? 'border-warning/40 bg-warning/10 ring-1 ring-warning/30'
+                        : s.current
                         ? 'border-success/40 bg-success/10 ring-1 ring-success/30'
                         : 'border-edge bg-white/2'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 mb-1">
-                      <span className={`text-xs font-bold ${s.current ? 'text-success' : 'text-white/30'}`}>
-                        {s.n === 0 ? 'Fas 0' : `S${s.n}`}
+                      <span className={`text-xs font-bold ${s.current || s.finishing || s.next ? 'text-success' : 'text-white/30'}`}>
+                        {s.tag ?? (s.n === 0 ? 'Fas 0' : `S${s.n}`)}
                       </span>
                       {s.current && (
                         <span className="text-[9px] bg-success/20 text-success px-1.5 py-0.5 rounded-full border border-success/30">Aktiv</span>
+                      )}
+                      {s.finishing && (
+                        <span className="text-[9px] bg-warning/20 text-warning px-1.5 py-0.5 rounded-full border border-warning/30">Avslutas</span>
                       )}
                     </div>
                     <p className={`text-xs font-medium leading-tight ${s.current ? 'text-white/90' : 'text-white/40'}`}>{s.label}</p>
@@ -146,54 +155,52 @@ export default function StyrgruppAgenda() {
 
         {/* Spiral 1 – innehåll */}
         <Reveal delay={0.12}>
-          <div className="mt-4 rounded-2xl border border-success/30 bg-success/5 p-6">
+          <div className="mt-4 rounded-2xl border border-accent/30 bg-accent/5 p-6">
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-success text-xs font-bold tracking-widest uppercase">Spiral 1 · Omvärldsanalys & behovsbeskrivningar</span>
-              <span className="text-[10px] bg-success/20 text-success px-1.5 py-0.5 rounded-full border border-success/30">Aktiv · apr–jul 2026</span>
+              <span className="text-accent text-xs font-bold tracking-widest uppercase">Spiral 1 · Minimal samverkan – Sprint 1</span>
+              <span className="text-[10px] bg-accent/20 text-accent px-1.5 py-0.5 rounded-full border border-accent/30">Kickoff · jul 2026</span>
             </div>
             <p className="text-white/65 text-sm leading-relaxed mb-5 max-w-3xl">
-              Spiral 1 levererar inga skarpa tjänster. Den bygger det
-              <span className="text-white/85"> kunskaps- och beslutsunderlag</span> som krävs
-              för att rätt use cases ska gå vidare till realisering i Spiral 2 – en omvärldsanalys
-              kring satellitdata och kommunal nytta, parad med dokumenterade behov från
-              verksamheten.
+              Spiral 1 levererar en fungerande
+              <span className="text-white/85"> minimal integration</span> som möjliggör att
+              satellitdata kan flöda in i kommunens system via en definierad context broker
+              och ett första datakontrakt. Sprint 1 startar med att utreda och implementera
+              befintliga context broker-lösningar.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
-                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Omvärldsanalys</p>
+              <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Sprint 1 · Context Broker</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Vad gör andra kommuner, regioner och myndigheter med satellitdata?
-                  Kartläggning av datakällor, leverantörer, metoder och pågående initiativ
-                  (nationellt + EU).
+                  Utreda och implementera vald context broker-lösning i testmiljö.
+                  Björn Laurells utredning (Orion-LD vs Diwise) utgör beslutsunderlag.
                 </p>
               </div>
-              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
-                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Behovsbeskrivningar</p>
+              <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Datakontrakt v0.1</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Dokumenterade behov från verksamheten – två workshops (20 & 29 maj) +
-                  fördjupningar med MSVA, miljö, plan och drift. Use cases beskrivs i samma mall.
+                  Första lilla datakontraktet för UC-2.15 Urbana träd/krontäckning.
+                  Valideras mot use case-krav i testmiljö (Jari + Jens).
                 </p>
               </div>
-              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
-                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Samverkan</p>
+              <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Teamet</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Sundsvall + Ånge · MSVA (Timrå dagvattentaxa) · Movium/SLU ·
-                  Sakarta · Techseed · BruhnBruhn · Rymdstyrelsen.
+                  Björn Laurell (tech lead) · Jari + Jens (kommunal IT/testmiljö) ·
+                  Malin Lampa (PL) · SLU domänexpert · BruhnBruhn.
                 </p>
               </div>
-              <div className="rounded-xl border border-success/20 bg-success/5 p-3">
-                <p className="text-success text-[10px] uppercase tracking-wider mb-1">Leveranser</p>
+              <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Leveranser</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Omvärldsrapport · prioriterad use case-portfölj ·
-                  behovs- och datakartor · rekommendation till Spiral 2 ·
-                  förankring i direktionen.
+                  Context broker-implementation · datakontrakt v0.1 ·
+                  teknisk spec · arkitekturunderlag · validering mot UC-2.15.
                 </p>
               </div>
             </div>
             <p className="text-white/45 text-[11px] italic mt-4">
-              Avgränsning: ingen skarp tjänsteleverans i Spiral 1. Skog skjuts till hösten
-              (verksamheten bunden av stormskador). 2.8 solkarta och 2.17 buller utgår.
-              Taxe-modellen drivs vidare av MSVA i Timrå.
+              Pre-Spiral 1 avslutas 28 juni med godkänd behovsbild, use case-specifikationer och
+              context broker-utredning. Spiral 1 kickar igång juli 2026 med agil planering
+              frikopplad från kommunens kvartalscykel.
             </p>
           </div>
         </Reveal>
@@ -249,7 +256,7 @@ export default function StyrgruppAgenda() {
             {/* Previous meeting notes */}
             <Reveal delay={0.08}>
               <div className="rounded-2xl border border-edge bg-surface/40 p-5">
-                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Föregående protokoll · 18 maj</h3>
+                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Föregående protokoll · 15 juni</h3>
                 <ul className="space-y-2.5">
                   {PREV_NOTES.map((note, i) => (
                     <li key={i} className="flex items-start gap-2">
@@ -291,17 +298,18 @@ export default function StyrgruppAgenda() {
                   {SPIRALS.map((s) => {
                     const sc = SPIRAL_COLORS[s.color]
                     return (
-                      <div key={s.n} className={`rounded-xl border p-3 ${s.current || s.next ? sc.border + ' ' + sc.bg : 'border-edge'}`}>
+                      <div key={s.tag ?? s.n} className={`rounded-xl border p-3 ${s.current || s.next || s.finishing ? sc.border + ' ' + sc.bg : 'border-edge'}`}>
                         <div className="flex items-center justify-between mb-1.5">
                           <div className="flex items-center gap-2">
-                            <span className={`text-xs font-bold ${s.current || s.next ? sc.text : 'text-white/30'}`}>
-                              {s.n === 0 ? 'Fas 0' : `S${s.n}`}
+                            <span className={`text-xs font-bold ${s.current || s.next || s.finishing ? sc.text : 'text-white/30'}`}>
+                              {s.tag ?? (s.n === 0 ? 'Fas 0' : `S${s.n}`)}
                             </span>
-                            <span className={`text-xs ${s.current ? 'text-white/80' : 'text-white/40'}`}>{s.label}</span>
+                            <span className={`text-xs ${s.current || s.finishing ? 'text-white/80' : 'text-white/40'}`}>{s.label}</span>
                             {s.current && <span className="text-[10px] bg-success/20 text-success px-1.5 py-0.5 rounded-full border border-success/30">Aktiv</span>}
+                            {s.finishing && <span className="text-[10px] bg-warning/20 text-warning px-1.5 py-0.5 rounded-full border border-warning/30">Avslutas</span>}
                             {s.next && <span className="text-[10px] bg-accent/20 text-accent px-1.5 py-0.5 rounded-full border border-accent/30">Nästa</span>}
                           </div>
-                          <span className={`text-xs ${s.current || s.next ? sc.text : 'text-white/20'}`}>{s.pct}%</span>
+                          <span className={`text-xs ${s.current || s.next || s.finishing ? sc.text : 'text-white/20'}`}>{s.pct}%</span>
                         </div>
                         <div className="h-1 bg-white/5 rounded-full overflow-hidden">
                           <div

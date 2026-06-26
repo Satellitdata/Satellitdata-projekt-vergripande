@@ -12,6 +12,8 @@ import {
   Layers,
   ChevronDown,
   ChevronRight,
+  Target,
+  Info,
 } from 'lucide-react'
 import Reveal from './Reveal'
 
@@ -20,14 +22,14 @@ import Reveal from './Reveal'
  * Konceptuella informationsobjekt (IO-XX) identifierade från behovsworkshoparna
  * 2026-05-20 och 2026-05-29. Grundade i IRM-metodiken.
  *
- * WHO / WHAT / WHERE / WHEN / HOW – femkategoriramen.
+ * VEM / VAD / VARFÖR / VAR / NÄR / HUR – sexkategoriramen.
  */
 
 const IO_GROUPS = [
   {
     id: 'observation',
     label: 'Observationer',
-    sublabel: 'WHAT + WHEN – satellitmätningar',
+    sublabel: 'VAD + NÄR – satellitmätningar',
     color: 'accent',
     Icon: Satellite,
     description: 'Råa och bearbetade observationer från satellit. Grunden för all analys – utan spårbara observationer finns inget underlag.',
@@ -35,7 +37,7 @@ const IO_GROUPS = [
       {
         id: 'IO-01',
         name: 'SatellitObservation',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'En enskild mätning från en satellit över ett geografiskt område vid en given tidpunkt. Bär sensor, bearbetningsnivå, molntäcke och provenance.',
         attributes: ['observationId', 'sensor', 'tidpunkt', 'bbox', 'molntäcke_pct', 'bearbetningsnivå', 'källa'],
         useCases: ['Alla'],
@@ -43,7 +45,7 @@ const IO_GROUPS = [
       {
         id: 'IO-02',
         name: 'Tidsserie',
-        category: 'WHEN',
+        category: 'NÄR',
         desc: 'Sekvens av observationer för samma yta sorterade i tid. Möjliggör förändringsdetektion och trendanalys.',
         attributes: ['tidsserieId', 'geometri', 'startDatum', 'slutDatum', 'frekvens', 'sensor', 'observationer[]'],
         useCases: ['2.1 Bygglov', '2.5 UHI', '2.15 Markfuktighet'],
@@ -53,7 +55,7 @@ const IO_GROUPS = [
   {
     id: 'mark',
     label: 'Mark & yta',
-    sublabel: 'WHAT – marktäcke, hårdgjordhet, höjd',
+    sublabel: 'VAD – marktäcke, hårdgjordhet, höjd',
     color: 'emerald',
     Icon: Mountain,
     description: 'Informationsobjekt som beskriver markens fysiska egenskaper – hårdgjordhet, höjd och fuktighet. Gemensam nämnare för vatten- och klimatuse case.',
@@ -61,7 +63,7 @@ const IO_GROUPS = [
       {
         id: 'IO-03',
         name: 'Marktäcke',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Klassad yta: asfalt, betong, grus, gräs, tak, vatten, skog m.m. Primärkälla: Sentinel-2 + AI-klassificering.',
         attributes: ['ytId', 'geometri', 'klass', 'hårdgjord_bool', 'konfidensgrad', 'datumKlassning', 'källa'],
         useCases: ['2.2 Dagvattentaxa', '2.5 UHI', '2.18 Skötselytor'],
@@ -69,7 +71,7 @@ const IO_GROUPS = [
       {
         id: 'IO-04',
         name: 'Höjdpunkt',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Markens höjd över havet. Primärkälla: Lantmäteriets NGP (ej primärt satellit). Satellit (InSAR) som förändringsindikation.',
         attributes: ['höjdId', 'geometri', 'höjd_m', 'datumMätning', 'precision_m', 'källa'],
         useCases: ['2.3 Höjdmodellering', '2.6 Bäckar/diken'],
@@ -77,7 +79,7 @@ const IO_GROUPS = [
       {
         id: 'IO-05',
         name: 'Markfuktighet',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Beräknad fuktighetsindex per yta. Primärkälla: Sentinel-1 SAR (~veckouppdatering). Ej tillämpligt i tät stadskärna.',
         attributes: ['fuktId', 'geometri', 'fuktIndex', 'metod', 'tidpunkt', 'källa', 'urban_bool'],
         useCases: ['2.15 Markfuktighet', '2.6 Bäckar/diken'],
@@ -87,7 +89,7 @@ const IO_GROUPS = [
   {
     id: 'vegetation',
     label: 'Vegetation',
-    sublabel: 'WHAT – grönska, träd, trädslag',
+    sublabel: 'VAD – grönska, träd, trädslag',
     color: 'green',
     Icon: TreePine,
     description: 'Vegetationens utbredning, vitalitet och sammansättning. Nyckelvariabel för dagvattenhantering, UHI och naturrestaurering.',
@@ -95,7 +97,7 @@ const IO_GROUPS = [
       {
         id: 'IO-06',
         name: 'Vegetationsindex',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'NDVI och liknande index per yta och tidpunkt. Primärkälla: Sentinel-2. Indikerar vitalitet och grönyta.',
         attributes: ['vegId', 'geometri', 'ndvi', 'ndwi', 'tidpunkt', 'sensor', 'källa'],
         useCases: ['2.5 UHI', '2.4 Restaurering', '2.14 Sidsjön/slåtter'],
@@ -103,7 +105,7 @@ const IO_GROUPS = [
       {
         id: 'IO-07',
         name: 'Trädskikt',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Klassificering av träd: täckning, höjd, barr/löv-typ. Sentinel-2 fenologi + SAR för artsegregering.',
         attributes: ['trädId', 'geometri', 'täckning_pct', 'höjd_m', 'typ', 'trädslag', 'datumKlassning'],
         useCases: ['2.5 UHI', '2.8 Solkarta (passivt)', 'Skogsskötsel'],
@@ -113,7 +115,7 @@ const IO_GROUPS = [
   {
     id: 'vatten',
     label: 'Vatten',
-    sublabel: 'WHAT + WHERE – vattenförekomster, nivåer',
+    sublabel: 'VAD + VAR – vattenförekomster, nivåer',
     color: 'blue',
     Icon: Droplets,
     description: 'Ytvatten, grundvatten och vattenförekomsters utbredning och nivå. Tema för minst 7 av 14 identifierade behov.',
@@ -121,7 +123,7 @@ const IO_GROUPS = [
       {
         id: 'IO-08',
         name: 'VattenYta',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Sjöar, bäckar, diken och översvämningsytor. Primärkälla: Sentinel-1 SAR (ser genom vegetation).',
         attributes: ['vattenId', 'geometri', 'typ', 'area_m2', 'tidpunkt', 'källa'],
         useCases: ['2.6 Bäckar/diken', '2.13 Sjönivåer', '2.16 Dricksvatten'],
@@ -129,7 +131,7 @@ const IO_GROUPS = [
       {
         id: 'IO-09',
         name: 'Vattennivå',
-        category: 'WHEN',
+        category: 'NÄR',
         desc: 'Registrerad eller beräknad nivå för en vattenförekomst vid en tidpunkt. Satellit som oberoende kontroll mot SMHI-prognoser.',
         attributes: ['nivåId', 'vattenId', 'nivå_m', 'tidpunkt', 'metod', 'källa'],
         useCases: ['2.13 Sjönivåer', '2.16 Dricksvatten'],
@@ -139,7 +141,7 @@ const IO_GROUPS = [
   {
     id: 'klimat',
     label: 'Klimat & värme',
-    sublabel: 'WHAT – temperatur, urban värmeö',
+    sublabel: 'VAD – temperatur, urban värmeö',
     color: 'orange',
     Icon: Thermometer,
     description: 'Termiska observationer och värmeöindex. Primärkälla: Landsat termisk band. Relativa mått viktigare än absoluta.',
@@ -147,7 +149,7 @@ const IO_GROUPS = [
       {
         id: 'IO-10',
         name: 'Yttemperatur',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Land Surface Temperature (LST) per yta. Primärkälla: Landsat 8/9 band 10/11 (30 m). Sentinel-3 SLSTR för grövre upplösning.',
         attributes: ['tempId', 'geometri', 'lst_celsius', 'tidpunkt', 'sensor', 'källa'],
         useCases: ['2.5 UHI'],
@@ -155,7 +157,7 @@ const IO_GROUPS = [
       {
         id: 'IO-11',
         name: 'VärmeöIndex',
-        category: 'WHAT',
+        category: 'VAD',
         desc: 'Beräknat relativt värmeöindex per zon jämfört med referensyta. Derivat från IO-10.',
         attributes: ['uhiId', 'geometri', 'uhiDelta_C', 'referensYta', 'tidpunkt', 'metod'],
         useCases: ['2.5 UHI'],
@@ -165,7 +167,7 @@ const IO_GROUPS = [
   {
     id: 'bebyggelse',
     label: 'Bebyggelse & fastighet',
-    sublabel: 'WHERE + WHO – fastigheter, bygglov',
+    sublabel: 'VAR + VEM – fastigheter, bygglov',
     color: 'purple',
     Icon: Building2,
     description: 'Administrativa och fysiska objekt kopplade till fastigheter och bebyggelse. Nödvändiga för taxe- och tillsynsuse case.',
@@ -173,7 +175,7 @@ const IO_GROUPS = [
       {
         id: 'IO-12',
         name: 'Fastighet',
-        category: 'WHERE',
+        category: 'VAR',
         desc: 'Registerenhet från Lantmäteriet. Ankarobj för dagvattentaxa och bygglovstillsyn. Ej primärt satellitbaserat.',
         attributes: ['fastighetId', 'beteckning', 'geometri', 'areal_m2', 'ägare', 'adress'],
         useCases: ['2.2 Dagvattentaxa', '2.1 Bygglov'],
@@ -181,7 +183,7 @@ const IO_GROUPS = [
       {
         id: 'IO-13',
         name: 'Byggnadsförändring',
-        category: 'WHEN',
+        category: 'NÄR',
         desc: 'Detekterad förändring i bebyggd yta mellan två observationstidpunkter. Utlöser tillsynsärende.',
         attributes: ['förändringId', 'geometri', 'datumFöre', 'datumEfter', 'typ', 'area_m2', 'konfidensgrad'],
         useCases: ['2.1 Bygglov'],
@@ -191,7 +193,7 @@ const IO_GROUPS = [
   {
     id: 'admin',
     label: 'Administrativ kontext',
-    sublabel: 'WHERE – kommuner, zoner',
+    sublabel: 'VAR – kommuner, zoner',
     color: 'gray',
     Icon: MapPin,
     description: 'Administrativa avgränsningar som knyter ihop observationer med verksamhetens geografi.',
@@ -199,7 +201,7 @@ const IO_GROUPS = [
       {
         id: 'IO-14',
         name: 'AdminOmråde',
-        category: 'WHERE',
+        category: 'VAR',
         desc: 'Kommungräns, stadsdel, tätortszon m.m. Geografisk ram för aggregering och rapportering.',
         attributes: ['områdespId', 'namn', 'geometri', 'nivå', 'källa'],
         useCases: ['Alla'],
@@ -219,11 +221,12 @@ const COLOR_MAP = {
 }
 
 const CATEGORY_COLORS = {
-  WHO:  'bg-violet-500/10 text-violet-300',
-  WHAT: 'bg-accent/10 text-accent',
-  WHERE: 'bg-blue-500/10 text-blue-300',
-  WHEN: 'bg-orange-500/10 text-orange-300',
-  HOW:  'bg-green-500/10 text-green-300',
+  VEM:    'bg-violet-500/10 text-violet-300',
+  VAD:    'bg-accent/10 text-accent',
+  VARFÖR: 'bg-rose-500/10 text-rose-300',
+  VAR:    'bg-blue-500/10 text-blue-300',
+  NÄR:    'bg-orange-500/10 text-orange-300',
+  HUR:    'bg-green-500/10 text-green-300',
 }
 
 function IOCard({ io, color }) {
@@ -283,6 +286,30 @@ export default function InformationModel() {
   return (
     <section className="max-w-5xl mx-auto px-5 sm:px-8 py-12 space-y-10">
 
+      {/* Huvudmål – konsumera vår egen data */}
+      <Reveal>
+        <div className="rounded-2xl border-2 border-accent/50 bg-accent/8 p-6 flex gap-4">
+          <div className="shrink-0 mt-0.5 p-2 rounded-lg bg-accent/15 border border-accent/30">
+            <Target size={20} className="text-accent" />
+          </div>
+          <div className="space-y-2">
+            <p className="text-accent text-[10px] font-semibold uppercase tracking-[0.2em]">Huvudmål</p>
+            <h3 className="text-white font-bold text-lg leading-snug">
+              Utveckla förmågan att konsumera vår egen data
+            </h3>
+            <p className="text-white/75 text-sm leading-relaxed">
+              Det primära målet är <span className="text-white font-medium">inte</span> att konstruera en fullständig datamodell i teorin
+              – det är att Sundsvalls kommun faktiskt ska kunna <span className="text-accent font-medium">använda den data man redan har</span> och den man
+              kommer att samla in via RECON. Idag finns data i silos: primärkarta, trädinventering och
+              marktäckningsdata är tre separata system utan koppling. Satellitrådata konsumeras inte
+              löpande. Informationsmodellen är <span className="text-white font-medium">kartan</span> som visar vilka
+              informationsobjekt som behövs, var de finns idag, och vilka gänssnitt som krävs för att
+              göra dem användbara i drift, tillsyn och planering.
+            </p>
+          </div>
+        </div>
+      </Reveal>
+
       {/* Header */}
       <Reveal>
         <div className="space-y-3">
@@ -297,7 +324,7 @@ export default function InformationModel() {
           </div>
           <p className="text-gray-400 max-w-2xl leading-relaxed">
             Konceptuella informationsobjekt (IO-XX) identifierade från behovsworkshoparna 2026-05-20 och 2026-05-29.
-            Grundade i IRM-metodiken – varje objekt har ett affärsnamn, en IRM-kategori (WHO/WHAT/WHERE/WHEN/HOW),
+            Grundade i IRM-metodiken – varje objekt har ett affärsnamn, en IRM-kategori (VEM/VAD/VAR/NÄR/HUR),
             nyckelattribut och koppling till use case.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
@@ -310,6 +337,89 @@ export default function InformationModel() {
             <span className="px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/20 text-sm text-accent">
               Satellit är primärkälla
             </span>
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Vad är kontextdriven informationsmodell? */}
+      <Reveal delay={0.03}>
+        <div className="rounded-2xl border border-white/10 bg-white/3 p-6 space-y-4">
+          <div className="flex items-center gap-2">
+            <Info size={15} className="text-white/40 shrink-0" />
+            <p className="text-xs text-white/40 font-semibold uppercase tracking-widest">Kontextdriven informationsmodell</p>
+          </div>
+          <p className="text-gray-300 text-sm leading-relaxed">
+            En <span className="text-white font-medium">kontextdriven informationsmodell</span> utvecklas nedifrån verkliga behov
+            – inte uppifrån en abstrakt datakatalog. Varje informationsobjekt (IO-XX) i RECON existerar
+            uteslutande därför att ett identifierat use case <span className="text-white font-medium">kräver det</span>.
+            Finns inget use case som använder objektet definieras det inte.
+          </p>
+          <p className="text-gray-300 text-sm leading-relaxed">
+            Grunddatan hålls så <span className="text-white font-medium">ren och konkret som möjligt</span> –
+            vi härleder inte kontext förrän vi vet <span className="text-white font-medium">vem</span> som ska
+            använda informationen och <span className="text-white font-medium">hur</span>.
+            Satellitdata är datan vi får direkt från originalkällan. Den kan behöva bearbetning –
+            atmosfärisk korrigering, geometrisk justering, bandberäkning – men principen är att
+            hålla varje bearbetningssteg spårbart och undvika att baka in tolkningar i grundlagret.
+            Det innebär att råobservationer (en satellitmätning, ett NDVI-värde, en höjdpunkt) separeras
+            från de beräknade och tolkade objekt som en specifik verksamhet behöver.
+            Grunden för det är att varje informationspunkt ska kunna{' '}
+            <span className="text-accent font-medium">återanvändas av många aktörer</span> –
+            samma satellitobservation kan ligga till grund för dagvattentaxan, värmeöanalysen och
+            trädinventeringen utan att datan behöver kopieras eller omformateras för varje tillämpning.
+          </p>
+
+          {/* Vad satellitdata faktiskt är */}
+          <div className="rounded-xl border border-white/8 bg-white/2 p-5 space-y-3">
+            <p className="text-white text-xs font-semibold uppercase tracking-widest">Vad satellitdata faktiskt är – inte bilder utan bandlager</p>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Satellitdata är sällan en ren bild. Det är{' '}
+              <span className="text-white font-medium">momentanutläsningar från upp till 15 sensorer samtidigt</span> –
+              infrarött ljus, långvågsinfrarött (termiskt), UV-strålning, radarsignaler – packade i en fil där
+              alla mätningar ligger blandade i separata lager. Sentinel-2 har exempelvis 13 spektralband och
+              EuroSAT 13 kanaler i varje dataobjekt, där varje kanal mäter en annan del av spektrat.
+            </p>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Beroende på vilket analysbehov vi har behöver vi{' '}
+              <span className="text-white font-medium">splitta upp datan till rätt band</span> innan något
+              meningsfullt kan beräknas. NDVI kräver rött band + nära-infrarött; termisk analys kräver
+              långvågsinfrarött; SAR-förändringsdetektion kräver VV- eller VH-polarisation. Att veta
+              vilket band som innehåller vilken mätning är en förutsättning för all vidare analys.
+            </p>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Det finns <span className="text-white font-medium">ingen gemensam standard för hur olika satelliter
+              paketerar sina kanaler</span>. Sentinel-1, Sentinel-2, Landsat och ICEYE levererar data i
+              olika filformat, bandordning och projektion. RECON behöver därför hålla reda på
+              avpackningslogiken per satellit – det är en del av provenance-kedjan och en förutsättning
+              för att grunddatan ska förbli ren och reproducerbar när den deriveras vidare till
+              informationsobjekt.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-xl border border-white/8 bg-white/2 p-4">
+              <p className="text-white text-xs font-semibold mb-2">Behovsstyrd definition</p>
+              <p className="text-gray-400 text-xs leading-relaxed">
+                Informationsobjekten härleds direkt från de 14 use case som
+                identifierades i behovsworkshoparna. Modellen växer när nya use case läggs till
+                – inte från en inneboende lögik om vad en &ldquo;komplett&rdquo; datamodell borde innehålla.
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/8 bg-white/2 p-4">
+              <p className="text-white text-xs font-semibold mb-2">Kommunal kontext som utgångspunkt</p>
+              <p className="text-gray-400 text-xs leading-relaxed">
+                Modellen är formad av Sundsvalls faktiska förutsättningar: befintliga GIS-lager,
+                förvaltningsgränser, upphandlade system och kompetens hos tjänstemän – inte
+                av vad som är tekniskt möjligt i allmänhet.
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/8 bg-white/2 p-4">
+              <p className="text-white text-xs font-semibold mb-2">Levande, inte statisk</p>
+              <p className="text-gray-400 text-xs leading-relaxed">
+                Till skillnad från en traditionell datamodell som förutsätter fullständighet
+                är RECON-modellen ett <span className="text-white">arbetsdokument</span>. Den revideras
+                efter varje behovsmöte och reflekterar alltid det senaste prioriteringsbeslutet.
+              </p>
+            </div>
           </div>
         </div>
       </Reveal>
@@ -354,16 +464,60 @@ export default function InformationModel() {
 
       {/* IRM-kategoriförklaring */}
       <Reveal delay={0.06}>
-        <div className="rounded-xl border border-edge bg-white/3 p-5">
-          <p className="text-xs text-gray-500 font-semibold uppercase tracking-widest mb-3">IRM-kategorier</p>
-          <div className="flex flex-wrap gap-2">
-            {Object.entries(CATEGORY_COLORS).map(([cat, cls]) => (
-              <span key={cat} className={`px-3 py-1 rounded-lg text-sm font-medium ${cls}`}>{cat}</span>
-            ))}
+        <div className="rounded-xl border border-edge bg-white/3 p-5 space-y-5">
+          <p className="text-xs text-gray-500 font-semibold uppercase tracking-widest">IRM-kategorier</p>
+
+          {/* Primära kategorier */}
+          <div>
+            <p className="text-white/40 text-[10px] uppercase tracking-widest mb-2">Primära – vem, vad och varför</p>
+            <div className="flex flex-wrap gap-2 mb-2">
+              {(['VEM', 'VAD', 'VARFÖR']).map(cat => (
+                <span key={cat} className={`px-3 py-1 rounded-lg text-sm font-medium ${CATEGORY_COLORS[cat]}`}>{cat}</span>
+              ))}
+            </div>
+            <p className="text-gray-500 text-xs leading-relaxed">
+              <span className="text-violet-300">VEM</span> = vilken aktör eller organisation äger/producerar informationen &nbsp;·&nbsp;
+              <span className="text-accent">VAD</span> = vad är det för resurs eller företeelse &nbsp;·&nbsp;
+              <span className="text-rose-300">VARFÖR</span> = vilket syfte eller affärsbehov motiverar att objektet existerar.
+              Dessa tre är de mest relevanta för att förstå <span className="text-white">varför ett informationsobjekt behövs</span>
+              och vem som är ansvarig för det.
+            </p>
           </div>
-          <p className="text-gray-500 text-xs mt-3">
-            WHO = organisation/part · WHAT = sak/resurs · WHERE = plats/zon · WHEN = händelse/tidpunkt · HOW = beräkning/metod
-          </p>
+
+          {/* Sekundära kategorier */}
+          <div>
+            <p className="text-white/40 text-[10px] uppercase tracking-widest mb-2">Sekundära – var, när och hur</p>
+            <div className="flex flex-wrap gap-2 mb-2">
+              {(['VAR', 'NÄR', 'HUR']).map(cat => (
+                <span key={cat} className={`px-3 py-1 rounded-lg text-sm font-medium ${CATEGORY_COLORS[cat]}`}>{cat}</span>
+              ))}
+            </div>
+            <p className="text-gray-500 text-xs leading-relaxed">
+              <span className="text-blue-300">VAR</span> = geografisk placering eller zon &nbsp;·&nbsp;
+              <span className="text-orange-300">NÄR</span> = tidpunkt eller händelse &nbsp;·&nbsp;
+              <span className="text-green-300">HUR</span> = beräkningsmetod eller process.
+              HUR är <span className="text-white">minst relevant</span> på informationsnivå –
+              hur något beräknas är en teknisk detalj som bör hållas separat från vad informationsobjektet
+              representerar.
+            </p>
+          </div>
+
+          {/* Aggregeringsprincipen */}
+          <div className="border-t border-white/5 pt-4">
+            <p className="text-white/40 text-[10px] uppercase tracking-widest mb-2">Aggregeringsprincipen – olika aktörer ser på olika nivåer</p>
+            <p className="text-gray-400 text-xs leading-relaxed">
+              Poängen med aggregerade informationsnivåer är att det{' '}
+              <span className="text-white">inte ska bli för mycket actionable information på varje nivå</span>.
+              En drifttekniker behöver se konkreta mätvärden för en specifik plats och tidpunkt.
+              En stadsplanerare behöver se aggregerade trender per stadsdel.
+              En förvaltningschef behöver se nyckeltal mot mål – inte rådata.
+              Varje aktör ska kunna{' '}
+              <span className="text-white">härleda specifika utfall från sin nivå</span> utan att
+              behöva sålla igenom information som är avsedd för en annan roll.
+              Informationsmodellen är konstruerad så att samma grunddata kan presenteras på rätt
+              abstraktionsnivå beroende på vem som konsumerar den.
+            </p>
+          </div>
         </div>
       </Reveal>
 

@@ -118,7 +118,7 @@ const USE_CASES = [
     status: 'ny',
     needs: 'Sentinel-1 SAR (~veckovis) + befintliga GIS-lager + jordartskarta + ev. markbaserade sensorer. Två befintliga fuktlager att utreda.',
     notes: 'Begränsning: grunddata fungerar dåligt i stadsmiljö (visar centrala stan som "väldigt fuktig").',
-    priority: 'Nytt behov från 29 maj med tydlig nytta för park, brand och VA. Kräver utredning av befintliga lager innan vi skalar – börjar med pilot.',
+    priority: 'Identifierat i behovsworkshop 29 maj med tydlig nytta för park, brand och VA. Kräver utredning av befintliga lager innan vi skalar – börjar med pilot.',
     icon: Droplets,
   },
   {
@@ -129,7 +129,7 @@ const USE_CASES = [
     status: 'ny',
     needs: 'Sentinel-1 för vattenyteutbredning; Sentinel-2 för optisk uppföljning; SGU brunnsregister. Möjlig ingång: 200 mkr-satsningen på klimatanpassning.',
     notes: 'Södra Sverige har redan utvecklat metoder – återanvänd istället för att bygga själv.',
-    priority: 'Nytt behov 29 maj. Lagstadgat kommunalt ansvar + finansieringsmöjlighet via klimatsatsningen. Vi adopterar metodik från södra Sverige.',
+    priority: 'Identifierat i behovsworkshop 29 maj. Lagstadgat kommunalt ansvar + finansieringsmöjlighet via klimatsatsningen. Vi adopterar metodik från södra Sverige.',
     icon: Droplets,
   },
 
@@ -247,7 +247,7 @@ const USE_CASES = [
 
 const STATUS_META = {
   prioriterad:    { label: 'Prioriterad – Spiral 1', color: 'success', Icon: ArrowUpCircle },
-  ny:             { label: 'Nytt behov – 29 maj',     color: 'accent',  Icon: CircleDot },
+  ny:             { label: 'Nytt behov – identifierat', color: 'accent',  Icon: CircleDot },
   aktiv:          { label: 'Aktiv',                    color: 'accent',  Icon: CheckCircle2 },
   forutsattning:  { label: 'Tvärgående förutsättning', color: 'violet',  Icon: Layers },
   paus:           { label: 'Skjuts till hösten',       color: 'warning', Icon: PauseCircle },
@@ -298,15 +298,16 @@ export default function ProjectUseCases() {
         <Reveal>
           <div className="mb-10">
             <p className="text-accent/80 text-xs tracking-[0.25em] uppercase font-body mb-3">
-              Behovsworkshop · 20 & 29 maj 2026
+              Behovsprocess · maj–juni 2026
             </p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
               Use cases från vår behovsanalys
             </h2>
             <p className="text-white/55 text-sm max-w-2xl leading-relaxed">
-              Sammanställning av de behov som verksamheten själv lyft i våra två behovsworkshops.
+              Sammanställning av de behov som verksamheten lyft i fem behovsmöten och workshops (20 maj–11 juni 2026),
+              med fördjupning i SLU-samverkan 11 juni.
               Detta är <span className="text-white/80">RECON:s egna use case-portfölj</span> –
-              inte en omvärldsspaning. Statusen speglar prioritering inför Spiral 1 och justeringar efter 29 maj.
+              inte en omvärldsspaning. Statusen speglar prioritering inför Spiral 1 med successiva justeringar fram till 11 juni.
             </p>
 
             <div className="mt-5 max-w-3xl rounded-2xl border border-accent/20 bg-accent/5 p-5">
