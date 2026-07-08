@@ -2,15 +2,13 @@ import { Clock, CheckCircle2, AlertCircle, Circle, MessageSquare, Info, Vote } f
 import Reveal from './Reveal'
 
 const AGENDA = [
-  { n: 1, title: 'Mötets öppnande', sub: 'Genomgång av agenda', type: 'info', min: 5 },
-  { n: 2, title: 'Föregående protokoll', sub: '2026-06-15', type: 'beslut', min: 5 },
-  { n: 3, title: 'Lägesuppdatering – Pre-Spiral 1 slutrapport', sub: 'Status per 28 juni · leveranser och utfall', type: 'info', min: 10 },
-  { n: 4, title: 'Utvecklingsteam – formering och bemanning', sub: 'Björn Laurell · Jari · Jens · roller och mandat inför Sprint 1', type: 'beslut', min: 20 },
-  { n: 5, title: 'Context broker-utredning – resultat och rekommendation', sub: 'Underlag från utvecklingsmöte 26 juni · Orion-LD vs Diwise', type: 'diskussion', min: 15 },
-  { n: 6, title: 'Spiral 1-kickoff – förutsättningar och tidplan', sub: 'Sprint 1: context broker-implementation och datakontrakt v0.1', type: 'beslut', min: 10 },
-  { n: 7, title: 'Risker och beroenden', sub: 'Uppföljning R-01 · Diwise-förvaltning · GIS-karta · förvaltningsmodell', type: 'info', min: 5 },
-  { n: 8, title: 'Förslag till beslut', sub: 'Team · Sprint 1-start · context broker-val · Spiral 1-kickoff', type: 'beslut', min: 5 },
-  { n: 9, title: 'Nästa period & nästa möte', sub: 'Prioriteringar juli–aug 2026', type: 'info', min: 5 },
+  { n: 1, title: 'Mötets öppnande', sub: 'Bakgrund till extra sammanträde', type: 'info', min: 5 },
+  { n: 2, title: 'Förlorad TNC-finansiering', sub: 'Konsekvenser och handlingsalternativ – budgetpåverkan och scope', type: 'beslut', min: 20 },
+  { n: 3, title: 'Scopejustering – stryk masshantering', sub: 'Masshantering struket ur Spiral 1 – resurser frigörs för kärnleveranser', type: 'beslut', min: 15 },
+  { n: 4, title: 'Återgång till kärnsyfte – ISY Road-avveckling', sub: 'RECON levererar tekniska förmågor för att ersätta ISY Road med öppna lösningar', type: 'diskussion', min: 25 },
+  { n: 5, title: 'Finansieringsmodell – internfinansiering', sub: 'ISY Road-besparing som grund · kostnads-/nyttokalkyl · alternativa modeller', type: 'beslut', min: 20 },
+  { n: 6, title: 'Reviderad projektplan', sub: 'Uppdaterad scope, spiral-struktur och prioriterade use cases', type: 'info', min: 10 },
+  { n: 7, title: 'Beslutspunkter och åtgärder', sub: 'DB-1 – DB-5 · åtgärdsplan inför Spiral 1-kickoff 18 aug', type: 'beslut', min: 10 },
 ]
 
 const TYPE_META = {
@@ -26,11 +24,11 @@ const COLOR_CLASSES = {
 }
 
 const RAG = [
-  { label: 'Tidplan',   status: 'gron', comment: 'Pre-Spiral 1 avslutas; Spiral 1-kickoff planeras till juli' },
-  { label: 'Budget',    status: 'gron', comment: 'Inom ram' },
-  { label: 'Scope',     status: 'gron', comment: 'UC-2.15 och UC-2.5 klara; context broker-val föreligger' },
-  { label: 'Kvalitet',  status: 'gul',  comment: 'Context broker-utredning klar; datakontrakt under utformning' },
-  { label: 'Bemanning', status: 'gul',  comment: 'Björn Laurell aktiv sedan 15 juni; Spiral 1-team fastslås idag' },
+  { label: 'Tidplan',   status: 'gul',  comment: 'Spiral 1-kickoff 18 aug bekräftas – reviderad scope minskar tidplanspåverkan' },
+  { label: 'Budget',    status: 'rod',  comment: 'TNC-finansiering faller bort – budgetpåverkan utreds; internfinansiering föreslås' },
+  { label: 'Scope',     status: 'gul',  comment: 'Masshantering struket; ISY Road-avveckling sätts som primärt kärnsyfte' },
+  { label: 'Kvalitet',  status: 'gron', comment: 'Context broker-prototyp bedömd som hög kvalitet; event-sourcing beslutat' },
+  { label: 'Bemanning', status: 'gron', comment: 'Björn Laurell + Erik tillsatta; team formellt godkänt' },
 ]
 
 const RAG_COLORS = {
@@ -40,18 +38,19 @@ const RAG_COLORS = {
 }
 
 const PREV_NOTES = [
-  { text: 'DB-1 – UC-2.15 Urbana träd/krontäckning och UC-2.5 Urbana värmeöar godkända som primära use cases för Spiral 1' },
-  { text: 'DB-2 – Uppdrag att utreda formell samverkan Movium/SLU och initiering av kunskapsgrupp för satellitdata' },
-  { text: 'DB-4 – Agil utvecklingsstrategi frikopplad från kvartalscykel godkänd; Jari + Jens sätter upp testmiljöer' },
-  { text: 'DB-5 – Utredning av alternativ Diwise-förvaltning under övergångsperiod godkänd; PO-rekrytering pågår (Jari)' },
-  { text: 'Björn Laurell startade som första utvecklare 2026-06-15; Sprint 1 påbörjad – utreda befintliga context broker-lösningar' },
+  { text: 'Spiral 1-team godkänt: Björn Laurell (tech lead) + Erik, Jari Koponen, Jena Albonius, Malin Lampa' },
+  { text: 'Sprint 2 avslutad 4 jul 2026 – arkitekturbeslutet om KurrentDB event-sourcing fattat; kodkvalitet bedömd som hög' },
+  { text: 'Context broker-prototyp levererad med HAL _links, spatial containment och schema-endpoint' },
+  { text: 'TNC-finansiering faller bort – extra styrgruppsmöte utlyst för strategibeslut' },
+  { text: 'Semesterpaus v.29–v.32; arbetet återupptas 18 aug 2026' },
 ]
 
 const DECISIONS = [
-  { id: 'DB-1', title: 'Godkänn Spiral 1-teamet', sub: 'Björn Laurell (tech lead) · Jari + Jens (kommunal IT) · Malin Lampa (PL) – formell teamformering inför Sprint 1', rec: 'Beslut' },
-  { id: 'DB-2', title: 'Bekräfta Sprint 1-start', sub: 'Context broker-implementation och datakontrakt v0.1 som primär leverans; kickoff vecka 27–28 juni/juli', rec: 'Beslut' },
-  { id: 'DB-3', title: 'Godkänn context broker-rekommendation', sub: 'Björn Laurells utredning (26 juni) som grund för Sprint 1-implementation', rec: 'Beslut' },
-  { id: 'DB-4', title: 'Spiral 1-kickoff', sub: 'Formellt beslut om att Spiral 1 (Minimal samverkan) påbörjas med kickoff juli 2026', rec: 'Beslut' },
+  { id: 'DB-1', title: 'Notera förlorad TNC-finansiering', sub: 'Ge projektledningen uppdrag att fastställa exakt budgetpåverkan och presentera underlag', rec: 'Beslut' },
+  { id: 'DB-2', title: 'Stryk masshantering som use case', sub: 'Masshantering tas bort ur Spiral 1-scope – resurser omfördelas till kärnanvändningsfallen', rec: 'Beslut' },
+  { id: 'DB-3', title: 'Godkänn reviderat kärnsyfte', sub: 'RECON levererar tekniska förmågor för avveckling av ISY Road via öppen, interoperabel arkitektur', rec: 'Beslut' },
+  { id: 'DB-4', title: 'Uppdrag internfinansieringsutredning', sub: 'Ta fram kostnads-/nyttokalkyl kopplad till ISY Road-avveckling; internfinansiering som förstahandsalternativ', rec: 'Beslut' },
+  { id: 'DB-5', title: 'Bekräfta Spiral 1-kickoff 18 aug', sub: 'Reviderad scope och projektplan godkänd; Spiral 1 startar enligt plan efter semestern', rec: 'Beslut' },
 ]
 
 const SPIRALS = [
@@ -81,10 +80,10 @@ export default function StyrgruppAgenda() {
         <Reveal>
           <div className="mb-4">
             <p className="text-accent/80 text-xs tracking-[0.25em] uppercase font-body mb-3">
-              Styrgrupp · 29 juni 2026
+              Styrgrupp · 10 aug 2026 · Extra sammanträde
             </p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
-              Agenda & Lägesuppdatering
+              Strategibeslut – Reviderad inriktning
             </h2>
             <p className="text-white/50 text-sm max-w-xl">
               RECON – Resilient miljö- och samhällsobservationsnod · Projektledare: Malin Lampa · Ordförande: Markus Matteby
@@ -158,49 +157,47 @@ export default function StyrgruppAgenda() {
           <div className="mt-4 rounded-2xl border border-accent/30 bg-accent/5 p-6">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-accent text-xs font-bold tracking-widest uppercase">Spiral 1 · Minimal samverkan – Sprint 1</span>
-              <span className="text-[10px] bg-accent/20 text-accent px-1.5 py-0.5 rounded-full border border-accent/30">Kickoff · jul 2026</span>
+              <span className="text-[10px] bg-warning/20 text-warning px-1.5 py-0.5 rounded-full border border-warning/30">Kickoff · 18 aug 2026</span>
             </div>
             <p className="text-white/65 text-sm leading-relaxed mb-5 max-w-3xl">
-              Spiral 1 levererar en fungerande
-              <span className="text-white/85"> minimal integration</span> som möjliggör att
-              satellitdata kan flöda in i kommunens system via en definierad context broker
-              och ett första datakontrakt. Sprint 1 startar med att utreda och implementera
-              befintliga context broker-lösningar.
+              Spiral 1 levererar de
+              <span className="text-white/85"> tekniska förmågor som krävs för att påbörja avvecklingen av ISY Road</span> –
+              via satellitbaserad datainsamling och en öppen, interoperabel arkitektur utan proprietär inlåsning.
+              UC-2.15 Urbana träd och UC-2.5 Urbana värmeöar kvarstår som primära use cases.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Sprint 1 · Context Broker</p>
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">ISY Road-avveckling</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Utreda och implementera vald context broker-lösning i testmiljö.
-                  Björn Laurells utredning (Orion-LD vs Diwise) utgör beslutsunderlag.
+                  RECON ersätter ISY Road-förmågor via satellitbaserad detektion,
+                  öppna datakontrakt och interoperabel arkitektur – utan proprietär inlåsning.
                 </p>
               </div>
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Datakontrakt v0.1</p>
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Reviderat scope</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Första lilla datakontraktet för UC-2.15 Urbana träd/krontäckning.
-                  Valideras mot use case-krav i testmiljö (Jari + Jens).
+                  Masshantering struket. UC-2.15 Urbana träd och UC-2.5 Urbana värmeöar
+                  kvarstår – kompletteras med ISY Road-förmågor i Spiral 1.
+                </p>
+              </div>
+              <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Finansiering</p>
+                <p className="text-white/80 text-xs leading-snug">
+                  TNC-finansiering faller bort. Internfinansiering via ISY Road-besparing
+                  utreds som förstahandsalternativ. Kalkyl tas fram till 1 sep.
                 </p>
               </div>
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
                 <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Teamet</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Björn Laurell (tech lead) · Jari + Jens (kommunal IT/testmiljö) ·
-                  Malin Lampa (PL) · SLU domänexpert · BruhnBruhn.
-                </p>
-              </div>
-              <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Leveranser</p>
-                <p className="text-white/80 text-xs leading-snug">
-                  Context broker-implementation · datakontrakt v0.1 ·
-                  teknisk spec · arkitekturunderlag · validering mot UC-2.15.
+                  Björn Laurell + Erik (utveckling) · Jari Koponen + Jena Albonius (IT) ·
+                  Malin Lampa (PL) · SLU · BruhnBruhn.
                 </p>
               </div>
             </div>
             <p className="text-white/45 text-[11px] italic mt-4">
-              Pre-Spiral 1 avslutas 28 juni med godkänd behovsbild, use case-specifikationer och
-              context broker-utredning. Spiral 1 kickar igång juli 2026 med agil planering
-              frikopplad från kommunens kvartalscykel.
+              TNC-finansiering faller bort – internfinansiering via ISY Road-avveckling utreds som ersättning.
+              Masshantering struket ur scope. Spiral 1 kickar igång 18 aug 2026 med reviderad inriktning.
             </p>
           </div>
         </Reveal>
