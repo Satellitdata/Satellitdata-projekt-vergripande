@@ -9,11 +9,13 @@ import UseCases from './components/UseCases'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import ProjectInfoPage from './components/ProjectInfoPage'
+import ContextBrokerPrototype from './components/ContextBrokerPrototype'
 
 export default function App() {
-  const [page, setPage] = useState('home')
+  const [page, setPage] = useState(() => sessionStorage.getItem('page') || 'home')
 
   function navigateTo(target) {
+    sessionStorage.setItem('page', target)
     setPage(target)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -31,6 +33,8 @@ export default function App() {
             <UseCases />
             <DatasetCatalog />
           </>
+        ) : page === 'prototype' ? (
+          <ContextBrokerPrototype />
         ) : (
           <ProjectInfoPage />
         )}

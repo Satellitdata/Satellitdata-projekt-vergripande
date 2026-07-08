@@ -27,13 +27,16 @@ import Reveal from './Reveal'
 
 const SPRINT_META = {
   spiral: 'Pre-Spiral 1',
-  sprint: 'Sprint 2',
-  goal: 'Avsluta behovsfördjupning, fatta broker-arkitekturbeslut och etablera de två baslinjer (krontäckning + UHI) som är förutsättning för Spiral 1-start',
-  period: '12 jun – 4 jul 2026',
-  veckor: 'v.25–v.27',
-  team: ['Malin Lampa', 'Cecilia (Sundsvalls kommun)', 'Harald Klein (SLU)', 'Hanna Fors (SLU)', 'Teknisk PL'],
-  capacity: 70,
-  previousSprint: 'Sprint 1 – Behovsworkshops & teknisk kartläggning (klar)',
+  sprint: 'Sprint 2 → Semesterpaus',
+  goal: 'Sprint 2 avslutad 4 jul 2026. Kodkvaliteten bedöms som mycket bra. Arkitekturbeslutet om event-sourcing (KurrentDB, append-only) är fattat. Öppna frågor inför Sprint 3: kontextstyrning, schemabeskrivning, tidsstämpelformat och länkstruktur (_links). Björn genomgång + buggjakt klar fredag 11 jul.',
+  period: '15 jun – 10 jul 2026',
+  veckor: 'v.25–v.28',
+  nextSprint: 'Sprint 3 · 18 aug 2026 (v.34)',
+  pausInfo: 'Semesterpaus 13 jul – 17 aug 2026 (v.29–v.33)',
+  paused: true,
+  team: ['Björn Laurell', 'Jens Albonius', 'Malin Lampa', 'Cecilia (Sundsvalls kommun)', 'Harald Klein (SLU)', 'Hanna Fors (SLU)'],
+  capacity: 0,
+  previousSprint: 'Sprint 2 – Broker-arkitekturbeslut & KurrentDB event-sourcing (klar 4 jul)',
 }
 
 // ── Backlog-items ────────────────────────────────────────────────────────────
@@ -62,19 +65,19 @@ const ITEMS = [
     cluster: 'Teknisk infrastruktur',
     Icon: Network,
     color: 'accent',
-    status: 'pagar',
+    status: 'klart',
     prio: 'kritisk',
-    owner: 'Teknisk PL',
+    owner: 'Björn Laurell',
     points: 8,
     dor: ['Kartläggning av Broker A och Broker B genomförd', 'Nuvarande regelmotor-regler inventerade'],
     blockers: [],
     deps: [],
-    desc: 'Slutför utredningen av de två parallella Orion-LD-instanserna. Dokumentera regelmotor-beroenden, identifiera överlapp och konflikter, och ta fram konkret rekommendation: sammanfoga, rollseparera eller nyörja.',
+    desc: 'Avslutad. Utredning pekade på att Orions bredd (4 fireward-varianter, EU-finansierad tillväxt) och append-semantik-konflikter gör konsolidering ogörlig utan nystart. Beslut: custom event-sourcing broker med KurrentDB.',
     tasks: [
-      { id: 'PRE-B8-1', title: 'Inventera alla aktiva regler i Broker A – ägare, syfte, beroenden', status: 'pagar', pts: 2 },
-      { id: 'PRE-B8-2', title: 'Inventera alla aktiva regler i Broker B – identifiera överlapp med Broker A', status: 'pagar', pts: 2 },
-      { id: 'PRE-B8-3', title: 'Kartlägg entitetstyper som skapar djupa @context-hierarkier', status: 'backlog', pts: 2 },
-      { id: 'PRE-B8-4', title: 'Skriv rekommendation med konsekvensanalys – presentera för teknisk styrgrupp', status: 'backlog', pts: 2 },
+      { id: 'PRE-B8-1', title: 'Inventera alla aktiva regler i Broker A – ägare, syfte, beroenden', status: 'klart', pts: 2 },
+      { id: 'PRE-B8-2', title: 'Inventera alla aktiva regler i Broker B – identifiera överlapp med Broker A', status: 'klart', pts: 2 },
+      { id: 'PRE-B8-3', title: 'Kartlägg entitetstyper som skapar djupa @context-hierarkier', status: 'klart', pts: 2 },
+      { id: 'PRE-B8-4', title: 'Skriv rekommendation med konsekvensanalys – presentera för teknisk styrgrupp', status: 'klart', pts: 2 },
     ],
   },
   {
@@ -84,18 +87,18 @@ const ITEMS = [
     cluster: 'Teknisk infrastruktur',
     Icon: Database,
     color: 'violet',
-    status: 'backlog',
+    status: 'klart',
     prio: 'kritisk',
-    owner: 'Teknisk PL + Malin Lampa',
+    owner: 'Björn Laurell + Jens Albonius',
     points: 3,
     dor: ['PRE-B8 levererad och granskad', 'Styrgrupp-möte bokad'],
-    blockers: ['Väntar på PRE-B8'],
+    blockers: [],
     deps: ['PRE-B8'],
-    desc: 'Fatta det formella arkitekturbeslutet: sammanfoga brokers med tydliga namespaces, rollseparera (IoT-broker vs. analytisk broker) eller nyörja. Beslutet måste vara fattat innan någon ny entitetstyp läggs till i produktion.',
+    desc: 'Avslutad. Beslut fattat 3 jul 2026: Orion-LD avvecklas som primär broker. Ny custom context broker baserad på KurrentDB (event sourcing, append-only). POST-only externt API, entiteten är ett internt aggregat som aldrig exponeras direkt.',
     tasks: [
-      { id: 'PRE-B9-1', title: 'Beslutmöte teknisk styrgrupp – godkänn rekommendation', status: 'backlog', pts: 1 },
-      { id: 'PRE-B9-2', title: 'Dokumentera beslutet som ADR (Architecture Decision Record)', status: 'backlog', pts: 1 },
-      { id: 'PRE-B9-3', title: 'Uppdatera acceptanskriterier: vad krävs för ny entitetstyp i produktion', status: 'backlog', pts: 1 },
+      { id: 'PRE-B9-1', title: 'Beslutmöte teknisk styrgrupp – godkänn rekommendation', status: 'klart', pts: 1 },
+      { id: 'PRE-B9-2', title: 'Dokumentera beslutet som ADR (Architecture Decision Record)', status: 'klart', pts: 1 },
+      { id: 'PRE-B9-3', title: 'Uppdatera acceptanskriterier: vad krävs för ny entitetstyp i produktion', status: 'klart', pts: 1 },
     ],
   },
   {
@@ -121,6 +124,226 @@ const ITEMS = [
     ],
   },
 
+  // ── Spår D: Context Broker – Prototyp (Sprint 3, från 18 aug) ──────────────
+  {
+    id: 'PRE-D1',
+    epic: false,
+    title: 'KurrentDB event store – ström-struktur och append-only-grund',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Database,
+    color: 'accent',
+    status: 'backlog',
+    prio: 'kritisk',
+    owner: 'Björn Laurell',
+    points: 8,
+    dor: ['Arkitekturbeslut PRE-B9 dokumenterat', 'KurrentDB-instans provisionerad i testmiljö'],
+    blockers: [],
+    deps: ['PRE-B9'],
+    desc: 'Implementera grundstrukturen i KurrentDB: strömnamn = {EntityType}-{EntityId}, eventId som intern UUID, globalPosition som monoton offset. POST appendar nytt event. GET returnerar projicerat tillstånd. DELETE ersätts av EntityDeleted-event.',
+    tasks: [
+      { id: 'PRE-D1-1', title: 'Provisionera KurrentDB-instans i testmiljö', status: 'backlog', pts: 1 },
+      { id: 'PRE-D1-2', title: 'Implementera ström-namnkonvention och eventstruktur (eventId, streamName, eventType, data, metadata, globalPosition)', status: 'backlog', pts: 3 },
+      { id: 'PRE-D1-3', title: 'POST /entities/{type}/{id}/events – appenda event, returnera 201 + eventId', status: 'backlog', pts: 2 },
+      { id: 'PRE-D1-4', title: 'GET /entities/{type}/{id} – returnera projicerat tillstånd (senaste snapshot)', status: 'backlog', pts: 1 },
+      { id: 'PRE-D1-5', title: 'GET /entities/{type}/{id}/events – returnera hela eventströmmen', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D2',
+    epic: false,
+    title: 'GeoJSON geometry-stöd – Point, Polygon, LineString',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Network,
+    color: 'success',
+    status: 'backlog',
+    prio: 'hog',
+    owner: 'Björn Laurell',
+    points: 5,
+    dor: ['PRE-D1 grund implementerad', 'GeoJSON RFC 7946 granskad'],
+    blockers: [],
+    deps: ['PRE-D1'],
+    desc: 'Beslut 3 jul: position är ett attribut på entiteten (inte separat relation). Geometri representeras som GeoJSON: Point, Polygon (godtycklig, ej bara rektangel), LineString. Longitude/latitude-separationen migreras till geometry: { type: "Point", coordinates: [lon, lat] }.',
+    tasks: [
+      { id: 'PRE-D2-1', title: 'Definiera geometry-attribut som GeoJSON-typ på entitetskontrakt', status: 'backlog', pts: 1 },
+      { id: 'PRE-D2-2', title: 'Validera Point (GPS-koordinat, lokal koordinat)', status: 'backlog', pts: 1 },
+      { id: 'PRE-D2-3', title: 'Validera Polygon (godtycklig, konvex/icke-konvex via kantnoder i koordinatlista)', status: 'backlog', pts: 2 },
+      { id: 'PRE-D2-4', title: 'Validera LineString (vägsträckning/polylinj)', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D3',
+    epic: false,
+    title: 'Area-entitet med semantiskt roll-attribut',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Building2,
+    color: 'warning',
+    status: 'backlog',
+    prio: 'hog',
+    owner: 'Björn Laurell',
+    points: 5,
+    dor: ['PRE-D2 GeoJSON-stöd klart', 'Semantiska rollexempel definierade (fastighetstomt, skogsbestånd, vägkorridor)'],
+    blockers: [],
+    deps: ['PRE-D2'],
+    desc: 'Area är inte bara geometri – det är ett gruppattribut med en semantisk roll (t.ex. fastighetstomt, skogsbestånd, vägkorridor). Starta med rektangel/bounding box. Entitetstyp Area med geometry (Polygon) + role-attribut.',
+    tasks: [
+      { id: 'PRE-D3-1', title: 'Definiera Area-entitetskontrakt: geometry (Polygon) + role (string)', status: 'backlog', pts: 1 },
+      { id: 'PRE-D3-2', title: 'Implementera POST Area – skapa area med rektangel som förstasteg', status: 'backlog', pts: 2 },
+      { id: 'PRE-D3-3', title: 'Stabilisera area-representationen (attributstruktur, attributflexibilitet, öppen content-modell)', status: 'backlog', pts: 2 },
+    ],
+  },
+  {
+    id: 'PRE-D4',
+    epic: false,
+    title: 'Spatial containment API – vilka entiteter finns inom area Y?',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Droplets,
+    color: 'violet',
+    status: 'backlog',
+    prio: 'hog',
+    owner: 'Björn Laurell',
+    points: 8,
+    dor: ['PRE-D3 Area-entitet stabil', 'Testdata: minst 3 träd + 1 area i testmiljö'],
+    blockers: [],
+    deps: ['PRE-D3'],
+    desc: 'Beslut 3 jul: prioritera spatial containment-fråga "vilka entiteter av typ X finns inom area Y?". Starta med rektangelbaserad bounding box-query (enklare), utöka till godtycklig polygon senare. API: GET /entities?type=Tree&within={areaId}',
+    tasks: [
+      { id: 'PRE-D4-1', title: 'Implementera bounding box-query – punkt-i-rektangel containment', status: 'backlog', pts: 3 },
+      { id: 'PRE-D4-2', title: 'API-endpoint: GET /entities?type={type}&within={areaId}', status: 'backlog', pts: 2 },
+      { id: 'PRE-D4-3', title: 'Testa med Träd-entiteter inuti/utanför en fastighetstomt-area', status: 'backlog', pts: 2 },
+      { id: 'PRE-D4-4', title: 'Dokumentera API-kontrakt med curl-exempel', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D5',
+    epic: false,
+    title: 'Felhanteringsramverk – ContractError & PolicyViolation',
+    cluster: 'Context Broker – Prototyp',
+    Icon: AlertTriangle,
+    color: 'rose',
+    status: 'backlog',
+    prio: 'medium',
+    owner: 'Jens Albonius',
+    points: 5,
+    dor: ['PRE-D1 grund implementerad', 'Felkategorier definierade i möte 3 jul'],
+    blockers: [],
+    deps: ['PRE-D1'],
+    desc: 'Beslut 3 jul: två distinkta felkategorier. ContractError: konsument skickar förfrågan med fel kontraktsversion – svar inkl. förväntad version, mottagen version, diff om möjligt. PolicyViolation: centrala regler för hur fel hanteras och eskaleras – explicitа och versionerade (lagras som events). Exakt felrespons-format är öppen fråga.',
+    tasks: [
+      { id: 'PRE-D5-1', title: 'Definiera ContractError-respons: förväntad vs. mottagen kontraktsversion + diff', status: 'backlog', pts: 2 },
+      { id: 'PRE-D5-2', title: 'Implementera PolicyViolation – konfigurerbar och versionerad (policies som events)', status: 'backlog', pts: 2 },
+      { id: 'PRE-D5-3', title: 'Fastställ exakt felrespons-format – presentera i nästa möte', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D6',
+    epic: false,
+    title: 'HATEOAS navigationslänkar – operationslänkar & containedEntities',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Link,
+    color: 'violet',
+    status: 'backlog',
+    prio: 'lag',
+    owner: 'Björn Laurell',
+    points: 5,
+    dor: ['PRE-D3 Area-entitet stabil', 'PRE-D4 Spatial containment API klart'],
+    blockers: [],
+    deps: ['PRE-D3', 'PRE-D4'],
+    desc: 'Beslut 3 jul + 8 jul: "yta först, länkar sen". Länkarna ska vara SEPARATA från payload via _links-objekt (HAL-inspirerat). Kontextstyrda – vilka länkar som exponeras beror på entitetens tillstånd och konsumentens roll. Två länktyper: (1) Operationslänkar (allow: ["GET","POST"]). (2) Navigationslänkar – containedEntities, parentArea.',
+    tasks: [
+      { id: 'PRE-D6-1', title: 'Designa _links-struktur: separera från payload, operationslänkar + navigationslänkar', status: 'backlog', pts: 2 },
+      { id: 'PRE-D6-2', title: 'Implementera containedEntities-länk i Area-GET-svar', status: 'backlog', pts: 2 },
+      { id: 'PRE-D6-3', title: 'Implementera parentArea-länk i Tree-GET-svar', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D7',
+    epic: false,
+    title: 'Kontextstyrning – design och implementation',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Target,
+    color: 'rose',
+    status: 'redo',
+    prio: 'hog',
+    owner: 'Björn Laurell',
+    points: 5,
+    dor: ['PRE-D1 event store stabil', 'Krav på kontextstyrning definierade'],
+    blockers: [],
+    deps: ['PRE-D1'],
+    desc: 'Beslut 8 jul: det finns i dagsläget ingen kontextstyrning. Systemet vet inte vem konsumenten är, vilket tillstånd entiteten befinner sig i eller vilka operationer som är relevanta. Kontextstyrning är förutsättning för kontextstyrda _links. Öppen fråga: implementeras i broker-lagret, API-gatewayen eller som del av kontraktet?',
+    tasks: [
+      { id: 'PRE-D7-1', title: 'Kartlägg var kontextstyrning ska implementeras – broker, gateway eller kontrakt', status: 'backlog', pts: 2 },
+      { id: 'PRE-D7-2', title: 'Design: hur kopplas konsumentens roll/tillstånd till länkgenerering', status: 'backlog', pts: 2 },
+      { id: 'PRE-D7-3', title: 'Implementera grundläggande kontextstyrning och koppla till PRE-D6', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D8',
+    epic: false,
+    title: 'Schemabeskrivning & tidsstämpelformat – beslut och ADR',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Database,
+    color: 'accent',
+    status: 'redo',
+    prio: 'medium',
+    owner: 'Björn Laurell',
+    points: 3,
+    dor: ['PRE-D1 event store stabil'],
+    blockers: [],
+    deps: ['PRE-D1'],
+    desc: 'Beslut 8 jul: två öppna arkitekturfrågor att besluta tidigt i Sprint 3. (1) Schemabeskrivning: var lever schemat för en entitetstyp? Förstahandskandidat: separat schema-endpoint GET /schemas/{entityType}. (2) Tidsstämpelformat: standardisera till ISO 8601 UTC i hela kodbasen. Båda dokumenteras som ADR.',
+    tasks: [
+      { id: 'PRE-D8-1', title: 'Besluta schemabeskrivningens placering – separat endpoint vs. inline, dokumentera som ADR', status: 'backlog', pts: 1 },
+      { id: 'PRE-D8-2', title: 'Besluta tidsstämpelformat (förslag: ISO 8601 UTC) – dokumentera som ADR', status: 'backlog', pts: 1 },
+      { id: 'PRE-D8-3', title: 'Implementera GET /schemas/{entityType} om separat endpoint beslutas', status: 'backlog', pts: 1 },
+    ],
+  },
+  {
+    id: 'PRE-D9',
+    epic: false,
+    title: 'Kod-genomgång & buggjakt inför semester',
+    cluster: 'Context Broker – Prototyp',
+    Icon: CheckCircle2,
+    color: 'success',
+    status: 'pagar',
+    prio: 'medium',
+    owner: 'Björn Laurell',
+    points: 3,
+    dor: ['Repo synkat till Satellitdata/satellit-intro', 'Björn har tillgång'],
+    blockers: [],
+    deps: [],
+    desc: 'Beslut 8 jul: kodkvaliteten bedöms som mycket bra. Björn går igenom hela det framtagna materialet, verifierar att det fungerar och letar buggar. Ska vara klart fredag 11 jul innan semestern börjar.',
+    tasks: [
+      { id: 'PRE-D9-1', title: 'Jari: sätt adminbehörigheter i GitHub-miljöerna – Jari kontaktad 8 jul, inväntar åtgärd', status: 'review', pts: 1 },
+      { id: 'PRE-D9-2', title: 'Jari: lägg till bjornlaurell-techseed och Erik-codeX i Satellitdata/satellit-intro – Jari kontaktad 8 jul, inväntar åtgärd', status: 'review', pts: 1 },
+      { id: 'PRE-D9-3', title: 'Björn + Erik: synkronisera utvecklingsmiljöer mot Satellitdata/satellit-intro – rätt access och branch', status: 'pagar', pts: 1 },
+      { id: 'PRE-D9-4', title: 'Björn: genomgång av hela kodbasen – verifiera funktionalitet och leta buggar', status: 'pagar', pts: 1 },
+      { id: 'PRE-D9-5', title: 'Dokumentera eventuella buggar och öppna issues i repot', status: 'backlog', pts: 1 },
+    ],
+  },
+
+  {
+    id: 'PRE-D10',
+    epic: false,
+    title: 'GitHub-access – adminbehörigheter & collaborators',
+    cluster: 'Context Broker – Prototyp',
+    Icon: Users,
+    color: 'warning',
+    status: 'pagar',
+    prio: 'medium',
+    owner: 'Jari Koponen',
+    points: 2,
+    dor: ['Jari kontaktad 8 jul 2026'],
+    blockers: [],
+    deps: [],
+    desc: 'Sätt upp GitHub-miljöerna i Satellitdata/satellit-intro inför Sprint 3. Jari lägger till bjornlaurell-techseed och Erik-codeX som collaborators och sätter adminbehörigheter. Måste vara klart innan Sprint 3-kickoff 18 aug.',
+    tasks: [
+      { id: 'PRE-D10-1', title: 'Jari: sätt adminbehörigheter i GitHub-miljöerna för teammedlemmar', status: 'pagar', pts: 1 },
+      { id: 'PRE-D10-2', title: 'Jari: lägg till bjornlaurell-techseed som collaborator i Satellitdata/satellit-intro', status: 'pagar', pts: 0 },
+      { id: 'PRE-D10-3', title: 'Jari: lägg till Erik-codeX som collaborator i Satellitdata/satellit-intro', status: 'pagar', pts: 0 },
+      { id: 'PRE-D10-4', title: 'Verifiera att Björn och Erik har rätt access och kan pusha', status: 'backlog', pts: 1 },
+    ],
+  },
+
   // ── Spår A: Behovsfördjupning & baslinjer ────────────────────────────────
   {
     id: 'PRE-A8',
@@ -130,7 +353,7 @@ const ITEMS = [
     Icon: TreePine,
     color: 'success',
     status: 'redo',
-    prio: 'kritisk',
+    prio: 'medium',
     owner: 'Cecilia (Sundsvalls kommun)',
     points: 5,
     dor: ['Kontakt med Boverket etablerad', 'Användningsvillkor granskade'],
@@ -152,7 +375,7 @@ const ITEMS = [
     Icon: Thermometer,
     color: 'rose',
     status: 'redo',
-    prio: 'kritisk',
+    prio: 'medium',
     owner: 'Malin Lampa',
     points: 8,
     dor: ['MSB värmekartering laddad som referenslager', 'Testplatser definierade av Cecilia'],
@@ -239,11 +462,12 @@ const DEPS = [
 // ── Risklogg (sprint-specifik) ───────────────────────────────────────────────
 
 const RISKS = [
-  { id: 'R-P1', level: 'hog',   text: 'Testmiljö (Orion-LD + Keycloak) ej provisionerad – blockerar PRE-B10 och teknisk verifiering', mitigation: 'Eskalera till teknisk styrgrupp. Deadline: 2026-06-20 för provisionering.' },
-  { id: 'R-P2', level: 'hog',   text: 'Broker-beslut (PRE-B9) fördröjs – blockerar Spiral 1-scopemöte och alla tekniska aktiviteter', mitigation: 'Boka beslutmöte omgående. PRE-B8 måste levereras senast v.25.' },
-  { id: 'R-P3', level: 'medel', text: 'Boverket FTP-data levereras för sent – krontäckningsbaslinje känslighetsberor av sommarsäsong', mitigation: 'Beställ data omgående. Alternativ: använd stadsträd.se som platshållare.' },
-  { id: 'R-P4', level: 'medel', text: 'Movium höstutlysning har snabbare deadline än känt – ansökan hinner inte förberedas', mitigation: 'Bekräfta deadline med Movium direkt. Prioritera PRE-A11 tidigt i sprinten.' },
-  { id: 'R-P5', level: 'lag',   text: 'SLU byter kontaktperson efter Harald Klein – påverkar kontinuitet i samverkan', mitigation: 'Dokumentera kontaktuppgifter och möteshistorik. Inkludera Hanna Fors som sekundär kontakt.' },
+  { id: 'R-P1', level: 'hog',   text: 'Semesterpaus v.28–v.32 – arkitekturkontext och beslut riskerar att tappas om dokumentation inte är komplett vid återstart', mitigation: 'Säkerställ att ADR (PRE-B9) och mötesnoteringar 3 jul är fullständigt dokumenterade och länkade före semestern.' },
+  { id: 'R-P2', level: 'hog',   text: 'KurrentDB-provisionering och lokal testmiljö ej redo vid Sprint 3-start – blockerar PRE-D1 och all broker-implementation', mitigation: 'Sätt upp KurrentDB-instans och verifiera access senast v.33 (11 aug) innan sprinten startar.' },
+  { id: 'R-P3', level: 'medel', text: 'Spatial containment-frågor (PRE-D4) kan visa sig tekniskt komplexa vid polygon-hantering utöver bounding box', mitigation: 'MVP: starta med rektangel/bounding box. Polygon-containment är utökningssteg – frikoppla från Sprint 3-acceptans.' },
+  { id: 'R-P4', level: 'medel', text: 'Felrespons-format (PRE-D5) är öppen fråga – kan skapa osäkerhet i API-kontrakt om det inte fastslås tidigt', mitigation: 'Sätt upp kort beslutsmöte i början av Sprint 3 för att fastslå ContractError-formatet.' },
+  { id: 'R-P5', level: 'medel', text: 'Boverket FTP-data (PRE-A8) och ECOSTRESS-data (PRE-A9) beror av sommarsäsong – kan inte vänta till höst', mitigation: 'Beställ Boverket-data och aktivera ECOSTRESS-hämtning före semestern om möjligt.' },
+  { id: 'R-P6', level: 'lag',   text: 'SLU/Movium-kontakt (PRE-A11) kan förlora momentum under semestern', mitigation: 'Skicka bekräftande mail till Harald Klein (SLU) innan semestern. Dokumentera kontakthistorik.' },
 ]
 
 const RISK_COLORS = {
@@ -492,7 +716,7 @@ export default function PreSprintBoard() {
 
         {/* Sprint-meta-bar */}
         <Reveal delay={0.04}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
             <div className="rounded-xl border border-edge bg-surface/40 p-4">
               <p className="text-white/35 text-[10px] uppercase tracking-widest mb-1.5">Period</p>
               <p className="text-white/80 text-sm font-medium">{SPRINT_META.period}</p>
@@ -500,15 +724,15 @@ export default function PreSprintBoard() {
             </div>
             <div className="rounded-xl border border-edge bg-surface/40 p-4">
               <p className="text-white/35 text-[10px] uppercase tracking-widest mb-1.5">Kapacitet</p>
-              <p className="text-white/80 text-sm font-medium">{SPRINT_META.capacity} %</p>
+              <p className="text-white/40 text-sm font-medium italic">Semesterpaus</p>
               <div className="mt-1 h-1 bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full bg-warning/60 rounded-full" style={{ width: `${SPRINT_META.capacity}%` }} />
+                <div className="h-full bg-white/10 rounded-full" style={{ width: '100%' }} />
               </div>
             </div>
             <div className="rounded-xl border border-edge bg-surface/40 p-4">
               <p className="text-white/35 text-[10px] uppercase tracking-widest mb-1.5">Story points</p>
               <p className="text-white/80 text-sm font-medium">{total} totalt</p>
-              <p className="text-white/30 text-xs mt-0.5">{klart + pagar} aktiva · {backlog} backlog</p>
+              <p className="text-white/30 text-xs mt-0.5">{pointsByStatus(ITEMS, 'klart')} klart · {pointsByStatus(ITEMS, 'backlog')} backlog</p>
             </div>
             <div className="rounded-xl border border-edge bg-surface/40 p-4">
               <p className="text-white/35 text-[10px] uppercase tracking-widest mb-1.5">Blockers</p>
@@ -521,6 +745,21 @@ export default function PreSprintBoard() {
             </div>
           </div>
         </Reveal>
+
+        {/* Semesterpaus-banner */}
+        {SPRINT_META.paused && (
+          <Reveal delay={0.05}>
+            <div className="mb-6 flex items-center gap-4 px-5 py-4 rounded-xl border border-warning/30 bg-warning/5">
+              <Clock className="w-5 h-5 text-warning shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-warning text-sm font-semibold">Semesterpaus – inga sprintar genomförs</p>
+                <p className="text-warning/60 text-xs mt-0.5">13 jul – 17 aug 2026 · Nästa sprint: <span className="font-medium text-warning/80">{SPRINT_META.nextSprint}</span></p>
+              </div>
+              <span className="shrink-0 text-[10px] bg-warning/10 border border-warning/25 text-warning/80 px-2.5 py-1 rounded-full font-medium uppercase tracking-wide">Pausad</span>
+            </div>
+          </Reveal>
+        )}
+
 
         {/* View toggle */}
         <Reveal delay={0.06}>
@@ -722,7 +961,7 @@ export default function PreSprintBoard() {
               <div className="rounded-2xl border border-edge bg-surface/40 p-6">
                 <div className="flex items-center gap-2 mb-5">
                   <AlertTriangle className="w-4 h-4 text-warning" />
-                  <h3 className="text-white/80 text-sm font-semibold uppercase tracking-widest">Risklogg · Sprint 2</h3>
+                  <h3 className="text-white/80 text-sm font-semibold uppercase tracking-widest">Risklogg · Sprint 2 → Sprint 3</h3>
                 </div>
                 <div className="space-y-3">
                   {RISKS.map(r => {

@@ -52,6 +52,7 @@ export default function Footer() {
                 { label: 'Copernicus-programmet', url: 'https://www.copernicus.eu/' },
                 { label: 'Google Earth Engine', url: 'https://earthengine.google.com/' },
                 { label: 'ESA Earth Observation', url: 'https://www.esa.int/Applications/Observing_the_Earth' },
+                { label: 'Geoforum – Satellitdata för smarta samhällen', url: 'https://geoforum.se/event/geoforum-satellitdata-for-smarta-samhallen/' },
               ].map((link) => (
                 <li key={link.url}>
                   <a

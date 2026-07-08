@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ReconProjectInfo from './ReconProjectInfo'
 import StyrgruppAgenda from './StyrgruppAgenda'
 import ProjectUseCases from './ProjectUseCases'
 import TechnicalCapabilities from './TechnicalCapabilities'
@@ -9,6 +10,7 @@ import PreSprintBoard from './PreSprintBoard'
 import Team from './Team'
 
 const TABS = [
+  { id: 'om',            label: 'Om projektet' },
   { id: 'agenda',        label: 'Styrgruppsmöte' },
   { id: 'usecase',       label: 'Use cases' },
   { id: 'infomodel',     label: 'Informationsmodell' },
@@ -20,7 +22,7 @@ const TABS = [
 ]
 
 export default function ProjectInfoPage() {
-  const [activeTab, setActiveTab] = useState('agenda')
+  const [activeTab, setActiveTab] = useState('om')
 
   return (
     <div>
@@ -51,6 +53,7 @@ export default function ProjectInfoPage() {
         </div>
       </div>
 
+      {activeTab === 'om'            && <ReconProjectInfo />}
       {activeTab === 'agenda'        && <StyrgruppAgenda />}
       {activeTab === 'sprint'        && <PreSprintBoard />}
       {activeTab === 'usecase'       && <ProjectUseCases />}

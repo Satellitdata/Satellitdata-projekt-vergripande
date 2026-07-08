@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Satellite, BookOpen } from 'lucide-react'
+import { Menu, X, Satellite, BookOpen, FlaskConical } from 'lucide-react'
 
 const navItems = [
   { label: 'Introduktion', href: '#introduktion' },
@@ -48,6 +48,19 @@ export default function Header({ currentPage, onNavigate }) {
                 {item.label}
               </a>
             ))}
+            <button
+              onClick={() => onNavigate('prototype')}
+              className={`
+                flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200
+                ${currentPage === 'prototype'
+                  ? 'text-success bg-success/10 border border-success/30'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
+                }
+              `}
+            >
+              <FlaskConical className="w-3.5 h-3.5" />
+              Prototyp
+            </button>
             <button
               onClick={() => onNavigate(currentPage === 'home' ? 'info' : 'home')}
               className={`

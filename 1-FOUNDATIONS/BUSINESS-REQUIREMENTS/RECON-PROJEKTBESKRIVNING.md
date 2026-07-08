@@ -245,6 +245,7 @@ Spridning sker via etablerade nationella nätverk:
 - Smart City Transformation Lab
 - Urban TwinTransition
 - Viable Cities
+- [Geoforum – Satellitdata för smarta samhällen](https://geoforum.se/event/geoforum-satellitdata-for-smarta-samhallen/) (event och kunskapsspridning inom geodata och samhällsbyggnad)
 
 Regionalt sker snabb spridning via **eSamverkan i Region Västernorrland** (åtta kommuner och regionen).
 

@@ -81,7 +81,7 @@ export default function StyrgruppAgenda() {
         <Reveal>
           <div className="mb-4">
             <p className="text-accent/80 text-xs tracking-[0.25em] uppercase font-body mb-3">
-              Styrgrupp · 28 juni 2026
+              Styrgrupp · 29 juni 2026
             </p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
               Agenda & Lägesuppdatering

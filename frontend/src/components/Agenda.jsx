@@ -30,7 +30,7 @@ export default function Agenda() {
         <Reveal>
           <div className="text-center mb-12">
             <p className="text-accent/70 text-xs tracking-[0.25em] uppercase mb-4 font-medium">
-              Styrgrupp · 1 juni 2026
+              Styrgrupp · 29 juni 2026
             </p>
             <h2 className="font-display text-4xl sm:text-5xl text-white mb-4 font-bold">
               Agenda
