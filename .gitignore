@@ -26,6 +26,11 @@ Thumbs.db
 *.bak
 *.backup
 
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
 # Build Outputs (if any code)
 node_modules/
 dist/
