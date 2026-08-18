@@ -1,0 +1,533 @@
+{
+  "datasets": [
+    {
+      "id": "sentinel-1",
+      "name": "Sentinel-1",
+      "provider": "ESA / Copernicus",
+      "type": "SAR (Synthetic Aperture Radar)",
+      "spatialResolution": "5–20 m",
+      "temporalResolution": "6 dagar",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Open Access)",
+      "accessUrl": "https://dataspace.copernicus.eu/",
+      "description": "Sentinel-1 är en radarsatellit (SAR) som kan observera jordytan oavsett molntäcke och ljusförhållanden. Den levererar data dygnet runt, året runt, och är särskilt användbar för att detektera förändringar i markförhållanden, översvämningar och markrörelser.",
+      "tags": ["SAR", "radar", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Översvämningskartläggning i realtid",
+          "category": "Krisberedskap",
+          "description": "Vid översvämningar kan kommunen använda Sentinel-1 för att kartlägga drabbade områden oavsett väder eller årstid. Radardatan visar tydligt var vatten har breddat sig – ett viktigt komplement till Copernicus Emergency Management Service vid akuta händelser i Sundsvall och Västernorrland.",
+          "sources": ["Sentinel-1", "Copernicus Emergency Management Service"]
+        },
+        {
+          "title": "Kvicklera och markstabilitetsövervakning",
+          "category": "Infrastruktur",
+          "description": "Norrlandskusten innehåller marina lerskikt som kan bli kvicklera – ett skredscenario liknande det som förstörde E6 vid Stenungsund 2023. Genom InSAR-teknik (interferometrisk SAR) kan kommunen detektera millimetersmå markrörelser och integrera dessa med InSAR Sweden-tjänstens över 10 miljarder mätpunkter och SGI:s riskkartor. Ger tidigt varningssystem för sättningar nära bebyggelse och kritisk infrastruktur i Sundsvalls kustnära lermarker.",
+          "sources": ["Sentinel-1", "InSAR Sweden", "SGI riskkartor"]
+        },
+        {
+          "title": "Sjöis och kustövervakning",
+          "category": "Miljö & klimat",
+          "description": "Kommuner vid kusten kan använda Sentinel-1 för att övervaka isförhållanden, kusterosion och förändringar i strandlinjen över tid.",
+          "sources": ["Sentinel-1"]
+        },
+        {
+          "title": "Översvämningsdetektering under molntäcke",
+          "category": "Krisberedskap",
+          "description": "Västernorrland drabbades av allvarliga översvämningar år 2000 och klimatprojektioner pekar mot mer extrema regn. Sentinel-1:s radarsensorer ser igenom moln och levererar översvämningskartor dygnet runt, vilket kompletterar Copernicus Emergency Management Service vid akuta händelser.",
+          "sources": ["Sentinel-1", "Copernicus Emergency Management Service"]
+        }
+      ]
+    },
+    {
+      "id": "sentinel-2",
+      "name": "Sentinel-2",
+      "provider": "ESA / Copernicus",
+      "type": "Optisk multispektral",
+      "spatialResolution": "10 m",
+      "temporalResolution": "5 dagar",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Open Access)",
+      "accessUrl": "https://dataspace.copernicus.eu/",
+      "description": "Sentinel-2 levererar högupplösta optiska bilder i 13 spektralband. Den är en av de mest använda fria satelliterna och möjliggör detaljerad analys av vegetation, vatten, bebyggelse och markanvändning.",
+      "tags": ["optisk", "multispektral", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Uppföljning av tätortsnära grönområden",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Kommunen kan använda vegetationsindex (NDVI) från Sentinel-2 för att systematiskt följa hur grönområden vid Norra Berget, Södra Berget och Sidsjön utvecklas över tid. Identifiera ytor med minskande vegetation och underlag planering av nya grönytor i enlighet med Sundsvalls översiktsplan.",
+          "sources": ["Sentinel-2"]
+        },
+        {
+          "title": "Vattenkvalitet i Sundsvallsfjärden",
+          "category": "Vattenresurser",
+          "description": "Sundsvallsfjärden och Sundsvallsbukten bär på ett industriellt arv från pappers-, massa- och aluminiumtillverkning. Genom att analysera Sentinel-2:s spektraldata kan kommunen övervaka klorofyllhalter, turbiditet och aluminiumföroreningar, ge tidig varning för algblomning och spårare effekter av industriutsläpp från Kubal och SCA/Essity.",
+          "sources": ["Sentinel-2"]
+        },
+        {
+          "title": "Kartläggning av hårdgjorda ytor och dagvattenrisk",
+          "category": "Miljö & klimat",
+          "description": "Sentinel-2 kan mäta hur stor andel av Sundsvalls yta som är hårdgjord (asfalt, betong) kontra grönyta. Kombinerat med Lantmäteriets LiDAR-höjdmodell skapas underlag för dagvattenplanering och bedömning av hur ny bebyggelse påverkar stormvattenavrinning vid extremregn.",
+          "sources": ["Sentinel-2", "Lantmäteriets LiDAR-höjdmodell"]
+        },
+        {
+          "title": "Skogshälsa och brandrisk i skogsbryn",
+          "category": "Skog & jordbruk",
+          "description": "Sundsvall omges av boreal skog och klimatförändringen ökar brandrisk (jfr. brandåret 2018). Vegetationsindex (NDVI, NDMI) från Sentinel-2 detekterar torrstress och skalbaggsangrepp. I kombination med SMHI-väderdata ger det ett dynamiskt brandrisksindex för stadsranden mot Norra Berget, Södra Berget och skogarna mot nordöst.",
+          "sources": ["Sentinel-2", "SMHI väderdata"]
+        }
+      ]
+    },
+    {
+      "id": "sentinel-3",
+      "name": "Sentinel-3",
+      "provider": "ESA / Copernicus",
+      "type": "Optisk / Termisk / Altimetri",
+      "spatialResolution": "300 m – 1 km",
+      "temporalResolution": "1–2 dagar",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Open Access)",
+      "accessUrl": "https://dataspace.copernicus.eu/",
+      "description": "Sentinel-3 är en mångsidig satellit designad för att övervaka hav, kuster och stora landområden. Den mäter yttemperatur (både hav och land), havsytans höjd och vegetationsstatus på storskalig nivå.",
+      "tags": ["optisk", "termisk", "hav", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Kartläggning av urbana värmeöar",
+          "category": "Miljö & klimat",
+          "description": "Med temperaturdata från Sentinel-3 kan kommunen identifiera områden i staden som blir extra varma under sommaren (urbana värmeöar) och prioritera insatser som trädplantering och gröna tak.",
+          "sources": ["Sentinel-3"]
+        },
+        {
+          "title": "Övervakning av kustvatten",
+          "category": "Vattenresurser",
+          "description": "Kustkommuner kan använda Sentinel-3 för att följa vattenkvalitet, yttemperatur och algblomning längs kusten på storskalig nivå.",
+          "sources": ["Sentinel-3"]
+        }
+      ]
+    },
+    {
+      "id": "sentinel-5p",
+      "name": "Sentinel-5P",
+      "provider": "ESA / Copernicus",
+      "type": "Atmosfärsdata",
+      "spatialResolution": "3.5 × 7 km",
+      "temporalResolution": "1 dag",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Open Access)",
+      "accessUrl": "https://dataspace.copernicus.eu/",
+      "description": "Sentinel-5P (Precursor) är dedikerad till att mäta atmosfärens sammansättning. Den övervakar luftföroreningar som kvävedioxid (NO₂), svaveldioxid (SO₂), ozon, metan och kolmonoxid med daglig global täckning.",
+      "tags": ["atmosfär", "luftkvalitet", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Luftkvalitetsövervakning – NO₂, SO₂ och PM",
+          "category": "Miljö & klimat",
+          "description": "Sundsvall har dokumenterade luftkvalitetsproblem: höga PM10-nivåer vid Köpmangatan (däck med dubb), och historiska NO₂-överskridanden (lösta efter Sundsvallsbron reducerade centrumtrafik med ~10 %). Sentinel-5P:s TROPOMI-instrument mäter dagligen NO₂, SO₂ och aerosoler över kommunen och identifierar trender och säsongsvariationer med en pixels storlek på 3,5 × 5,5 km."
+        },
+        {
+          "title": "Industriella utsläpp och källspårning",
+          "category": "Miljö & klimat",
+          "description": "Kubals aluminiumsmältverk och SCA/Essitys massa- och pappersbruk bidrar till SO₂- och NO₂-utsläpp. Sentinel-5P i kombination med vinddata från SMHI gör det möjligt att spåra utsläppshändelseroch jämföra med liknande kommuners områdesindustri – för att stödja miljöövervakning och rapportering."
+        },
+        {
+          "title": "Utvärdering av Friskare luft-programmet",
+          "category": "Miljö & klimat",
+          "description": "Programmet \"Friskare luft i Sundsvall\" (2014–2020) durchförde åtgärder mot NO₂-utsläpp. Med Sentinel-5P:s tidsserie kan kommunen objektivt verifiera effekten av åtgärder som Sundsvallsbrons omledning av trafik och jämföra med jämbara kommuner – ett faktabaserat underlag inför nästa åtgärdsprogram för PM10."
+        },
+        {
+          "title": "Metanutsläpp och klimatuppföljning",
+          "category": "Miljö & klimat",
+          "description": "Med metandata från Sentinel-5P kan kommuner som har deponier, reningsverk eller jordbruk i närheten övervaka metanutsläpp och följa upp klimatmål."
+        }
+      ]
+    },
+    {
+      "id": "landsat",
+      "name": "Landsat (8 & 9)",
+      "provider": "NASA / USGS",
+      "type": "Optisk multispektral",
+      "spatialResolution": "15–30 m",
+      "temporalResolution": "8 dagar (kombinerat)",
+      "availability": "free",
+      "license": "Fri och öppen (USGS Public Domain)",
+      "accessUrl": "https://earthexplorer.usgs.gov/",
+      "description": "Landsat-programmet har den längsta kontinuerliga serien av satellitbilder av jordens yta, med data från 1972 och framåt. Landsat 8 och 9 levererar högkvalitativa optiska bilder som är ovärderliga för att studera förändringar över tid.",
+      "tags": ["optisk", "multispektral", "fri", "historisk"],
+      "useCases": [
+        {
+          "title": "Urbana värmeöar i Sundsvalls dalsträcka",
+          "category": "Miljö & klimat",
+          "description": "Sundsvalls stadscentrum ligger i en dal inramad av Norra Berget och Södra Berget, vilket kan fänga varm luft och förstärka den urbana värmeöns effekt. Landsat 8/9:s värmeinfrarodata (100 m) kombineras med Sentinel-2:s NDVI och demografisk data för att identifiera värmeärbara kvarter och prioritera trädplantering och gröna tak."
+        },
+        {
+          "title": "Långtidsanalys av markanvändning",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Med över 50 års data kan kommunen studera hur bebyggelse, jordbruk och naturområden har förändrats sedan 1970-talet – ett unikt historiskt perspektiv för planering."
+        },
+        {
+          "title": "Uppföljning av skogsavverkning",
+          "category": "Skog & jordbruk",
+          "description": "Kommuner med skogsmark kan använda Landsat för att följa avverkningsmönster, återbeskogning och skogshälsa över årtionden."
+        },
+        {
+          "title": "Stadsutbredning över tid",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Genom att jämföra Landsat-bilder från olika årtionden kan kommunen visualisera och analysera stadsutvecklingens expansion och dess påverkan på omgivande natur."
+        }
+      ]
+    },
+    {
+      "id": "modis-viirs",
+      "name": "MODIS / VIIRS",
+      "provider": "NASA",
+      "type": "Optisk storskalig",
+      "spatialResolution": "250 m – 1 km",
+      "temporalResolution": "1–2 dagar",
+      "availability": "free",
+      "license": "Fri och öppen (NASA Public Domain)",
+      "accessUrl": "https://ladsweb.modaps.eosdis.nasa.gov/",
+      "description": "MODIS (Moderate Resolution Imaging Spectroradiometer) och dess efterföljare VIIRS levererar dagliga globala observationer med måttlig upplösning. De är idealiska för att studera storskaliga fenomen som bränder, snötäcke och vegetationsförändringar.",
+      "tags": ["optisk", "storskalig", "fri", "bränder"],
+      "useCases": [
+        {
+          "title": "Brandövervakning och tidig varning",
+          "category": "Krisberedskap",
+          "description": "MODIS/VIIRS detekterar aktiva bränder i nära realtid. Kommuner kan använda detta för tidig varning vid skogsbränder och för att koordinera räddningsinsatser.",
+          "sources": ["MODIS/VIIRS"]
+        },
+        {
+          "title": "Snötäcke och vårflod",
+          "category": "Vattenresurser",
+          "description": "Kommuner i norra Sverige kan använda dagliga snötäckekartor för att uppskatta snösmältning och förbereda sig för vårflodssäsongen.",
+          "sources": ["MODIS/VIIRS"]
+        }
+      ]
+    },
+    {
+      "id": "copernicus-dem",
+      "name": "Copernicus DEM",
+      "provider": "ESA / Copernicus",
+      "type": "Höjdmodell (DEM)",
+      "spatialResolution": "30 m (GLO-30) / 90 m (GLO-90)",
+      "temporalResolution": "Statisk produkt (uppdateras periodvis)",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Licence)",
+      "accessUrl": "https://spacedata.copernicus.eu/",
+      "description": "Copernicus DEM är en global digital höjdmodell baserad på TanDEM-X-missionen. Den ger exakt information om terrängens höjd och lutning, vilket är grundläggande för många GIS-analyser.",
+      "tags": ["höjddata", "DEM", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Översvämningsmodellering",
+          "category": "Krisberedskap",
+          "description": "Med en detaljerad höjdmodell kan kommunen modellera vilka områden som riskerar att översvämmas vid olika vattennivåer – kritiskt underlag för beredskapsplanering.",
+          "sources": ["Copernicus DEM"]
+        },
+        {
+          "title": "Dagvattenplanering",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Höjddata visar hur vatten naturligt rinner i terrängen, vilket hjälper kommunen att planera dagvattensystem och identifiera lågpunkter där vatten kan ansamlas.",
+          "sources": ["Copernicus DEM"]
+        },
+        {
+          "title": "Solpotentialanalys",
+          "category": "Infrastruktur",
+          "description": "I kombination med byggnadsinformation kan höjddata användas för att beräkna solpotential på tak – hur mycket solenergi varje tak kan fånga baserat på lutning och skuggning.",
+          "sources": ["Copernicus DEM"]
+        }
+      ]
+    },
+    {
+      "id": "planet",
+      "name": "Planet (PlanetScope / SkySat)",
+      "provider": "Planet Labs",
+      "type": "Optisk högupplöst",
+      "spatialResolution": "3–5 m (PlanetScope) / 0.5 m (SkySat)",
+      "temporalResolution": "Daglig (PlanetScope)",
+      "availability": "commercial",
+      "license": "Kommersiell licens (fri akademisk via NICFI/Education)",
+      "accessUrl": "https://www.planet.com/",
+      "description": "Planet driver världens största konstellation av jordobservationssatelliter med över 200 satelliter som fotograferar hela jorden dagligen. PlanetScope levererar 3–5 m upplösning, medan SkySat erbjuder 0.5 m – tillräckligt för att urskilja enskilda träd och bilar.",
+      "tags": ["optisk", "högupplöst", "kommersiell", "daglig"],
+      "useCases": [
+        {
+          "title": "Daglig bygglovsuppföljning",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Med dagliga bilder kan kommunen automatiskt upptäcka ny byggnation och jämföra med beviljade bygglov – ett effektivt verktyg för tillsyn.",
+          "sources": ["Planet PlanetScope"]
+        },
+        {
+          "title": "Detaljerad grödövervakning",
+          "category": "Skog & jordbruk",
+          "description": "Jordbrukskommuner kan följa enskilda fälts utveckling dag för dag, upptäcka stressmönster tidigt och stötta lantbrukare med beslutsunderlag.",
+          "sources": ["Planet PlanetScope"]
+        },
+        {
+          "title": "Parkskötsel och trädbestånd",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Med SkySat-bilder (0.5 m) kan kommunen inventera enskilda träd i parker, följa deras hälsa och planera skötsel.",
+          "sources": ["Planet SkySat"]
+        }
+      ]
+    },
+    {
+      "id": "maxar",
+      "name": "Maxar (WorldView)",
+      "provider": "Maxar Technologies",
+      "type": "Optisk mycket högupplöst",
+      "spatialResolution": "0.3–0.5 m",
+      "temporalResolution": "Beställning / arkiv",
+      "availability": "commercial",
+      "license": "Kommersiell licens (priser efter förfrågan)",
+      "accessUrl": "https://www.maxar.com/",
+      "description": "Maxar (tidigare DigitalGlobe) driver WorldView-konstellationen som levererar bland de skarpaste kommersiella satellitbilderna med upp till 30 cm upplösning. Datan används för detaljerad kartläggning där extremt hög upplösning krävs.",
+      "tags": ["optisk", "mycket högupplöst", "kommersiell"],
+      "useCases": [
+        {
+          "title": "Detaljerad stadskartläggning",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Med 30 cm upplösning kan kommunen skapa extremt detaljerade kartor som visar enskilda byggnader, parkeringsplatser och till och med gatumöbler.",
+          "sources": ["Maxar WorldView"]
+        },
+        {
+          "title": "Skadebedömning efter naturkatastrof",
+          "category": "Krisberedskap",
+          "description": "Efter en storm eller översvämning kan Maxar-bilder användas för att bedöma skador på enskilda byggnader och infrastruktur, vilket snabbar upp räddnings- och återuppbyggnadsarbete.",
+          "sources": ["Maxar WorldView"]
+        }
+      ]
+    },
+    {
+      "id": "iceye",
+      "name": "ICEYE",
+      "provider": "ICEYE",
+      "type": "SAR (högupplöst)",
+      "spatialResolution": "0.25–1 m",
+      "temporalResolution": "Beställning (frekventa återbesök möjliga)",
+      "availability": "commercial",
+      "license": "Kommersiell licens",
+      "accessUrl": "https://www.iceye.com/",
+      "description": "ICEYE är ett finskt företag som driver en konstellation av små SAR-satelliter. De levererar radarbilder med mycket hög upplösning (ner till 25 cm) och kan snabbt taskas för att avbilda specifika områden vid behov – dygnet runt, oavsett väder.",
+      "tags": ["SAR", "radar", "högupplöst", "kommersiell"],
+      "useCases": [
+        {
+          "title": "Översvämningsdetektering dygnet runt",
+          "category": "Krisberedskap",
+          "description": "ICEYE kan leverera detaljerade översvämningskartor även nattetid och genom moln. Kommunen får snabbt en exakt bild av vilka kvarter, vägar och fastigheter som drabbats.",
+          "sources": ["ICEYE SAR"]
+        },
+        {
+          "title": "Precisionsövervakning av markstabilitet",
+          "category": "Infrastruktur",
+          "description": "Med submeterupplösning kan ICEYE detektera extremt små markrörelser nära kritisk infrastruktur som broar, tunnlar och järnvägar.",
+          "sources": ["ICEYE SAR"]
+        },
+        {
+          "title": "Försäkringsbedömning vid skador",
+          "category": "Krisberedskap",
+          "description": "I samarbete med försäkringssektorn kan kommunen använda ICEYE-data för snabb och objektiv bedömning av stormskador och översvämningsskador.",
+          "sources": ["ICEYE SAR"]
+        }
+      ]
+    },
+    {
+      "id": "clms",
+      "name": "Copernicus Land Monitoring Service (CLMS)",
+      "provider": "EEA / Copernicus",
+      "type": "Färdigbearbetade produkter (marktäcke, vegetation, vatten m.m.)",
+      "spatialResolution": "10–100 m (beroende på produkt)",
+      "temporalResolution": "Varierar (dagligt till årligt)",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Licence)",
+      "accessUrl": "https://land.copernicus.eu/",
+      "description": "CLMS levererar färdigbearbetade produkter baserade på satellitdata – redo att användas utan teknisk förkunskap. Tjänsten inkluderar marktäckekartor (CORINE, Urban Atlas), vegetationsindex, vattenstatus och mer.",
+      "tags": ["marktäcke", "vegetation", "färdigbearbetad", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Markanvändningsklassificering",
+          "category": "Stadsplanering & samhällsbyggnad",
+          "description": "Urban Atlas ger detaljerade markanvändningskartor för europeiska städer. Kommunen kan direkt använda dessa utan egen bearbetning för att se fördelning mellan bostäder, industri, grönyta etc.",
+          "sources": ["Copernicus CLMS", "Urban Atlas"]
+        },
+        {
+          "title": "Impermeabel yta och dagvattenstrategi",
+          "category": "Miljö & klimat",
+          "description": "CLMS High Resolution Layers visar exakt hur stor andel av kommunens yta som är ogenomtränglig (asfalt, betong) – kritisk data för klimatanpassning och dagvattenhantering.",
+          "sources": ["Copernicus CLMS"]
+        },
+        {
+          "title": "Vegetationsövervakning",
+          "category": "Skog & jordbruk",
+          "description": "Färdiga vegetationsindex och fenologiprodukter visar hur vegetationssäsongen utvecklas, utan att kommunen själv behöver bearbeta rådata.",
+          "sources": ["Copernicus CLMS"]
+        }
+      ]
+    },
+    {
+      "id": "era5",
+      "name": "ERA5 (ECMWF)",
+      "provider": "ECMWF / Copernicus Climate Change Service",
+      "type": "Reanalysdata (väder/klimat)",
+      "spatialResolution": "~31 km",
+      "temporalResolution": "Timvis (från 1940 till nära realtid)",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Licence)",
+      "accessUrl": "https://cds.climate.copernicus.eu/",
+      "description": "ERA5 är en klimatreanalys som kombinerar observationer med modelldata för att ge en komplett och konsistent bild av jordens väder och klimat timme för timme, från 1940 till idag. Den inkluderar temperatur, nederbörd, vind, luftfuktighet och mycket mer.",
+      "tags": ["klimat", "väder", "reanalys", "fri", "historisk"],
+      "useCases": [
+        {
+          "title": "Klimatanpassningsplanering",
+          "category": "Miljö & klimat",
+          "description": "Kommunen kan analysera klimattrender (temperaturökningar, förändrade nederbördsmönster) från 1940 till idag för att planera klimatanpassningsåtgärder med faktabaserat underlag.",
+          "sources": ["ERA5 (ECMWF)"]
+        },
+        {
+          "title": "Vindkraftspotential",
+          "category": "Infrastruktur",
+          "description": "Med detaljerade vinddata kan kommunen bedöma lämpliga platser för vindkraftverk baserat på historiska vindförhållanden.",
+          "sources": ["ERA5 (ECMWF)"]
+        },
+        {
+          "title": "Extremväderanalys",
+          "category": "Krisberedskap",
+          "description": "Genom att analysera historiska extremväder (värmeböljor, skyfall, stormar) kan kommunen bättre dimensionera sin beredskap och identifiera sårbaraområden.",
+          "sources": ["ERA5 (ECMWF)"]
+        }
+      ]
+    },
+    {
+      "id": "compound-analysis",
+      "name": "Sammansatt satellitanalys",
+      "provider": "Copernicus / Lantmäteriet / SMHI",
+      "type": "Korsrefererad flerlagersanalys",
+      "spatialResolution": "10–100 m (beroende på datakälla)",
+      "temporalResolution": "Dynamisk (kombinerar tidserier)",
+      "availability": "free",
+      "license": "Fri och öppen (kombinerade källor)",
+      "accessUrl": "https://dataspace.copernicus.eu/",
+      "description": "Sammansatta analyser korsrefererar flera satellitdatakällor med kommunala register och nationella databaser för att skapa insikter som ingen enskild datakälla kan ge. Omvärldsspaning visar att dessa typer av flerlagersanalyser representerar den högsta innovationspotentialen – inspiration för vilka tillämpningar som skulle kunna utvecklas i RECON.",
+      "tags": ["sammansatt", "flerlagersanalys", "fri", "copernicus"],
+      "useCases": [
+        {
+          "title": "Dynamisk rasriskbedömning",
+          "category": "Sammansatta analyser",
+          "description": "Omvandlar statiska riskkartor till ett dynamiskt riskindex som eskalerar när flera faktorer sammanfaller – t.ex. accelererande markrörelse i lermarker under kraftigt regn efter nylig skogsröjning. Exempel på tillämpning som andra aktörer (forskning, internationella kommuner) lyft fram som högvärdig flerlagersanalys.",
+          "sources": ["InSAR Sweden (EGMS)", "SMHI nederbördsdata", "Sentinel-2", "SGI/SGU geologiska kartor"]
+        },
+        {
+          "title": "Klimaträttvisekarta",
+          "category": "Sammansatta analyser",
+          "description": "Identifierar stadsdelar där värme, dålig ventilation, brist på grönska och sårbar befolkning sammanfaller – ett planeringsstöd för var Sundsvall bör investera i urban grönstruktur och klimatskydd.",
+          "sources": ["Landsat", "Sentinel-2", "Sentinel-5P", "Copernicus CLMS", "SCB demografi"]
+        },
+        {
+          "title": "Ledningsnätets sättnings- och belastningsrisk",
+          "category": "Sammansatta analyser",
+          "description": "Skapar en prioriteringskarta för ledningsrenovering: var gamla rör av lera eller betong (1960-tal) i sjunkande mark samtidigt tar emot ökad dagvattenbelastning från ny bebyggelse. Direkt stöd för MSVA:s investeringsbeslut.",
+          "sources": ["InSAR", "Sentinel-2", "MSVA ledningsregister"]
+        },
+        {
+          "title": "Skogsbrandsrisk vid bebyggelsebryn",
+          "category": "Sammansatta analyser",
+          "description": "Identifierar bostadsområden med störst spridningsrisk från skog vid Norra Berget och Södra Berget. Operationellt stöd för Räddningstjänsten vid evakueringsplanering och förebyggande vegetationsskötsel.",
+          "sources": ["Sentinel-2", "Lantmäteriets LiDAR", "SMHI vinddata", "Kommunala bygglovsgränser"]
+        },
+        {
+          "title": "Grön infrastrukturs effektmätning",
+          "category": "Sammansatta analyser",
+          "description": "Mäter faktisk effekt av grönstadsatsningar: minskade yttemperaturen efter trädplantering längs en gata? Förbättrades mikroklimat kring en ny park? Skapar evidens för politiker och medborgare att specifika åtgärder gav mätbara resultat.",
+          "sources": ["Sentinel-2", "Landsat", "Copernicus CLMS"]
+        },
+        {
+          "title": "Kustföroreningsspårning (Sundsvallsfjärden)",
+          "category": "Sammansatta analyser",
+          "description": "När satellitdata detekterar försämrad vattenkvalitet i fjärden korsrefereras data med aktuellt regn (ytvattentransport), vindriktning (atmosfärisk deposition från Kubal eller SCA/Essity) och strömmar – för att identifiera trolig föroreningskälla.",
+          "sources": ["Sentinel-2", "Sentinel-5P", "SMHI vindriktning och strömdata"]
+        }
+      ]
+    },
+    {
+      "id": "smhi",
+      "name": "SMHI Open Data",
+      "provider": "Sveriges meteorologiska och hydrologiska institut (SMHI)",
+      "type": "Meteorologi / Klimat / Hydrologi",
+      "spatialResolution": "Stationsnät + modellgrid (~2.5 km)",
+      "temporalResolution": "Timvis till daglig (historik från 1700-tal)",
+      "availability": "free",
+      "license": "Fri och öppen (Creative Commons CC0 / CC BY)",
+      "accessUrl": "https://www.smhi.se/data",
+      "description": "SMHI erbjuder fri tillgång till ett brett utbud av meteorologiska och hydrologiska data: temperatur, nederbörd, vind, lufttryck, solstrålning, flöden och mer. Data levereras från tusentals mätstationer, väderradar och klimatmodeller. SMHI:s öppna API ger direkt programmatisk tillgång och historiska tidsserier sträcker sig i vissa fall tillbaka till 1700-talet – ovärderligt för extremväderanalys och klimattrends.",
+      "tags": ["väder", "klimat", "hydrologi", "vind", "nederbörd", "fri"],
+      "useCases": []
+    },
+    {
+      "id": "lantmateriet-lidar",
+      "name": "Lantmäteriets LiDAR (GSD-Höjdmodell)",
+      "provider": "Lantmäteriet",
+      "type": "LiDAR-punktmoln / Digital höjdmodell",
+      "spatialResolution": "0.5–2 m (NH2+ täcker hela Sverige)",
+      "temporalResolution": "Periodisk täckning (pågående insamling)",
+      "availability": "free",
+      "license": "Fri för offentlig sektor och forskning (Lantmäteriets öppna geodata)",
+      "accessUrl": "https://www.lantmateriet.se/sv/geodata/geodataportalen/",
+      "description": "Lantmäteriets nationella höjdmodell (NNH / NH2+) baseras på flygburen LiDAR och täcker hela Sverige med hög noggrannhet. Den ger detaljerade höjddata för terräng, byggnader och vegetation – oumbärliga för översvämningsmodellering, dagvattenplanering, solpotentialanalys och skredriskbedömning. NH2+ har en punkttäthet på minst 0.5 punkter/m² och höjdnoggrannhet bättre än 0.1 m.",
+      "tags": ["LiDAR", "höjddata", "DEM", "fri", "nationell"],
+      "useCases": []
+    },
+    {
+      "id": "sgi-sgu",
+      "name": "SGI / SGU – Geologiska riskkartor",
+      "provider": "Statens geotekniska institut (SGI) & Sveriges geologiska undersökning (SGU)",
+      "type": "Geologiska kartor / Geoteknisk riskinformation",
+      "spatialResolution": "Varierar (1:50 000 – 1:250 000)",
+      "temporalResolution": "Statisk produkt (löpande uppdatering)",
+      "availability": "free",
+      "license": "Fri och öppen (PSI-licens / Creative Commons)",
+      "accessUrl": "https://www.sgi.se/sv/kunskapsbank/skredriskkartor/",
+      "description": "SGI tillhandahåller nationella skredriskkartor och geotekniska riskzonkartor, inklusive kartläggning av kvicklereförekomster längs svenska vattendrag och kustlinjer. SGU ansvarar för den nationella berggrunds- och jordartskartan samt grundvattendata. Dessa kartprodukter är kritiska underlag för kommuners markanvändningsplanering, skredriskbedömning och klimatanpassning – inte minst i Norrland där marina leror är vanliga.",
+      "tags": ["geologi", "geoteknik", "skred", "kvicklera", "fri", "nationell"],
+      "useCases": []
+    },
+    {
+      "id": "scb",
+      "name": "SCB – Statistiska centralbyrån",
+      "provider": "Statistiska centralbyrån (SCB)",
+      "type": "Demografisk statistik / Registerdata",
+      "spatialResolution": "Rutnät 250 m / kommunnivå / DeSO-zoner",
+      "temporalResolution": "Årlig (historik från 1960-talet)",
+      "availability": "free",
+      "license": "Fri för vidareanvändning (CC BY 4.0 / PSI)",
+      "accessUrl": "https://www.scb.se/vara-tjanster/oppna-data/",
+      "description": "SCB erbjuder öppen tillgång till befolknings-, inkomst- och boendestatistik på finkornig geografisk nivå. Demografisk data på rutnätsnivå (250 m × 250 m) gör det möjligt att kombinera befolkningsinformation med satellitdata – t.ex. för att identifiera vilka stadsdelar som är most utsatta för värme, luftföroreningar eller översvämning. DeSO (demografiska statistikområden) ger konsistenta geografiska jämförelser över tid.",
+      "tags": ["demografi", "befolkning", "statistik", "fri", "nationell"],
+      "useCases": []
+    },
+    {
+      "id": "copernicus-ems",
+      "name": "Copernicus Emergency Management Service (CEMS)",
+      "provider": "EU / Copernicus",
+      "type": "Kriskartering / Aktiveringstjänst",
+      "spatialResolution": "Beror på aktivering (typiskt 2–10 m)",
+      "temporalResolution": "Händelsestyrd (aktiveras vid kris inom 12–48 h)",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus Open Access)",
+      "accessUrl": "https://emergency.copernicus.eu/",
+      "description": "Copernicus Emergency Management Service levererar snabba satellitbaserade skadekartläggningar vid naturkatastrofer och humanitära kriser. Vid en aktivering produceras delineation maps, grading maps och change detection maps inom 12–48 timmar. Tjänsten kan aktiveras av EU-stater, nationella myndigheter och FN-organ – och är kostnadsfri för berättigade användare. CEMS har använts vid översvämningar, jordbävningar, skogsbränder och industriolyckor runt om i Europa.",
+      "tags": ["kris", "kartering", "översvämning", "brand", "fri", "copernicus"],
+      "useCases": []
+    },
+    {
+      "id": "insar-sweden",
+      "name": "InSAR Sweden / EGMS",
+      "provider": "Lantmäteriet / ESA / Copernicus",
+      "type": "Markdeformationsdata (InSAR)",
+      "spatialResolution": "Mätpunkter med ~20–100 m avstånd (>10 miljarder punkter i Sverige)",
+      "temporalResolution": "6 dagar (baserat på Sentinel-1)",
+      "availability": "free",
+      "license": "Fri och öppen (Copernicus / Lantmäteriets öppna geodata)",
+      "accessUrl": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/insar-forankring/",
+      "description": "InSAR Sweden är Lantmäteriets produkt baserad på interferometrisk SAR (Sentinel-1) och European Ground Motion Service (EGMS). Tekniken mäter millimetersmå markrörelser genom att jämföra radarbilder över tid. InSAR Sweden innehåller över 10 miljarder mätpunkter som täcker hela landet och kan detektera sättningar, lyftningar och laterala rörelser med en noggrannhet på 1–2 mm/år. Ovärderligt för att övervaka infrastruktur, bebyggelse och instabila slänter.",
+      "tags": ["InSAR", "markrörelser", "sättningar", "SAR", "fri", "nationell"],
+      "useCases": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<mxfile host="65bd71144e">
+    <diagram name="School Model" id="school-model">
+        <mxGraphModel dx="643" dy="631" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <object OBJECT_ID="1" OBJECT_NAME="KLASS" placeholders="1" tooltip="ID: %OBJECT_ID%&#xa;NAME: %OBJECT_NAME%" placeholder="OBJECT_NAME" label="KLASS" id="klass">
+                    <mxCell style="shape=rect;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=0;strokeWidth=3;fontSize=16;fontFamily=Helvetica;container=1;collapsible=0;recursiveResize=0;snapToPoint=0;portConstraint=none;resizable=1;" parent="1" vertex="1">
+                        <mxGeometry x="180" y="80" width="118.11" height="78.74" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" placeholder="OBJECT_ID" label="1" id="klass-id">
+                    <mxCell style="rounded=0;whiteSpace=wrap;recursiveResize=0;movable=1;fixedWidth=1;resizable=0;cloneable=0;deletable=0;rotatable=0;part=1;allowArrows=0;connectable=0;fillColor=none;bottom=0;right=0;pointerEvents=0;position=relative;snapToPoint=1;" parent="klass" vertex="1">
+                        <mxGeometry x="1" y="1" width="29" height="19" relative="1" as="geometry">
+                            <mxPoint x="-29" y="-19" as="offset"/>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object OBJECT_ID="2" OBJECT_NAME="ELEV" placeholders="1" tooltip="ID: %OBJECT_ID%&#xa;NAME: %OBJECT_NAME%" placeholder="OBJECT_NAME" label="ELEV" id="elev">
+                    <mxCell style="shape=rect;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=0;strokeWidth=3;fontSize=16;fontFamily=Helvetica;container=1;collapsible=0;recursiveResize=0;snapToPoint=0;portConstraint=none;resizable=1;" parent="1" vertex="1">
+                        <mxGeometry x="180" y="280" width="118.11" height="78.74" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" placeholder="OBJECT_ID" label="2" id="elev-id">
+                    <mxCell style="rounded=0;whiteSpace=wrap;recursiveResize=0;movable=1;fixedWidth=1;resizable=0;cloneable=0;deletable=0;rotatable=0;part=1;allowArrows=0;connectable=0;fillColor=none;bottom=0;right=0;pointerEvents=0;position=relative;snapToPoint=1;" parent="elev" vertex="1">
+                        <mxGeometry x="1" y="1" width="29" height="19" relative="1" as="geometry">
+                            <mxPoint x="-29" y="-19" as="offset"/>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object OBJECT_ID="3" OBJECT_NAME="LEKTION" placeholders="1" tooltip="ID: %OBJECT_ID%&#xa;NAME: %OBJECT_NAME%" placeholder="OBJECT_NAME" id="lektion">
+                    <mxCell style="shape=rect;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontStyle=0;strokeWidth=3;fontSize=16;fontFamily=Helvetica;container=1;collapsible=0;recursiveResize=0;snapToPoint=0;portConstraint=none;resizable=1;" parent="1" vertex="1">
+                        <mxGeometry x="480" y="280" width="118.11" height="78.74" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" placeholder="OBJECT_ID" label="3" id="lektion-id">
+                    <mxCell style="rounded=0;whiteSpace=wrap;recursiveResize=0;movable=1;fixedWidth=1;resizable=0;cloneable=0;deletable=0;rotatable=0;part=1;allowArrows=0;connectable=0;fillColor=none;bottom=0;right=0;pointerEvents=0;position=relative;snapToPoint=1;" parent="lektion" vertex="1">
+                        <mxGeometry x="1" y="1" width="29" height="19" relative="1" as="geometry">
+                            <mxPoint x="-29" y="-19" as="offset"/>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <mxCell id="tillhor" value="tillhör" style="endArrow=irmRequired;html=1;rounded=1;endSize=12;startSize=12;edgeStyle=elbowEdgeStyle;elbow=vertical;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="klass" target="elev" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="elevnarvaro" value="ELEVNÄRVARO" style="startArrow=irmMany;endArrow=irmMany;html=1;rounded=1;endSize=12;startSize=12;edgeStyle=elbowEdgeStyle;elbow=vertical;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="elev" target="lektion" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

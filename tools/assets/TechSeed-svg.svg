@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345.74 131.52">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.05em;
+      }
+
+      .cls-2 {
+        letter-spacing: .01em;
+      }
+
+      .cls-3 {
+        fill: #323232;
+        font-family: EudoxusSans-ExtraBold, 'Eudoxus Sans';
+        font-size: 60px;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+  <text class="cls-3" transform="translate(24.47 87.24)"><tspan class="cls-1" x="0" y="0">T</tspan><tspan class="cls-2" x="29.82" y="0">echSeed</tspan></text>
+</svg>
