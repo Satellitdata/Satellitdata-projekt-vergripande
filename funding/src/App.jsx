@@ -4,13 +4,17 @@ import Steg from './components/Steg'
 import Aktorer from './components/Aktorer'
 import Ekonomi from './components/Ekonomi'
 import Riskanalys from './components/Riskanalys'
+import SmartaSamhallet from './components/SmartaSamhallet'
+import ReconNext from './components/ReconNext'
 
 const TABS = [
+  { id: 'program', label: 'Smarta Samhället' },
   { id: 'sammanfattning', label: 'Sammanfattning' },
   { id: 'steg', label: 'De 7 stegen' },
   { id: 'aktorer', label: 'Aktörer & roller' },
   { id: 'ekonomi', label: 'Tidplan & Kostnader' },
   { id: 'risk', label: 'Riskanalys' },
+  { id: 'recon-next', label: 'RECON Next' },
 ]
 
 const completedCount = STEG.filter(s => s.status === 'KOMPLETT').length
@@ -18,7 +22,7 @@ const draftCount = STEG.filter(s => s.status === 'UTKAST').length
 const plannedCount = STEG.filter(s => s.status === 'PLANERAS').length
 
 export default function App() {
-  const [tab, setTab] = useState('sammanfattning')
+  const [tab, setTab] = useState('program')
   const [openSteg, setOpenSteg] = useState(1)
 
   const daysLeft = Math.ceil((new Date('2026-09-18') - new Date()) / (1000 * 60 * 60 * 24))
@@ -79,6 +83,8 @@ export default function App() {
       {/* Content */}
       <main className="max-w-5xl mx-auto px-6 py-8">
 
+        {tab === 'program' && <SmartaSamhallet />}
+
         {tab === 'sammanfattning' && (
           <div className="space-y-6">
             <div className="bg-white border border-gray-300 rounded-lg p-6">
@@ -116,6 +122,7 @@ export default function App() {
         {tab === 'aktorer' && <Aktorer />}
         {tab === 'ekonomi' && <Ekonomi />}
         {tab === 'risk' && <Riskanalys />}
+        {tab === 'recon-next' && <ReconNext />}
 
       </main>
 
