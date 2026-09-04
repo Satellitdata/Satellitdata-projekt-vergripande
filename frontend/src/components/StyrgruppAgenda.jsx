@@ -2,13 +2,15 @@ import { Clock, CheckCircle2, AlertCircle, Circle, MessageSquare, Info, Vote } f
 import Reveal from './Reveal'
 
 const AGENDA = [
-  { n: 1, title: 'Mötets öppnande', sub: 'Bakgrund till extra sammanträde', type: 'info', min: 5 },
-  { n: 2, title: 'Förlorad TNC-finansiering', sub: 'Konsekvenser och handlingsalternativ – budgetpåverkan och scope', type: 'beslut', min: 20 },
-  { n: 3, title: 'Scopejustering – stryk masshantering', sub: 'Masshantering struket ur Spiral 1 – resurser frigörs för kärnleveranser', type: 'beslut', min: 15 },
-  { n: 4, title: 'Återgång till kärnsyfte – ISY Road-avveckling', sub: 'RECON levererar tekniska förmågor för att ersätta ISY Road med öppna lösningar', type: 'diskussion', min: 25 },
-  { n: 5, title: 'Finansieringsmodell – internfinansiering', sub: 'ISY Road-besparing som grund · kostnads-/nyttokalkyl · alternativa modeller', type: 'beslut', min: 20 },
-  { n: 6, title: 'Reviderad projektplan', sub: 'Uppdaterad scope, spiral-struktur och prioriterade use cases', type: 'info', min: 10 },
-  { n: 7, title: 'Beslutspunkter och åtgärder', sub: 'DB-1 – DB-5 · åtgärdsplan inför Spiral 1-kickoff 18 aug', type: 'beslut', min: 10 },
+  { n: 1, title: 'Mötets öppnande', sub: 'Genomgång av agenda', type: 'info', min: 5 },
+  { n: 2, title: 'Föregående protokoll (2026-08-10)', sub: 'Godkännande', type: 'beslut', min: 5 },
+  { n: 3, title: 'Utvecklingsstatus', sub: 'Datamodeller · datakontrakt · IoT-plattformsåteranvändning · testmiljöer riggade i Sundsvall', type: 'info', min: 20 },
+  { n: 4, title: 'Programdirektiv – uppdatering', sub: 'Justering efter inkomna synpunkter', type: 'beslut', min: 15 },
+  { n: 5, title: 'Samverkan SLU', sub: 'Skalningspotential · ny Rymdstyrelseansökan · möte fredag 28 aug', type: 'diskussion', min: 20 },
+  { n: 6, title: 'Uppföljning åtgärdspunkter (Å1–Å6)', sub: 'TNC-budgetpåverkan · ISY Road-inventering · halvtidsrapport', type: 'info', min: 10 },
+  { n: 7, title: 'Risker och beroenden', sub: 'ISY Road-beslut · Rymdstyrelsetidplan SLU', type: 'info', min: 5 },
+  { n: 8, title: 'Förslag till beslut', sub: 'DB-1 – DB-4', type: 'beslut', min: 5 },
+  { n: 9, title: 'Nästa period & nästa möte', sub: 'SLU-möte 28 aug · halvtidsrapport 1 sep', type: 'info', min: 5 },
 ]
 
 const TYPE_META = {
@@ -24,11 +26,11 @@ const COLOR_CLASSES = {
 }
 
 const RAG = [
-  { label: 'Tidplan',   status: 'gul',  comment: 'Spiral 1-kickoff 18 aug bekräftas – reviderad scope minskar tidplanspåverkan' },
-  { label: 'Budget',    status: 'rod',  comment: 'TNC-finansiering faller bort – budgetpåverkan utreds; internfinansiering föreslås' },
-  { label: 'Scope',     status: 'gul',  comment: 'Masshantering struket; ISY Road-avveckling sätts som primärt kärnsyfte' },
-  { label: 'Kvalitet',  status: 'gron', comment: 'Context broker-prototyp bedömd som hög kvalitet; event-sourcing beslutat' },
-  { label: 'Bemanning', status: 'gron', comment: 'Björn Laurell + Erik tillsatta; team formellt godkänt' },
+  { label: 'Tidplan',   status: 'gron', comment: 'Spiral 1 igång sedan 18 aug – kickoff genomförd enligt plan' },
+  { label: 'Budget',    status: 'gul',  comment: 'TNC-bortfall – budgetpåverkan under utredning; SLU-ansökan förbereds' },
+  { label: 'Scope',     status: 'gron', comment: 'Datamodeller, datakontrakt och IoT-återanvändning i fokus' },
+  { label: 'Infrastruktur', status: 'gron', comment: 'Testmiljöer riggade i Sundsvall – allt överflytt till kommunens infra' },
+  { label: 'Samverkan', status: 'gul',  comment: 'SLU-ansökan kräver mandat – möte fredag 28 aug avgörande' },
 ]
 
 const RAG_COLORS = {
@@ -38,27 +40,26 @@ const RAG_COLORS = {
 }
 
 const PREV_NOTES = [
-  { text: 'Spiral 1-team godkänt: Björn Laurell (tech lead) + Erik, Jari Koponen, Jena Albonius, Malin Lampa' },
-  { text: 'Sprint 2 avslutad 4 jul 2026 – arkitekturbeslutet om KurrentDB event-sourcing fattat; kodkvalitet bedömd som hög' },
-  { text: 'Context broker-prototyp levererad med HAL _links, spatial containment och schema-endpoint' },
-  { text: 'TNC-finansiering faller bort – extra styrgruppsmöte utlyst för strategibeslut' },
-  { text: 'Semesterpaus v.29–v.32; arbetet återupptas 18 aug 2026' },
+  { text: 'TNC-finansiering bekräftad som förlorad – budgetpåverkan utreds (Å1)' },
+  { text: 'Masshantering struket som use case ur Spiral 1-scope (DB-2)' },
+  { text: 'Reviderat kärnsyfte godkänt: tekniska förmågor för avveckling av ISY Road (DB-3)' },
+  { text: 'Internfinansieringsutredning beställd kopplad till ISY Road-besparing (DB-4)' },
+  { text: 'Spiral 1-kickoff bekräftad 18 aug 2026 med reviderad inriktning (DB-5)' },
 ]
 
 const DECISIONS = [
-  { id: 'DB-1', title: 'Notera förlorad TNC-finansiering', sub: 'Ge projektledningen uppdrag att fastställa exakt budgetpåverkan och presentera underlag', rec: 'Beslut' },
-  { id: 'DB-2', title: 'Stryk masshantering som use case', sub: 'Masshantering tas bort ur Spiral 1-scope – resurser omfördelas till kärnanvändningsfallen', rec: 'Beslut' },
-  { id: 'DB-3', title: 'Godkänn reviderat kärnsyfte', sub: 'RECON levererar tekniska förmågor för avveckling av ISY Road via öppen, interoperabel arkitektur', rec: 'Beslut' },
-  { id: 'DB-4', title: 'Uppdrag internfinansieringsutredning', sub: 'Ta fram kostnads-/nyttokalkyl kopplad till ISY Road-avveckling; internfinansiering som förstahandsalternativ', rec: 'Beslut' },
-  { id: 'DB-5', title: 'Bekräfta Spiral 1-kickoff 18 aug', sub: 'Reviderad scope och projektplan godkänd; Spiral 1 startar enligt plan efter semestern', rec: 'Beslut' },
+  { id: 'DB-1', title: 'Godkänn protokoll 2026-08-10', sub: 'Protokollet från extra sammanträdet justeras och godkänns', rec: 'Beslut' },
+  { id: 'DB-2', title: 'Notera Spiral 1-status', sub: 'Testmiljöer riggade i Sundsvall – utveckling med datamodeller och datakontrakt igång', rec: 'Beslut' },
+  { id: 'DB-3', title: 'Godkänn uppdaterat programdirektiv', sub: 'Programdirektivet justerat efter inkomna synpunkter föreläggs för godkännande', rec: 'Beslut' },
+  { id: 'DB-4', title: 'Mandat för Rymdstyrelseansökan med SLU', sub: 'Projektledningen ges mandat att gå vidare med ny ansökan baserat på SLU-forskning och skalningspotential', rec: 'Beslut' },
 ]
 
 const SPIRALS = [
   { n: 0, tag: 'Fas 0', label: 'Foundation', period: 'Feb–Apr 2026', pct: 100, color: 'success' },
-  { n: 0, tag: 'Pre-S1', label: 'Behovsfördjupning', period: 'Apr–Jun 2026', pct: 90, color: 'success', finishing: true },
-  { n: 1, tag: 'S1', label: 'Min. samverkan', period: 'Jul–Sep 2026', pct: 0, color: 'accent', next: true },
-  { n: 2, tag: 'S2', label: 'Realtid & styrning', period: 'Okt–Dec 2026', pct: 0, color: 'violet' },
-  { n: 3, tag: 'S3', label: 'AI & automation', period: 'Jan–Jun 2027', pct: 0, color: 'warning' },
+  { n: 0, tag: 'Pre-S1', label: 'Behovsfördjupning', period: 'Apr–Jun 2026', pct: 100, color: 'success' },
+  { n: 1, tag: 'S1', label: 'Min. samverkan', period: 'Aug–Okt 2026', pct: 15, color: 'accent', current: true },
+  { n: 2, tag: 'S2', label: 'Realtid & styrning', period: 'Nov 2026–Jan 2027', pct: 0, color: 'violet' },
+  { n: 3, tag: 'S3', label: 'AI & automation', period: 'Feb–Jun 2027', pct: 0, color: 'warning' },
 ]
 
 const SPIRAL_COLORS = {
@@ -80,10 +81,10 @@ export default function StyrgruppAgenda() {
         <Reveal>
           <div className="mb-4">
             <p className="text-accent/80 text-xs tracking-[0.25em] uppercase font-body mb-3">
-              Styrgrupp · 10 aug 2026 · Extra sammanträde
+              Styrgrupp · 24 aug 2026
             </p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-3">
-              Strategibeslut – Reviderad inriktning
+              Spiral 1 igång – Samverkan SLU & ny finansieringsansökan
             </h2>
             <p className="text-white/50 text-sm max-w-xl">
               RECON – Resilient miljö- och samhällsobservationsnod · Projektledare: Malin Lampa · Ordförande: Markus Matteby
@@ -157,47 +158,47 @@ export default function StyrgruppAgenda() {
           <div className="mt-4 rounded-2xl border border-accent/30 bg-accent/5 p-6">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-accent text-xs font-bold tracking-widest uppercase">Spiral 1 · Minimal samverkan – Sprint 1</span>
-              <span className="text-[10px] bg-warning/20 text-warning px-1.5 py-0.5 rounded-full border border-warning/30">Kickoff · 18 aug 2026</span>
+              <span className="text-[10px] bg-success/20 text-success px-1.5 py-0.5 rounded-full border border-success/30">Aktiv · Sprint 1</span>
             </div>
             <p className="text-white/65 text-sm leading-relaxed mb-5 max-w-3xl">
-              Spiral 1 levererar de
-              <span className="text-white/85"> tekniska förmågor som krävs för att påbörja avvecklingen av ISY Road</span> –
-              via satellitbaserad datainsamling och en öppen, interoperabel arkitektur utan proprietär inlåsning.
-              UC-2.15 Urbana träd och UC-2.5 Urbana värmeöar kvarstår som primära use cases.
+              Spiral 1 är igång sedan 18 aug med fokus på
+              <span className="text-white/85"> rena datamodeller, datakontrakt och återanvändning av Sundsvalls IoT-plattform</span>.
+              Testmiljöerna är riggade i Sundsvall – allt är överflytt till kommunens infrastruktur.
+              SLU:s forskning visar stor potential för skalning och en ny Rymdstyrelseansökan förbereds.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">ISY Road-avveckling</p>
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Datamodeller & kontrakt</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  RECON ersätter ISY Road-förmågor via satellitbaserad detektion,
-                  öppna datakontrakt och interoperabel arkitektur – utan proprietär inlåsning.
+                  Rena, domänspecifika informationsmodeller utan systemkoppling.
+                  Strukturerade datakontrakt för delning mellan system och aktörer.
                 </p>
               </div>
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Reviderat scope</p>
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">IoT-återanvändning</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Masshantering struket. UC-2.15 Urbana träd och UC-2.5 Urbana värmeöar
-                  kvarstår – kompletteras med ISY Road-förmågor i Spiral 1.
+                  Befintliga komponenter från Sundsvalls diwise/Orion-LD-stack
+                  återanvänds – minskar leveransrisk och bygger på beprövad infra.
                 </p>
               </div>
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Finansiering</p>
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Testmiljöer i Sundsvall</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  TNC-finansiering faller bort. Internfinansiering via ISY Road-besparing
-                  utreds som förstahandsalternativ. Kalkyl tas fram till 1 sep.
+                  Testmiljöerna är riggade och allt är överflytt till Sundsvalls
+                  infrastruktur – kommunen är primär driftmiljö från dag ett.
                 </p>
               </div>
               <div className="rounded-xl border border-accent/20 bg-accent/5 p-3">
-                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">Teamet</p>
+                <p className="text-accent text-[10px] uppercase tracking-wider mb-1">SLU & ny ansökan</p>
                 <p className="text-white/80 text-xs leading-snug">
-                  Björn Laurell + Erik (utveckling) · Jari Koponen + Jena Albonius (IT) ·
-                  Malin Lampa (PL) · SLU · BruhnBruhn.
+                  SLU:s forskning visar stor skalningspotential. Ny Rymdstyrelseansökan
+                  förbereds – möte med SLU fredag 28 aug.
                 </p>
               </div>
             </div>
             <p className="text-white/45 text-[11px] italic mt-4">
-              TNC-finansiering faller bort – internfinansiering via ISY Road-avveckling utreds som ersättning.
-              Masshantering struket ur scope. Spiral 1 kickar igång 18 aug 2026 med reviderad inriktning.
+              Spiral 1 är aktiv med fokus på datamodeller, datakontrakt och IoT-återanvändning.
+              Testmiljöer riggade i Sundsvall. SLU-samverkan och ny Rymdstyrelseansökan på agendan.
             </p>
           </div>
         </Reveal>
@@ -253,7 +254,7 @@ export default function StyrgruppAgenda() {
             {/* Previous meeting notes */}
             <Reveal delay={0.08}>
               <div className="rounded-2xl border border-edge bg-surface/40 p-5">
-                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Föregående protokoll · 15 juni</h3>
+                <h3 className="text-white/70 text-xs tracking-widest uppercase mb-4">Föregående protokoll · 10 aug</h3>
                 <ul className="space-y-2.5">
                   {PREV_NOTES.map((note, i) => (
                     <li key={i} className="flex items-start gap-2">
