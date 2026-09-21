@@ -158,6 +158,14 @@ const SLU = [
     initials: 'HF',
     color: 'success',
   },
+  {
+    name: 'Niel Samuel Sang',
+    role: 'Forskare',
+    org: 'SLU',
+    orgNote: 'SLU forskningsteam',
+    initials: 'NS',
+    color: 'success',
+  },
 ]
 
 const PARTNERS = [
